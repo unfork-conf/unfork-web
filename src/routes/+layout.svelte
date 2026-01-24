@@ -15,7 +15,7 @@
 		<span class="rotate-180 inline-block">un</span>fork
 	</div>
 	<div class="flex justify-end mb-64 pr-4">
-		<div class="prose text-5xl px-16 p-4 lg:max-w-5xl">
+		<div class="prose text-xl md:text-3xl lg:text-4xl xl:text-5xl pr-[5vw] pl-[15vw] lg:pl-[25vw] p-4">
 		{@render children()}
 		</div>
 	</div>
