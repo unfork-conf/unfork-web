@@ -15,7 +15,7 @@
 	<div class="static text-[23vw] pr-16 group hover:text-cyan-600 transition-color duration-250 leading-[0.9] mb-20 h-full w-full">
 		<span class="-rotate-180 group-hover:-rotate-360 inline-flex items-center duration-250">un</span>fork
 	</div>
-	<div class="ml-[10vw] mb-[1vh] text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl mt-6 flex gap-[4vw] italic">
+	<div class="ml-[10vw] mb-4 lg:mb-10 text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl mt-6 flex gap-[4vw] italic">
 		<a href="/" class:font-bold={$page.url.pathname === "/"}>Manifesto</a>
 		<a href="/docs" class:font-bold={$page.url.pathname === "/docs"}>Docs</a>
 		<a href="/2026" class:font-bold={$page.url.pathname === "/2026"}>2026</a>

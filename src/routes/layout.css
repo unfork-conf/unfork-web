@@ -7,5 +7,9 @@
 }
 
 a {
-    @apply hover:underline;
+    @apply hover:underline hover:text-cyan-600;
+}
+
+.prose a {
+    @apply hover:text-cyan-600;
 }
