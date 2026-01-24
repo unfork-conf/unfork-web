@@ -1,2 +1,7 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
+
+@keyframes spin-half {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(180deg); }
+}
