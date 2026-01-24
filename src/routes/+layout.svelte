@@ -17,7 +17,7 @@
 	</div>
 	<div class="ml-[10vw] mb-[1vh] text-[4.5vw] mt-6 flex gap-[4vw] italic">
 		<a href="/" class:font-bold={$page.url.pathname === "/"}>Manifesto</a>
-		<a href="/pillars" class:font-bold={$page.url.pathname === "/pillars"}>Pillars</a>
+		<a href="/docs" class:font-bold={$page.url.pathname === "/docs"}>Docs</a>
 		<a href="/2026" class:font-bold={$page.url.pathname === "/2026"}>2026</a>
 	</div>
 	<div class="mb-64 pr-4 pt-10">
