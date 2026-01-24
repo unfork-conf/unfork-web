@@ -14,4 +14,4 @@ This is where different traditions—FLOSS culture, crypto-anarchism, left-liber
 
 The future is what we build together. This invites everyone who understands our biggest obstacle is our tendency toward institutionalization. Who sees technical freedom without social transformation is insufficient. Who's ready to get weird again. Fork this. Improve it. Build the world it describes.
 
-[Edit manifesto](https://github.com/unfork-conf/unfork-web)
+[Edit manifesto](https://github.com/unfork-conf/unfork-web/blob/main/src/routes/%2Bpage.svx)
