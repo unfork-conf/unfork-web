@@ -1,0 +1,39 @@
+### 1. Sovereign Infrastructure
+Building the foundational layer for autonomy and resilience.
+
+*Mesh networks, self-hosting, Tor/I2P/mixnets, DNS alternatives, 3D printing, off-grid power, censorship-resistant routing, convivial tools*
+
+## 2. Sovereign Economics
+Alternatives to institutional capture and structural dependency.
+
+*Bitcoin, privacy currencies, mutual aid networks, cooperative economics, prediction markets, self-custody, agorism, solidarity economies, gift networks*
+
+### 3. Sovereign Communication & Identity
+Decentralized social networks and self-sovereign identity.
+
+*Nostr, ActivityPub, AT Protocol, E2E encrypted messaging, P2P architectures, DIDs, pseudonymity strategies, federated systems*
+
+### 4. Sovereign Knowledge
+Preserving and sharing information without centralized gatekeepers.
+
+*Censorship-resistant publishing, shadow libraries, decentralized search, information preservation, community knowledge, alternative education*
+
+### 5. Anti-Institutional Principles
+Resisting capture, hierarchy, and our reflex to recreate what we escaped.
+
+*Cypherpunk manifesto, crypto-anarchism, anarcho-capitalism, agorism, autonomism, left-libertarianism, do-ocracy, forkability, creative deviance*
+
+### 6. Security & Privacy
+Operational security and cryptographic techniques for protection.
+
+*Threat modeling, opsec practices, cryptographic tools, surveillance resistance, privacy-enhancing technologies*
+
+### 7. Coordination Without Hierarchy
+Organizing through practice rather than governance.
+
+*DAOs, do-ocracy, consensus mechanisms, community organizing, fluid organization, peer coordination, collective intelligence, temporary structures, exit over voice*
+
+### 8. Parallel Structures & Creative Practice
+Building alternatives through direct action and recovering weird spaces.
+
+*Hackerspaces, maker culture, DIY ethics, experimental art, community workshops, autonomous zones, creative deviance, strange projects*
