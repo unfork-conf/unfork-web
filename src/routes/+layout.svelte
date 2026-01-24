@@ -12,7 +12,7 @@
 </svelte:head>
 
 <div class="relative">
-	<div class="static font-mono text-[23vw] pr-16 group hover:text-cyan-600 transition-color duration-500 leading-[1.1]">
+	<div class="static text-[23vw] pr-16 group hover:text-cyan-600 transition-color duration-500 leading-[1.1]">
 		<span class="-rotate-180 group-hover:-rotate-360 inline-flex items-center duration-1000">un</span>fork
 	</div>
 	<div class="ml-[10vw] mb-10 text-[4vw] mt-6 flex gap-[4vw] italic">
