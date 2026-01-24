@@ -3,7 +3,7 @@ Building the foundational layer for autonomy and resilience.
 
 *Mesh networks, self-hosting, Tor/I2P/mixnets, DNS alternatives, 3D printing, off-grid power, censorship-resistant routing, convivial tools*
 
-## 2. Sovereign Economics
+### 2. Sovereign Economics
 Alternatives to institutional capture and structural dependency.
 
 *Bitcoin, privacy currencies, mutual aid networks, cooperative economics, prediction markets, self-custody, agorism, solidarity economies, gift networks*
