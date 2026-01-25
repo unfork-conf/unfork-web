@@ -13,5 +13,3 @@ This conference demonstrates what's possible—coordination without sponsors, hi
 This is where different traditions—FLOSS culture, crypto-anarchism, left-libertarian thought, autonomist movements—find common ground. Where we stop debating and start building. Whether you arrived through Bakunin or Rothbard, Tor or co-ops, free software or community kitchens—we face the same challenge: building genuine self-determination that resists capture and recovers creative deviance.
 
 The future is what we build together. This invites everyone who understands our biggest obstacle is our tendency toward institutionalization. Who sees technical freedom without social transformation is insufficient. Who's ready to get weird again. Fork this. Improve it. Build the world it describes.
-
-[Edit manifesto](https://github.com/unfork-conf/unfork-web/blob/main/src/routes/%2Bpage.svx)

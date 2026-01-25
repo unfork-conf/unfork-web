@@ -8,9 +8,9 @@
 *Work in progress.. 🏗️*
 
 ## Assemblies
-
 *Be the first community to join!*
 
 ## Contributors
 
-* [tree 木](https://jumble.social/users/npub1k23nutfrjhts0f23lszraskm3dj4h7lyj4h2m7km6c26zrm7rfeqguwga2)
+### Event production
+* [tree 木](https://jumble.social/users/npub1k23nutfrjhts0f23lszraskm3dj4h7lyj4h2m7km6c26zrm7rfeqguwga2) - coordination, web, infra
