@@ -30,6 +30,8 @@ None of the communities has been asked. three.js is MIT (`lib/three-LICENSE.txt`
 
 ## Links and seeds
 
+- Everything that can be opened has a link, and its card has a button that copies it: `#community/…`, `#topic/…`, `#kitchen/…`, `#toilets/3`, `#art/…`, `#place/hall-2`, `#boat/…`, `#wheels/4`, `#hidden/…`, `#agora`, `#show/toilets`. What somebody adds lives only in their own browser, so it has none.
+- `#circle/title/x-y` opens a conversation or stage. If it is not there, `recall` in `crowd.js` lets it form again on that spot, but only with a title from our word lists, never with words from the link.
 - `#handle` opens the card of a coordinator or guest (`#wslyvh`), `#name-from-town-number` that of an invented person. The card has a button that copies the link.
 - `?seed=word` grows another ground and other people. No seed means `unfork`. The link also carries the number of people (`people`) and the moment (`at`, hours since Monday 00:00) when they are not the usual ones.
 - The same seed, number of people and moment open as the same gathering in every browser: `EXACT` in `site.js` replaces the parts of `Math` that browsers round differently, and `anew` in `crowd.js` puts everything back before a week is lived through. Use neither `Math.random` nor the real clock in `site.js` or `crowd.js`. Once it plays, each screen goes its own way, because steps follow the speed of the device. Communities somebody adds stay in their own browser and change the result there.

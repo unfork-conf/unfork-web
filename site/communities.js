@@ -34,7 +34,8 @@ Seattle Community Network | seattlecommunitynetwork.org | A community-run mobile
 dn42 | dn42.dev | A practice internet run by hobbyists | quiet
 FIPS | fips.network | An encrypted mesh that runs over any connection
 TollGate | tollgate.me | Neighbours selling each other Wi-Fi for tiny bitcoin payments
-Český radioklub | www.crk.cz | Czech amateur radio operators | trees`);
+Český radioklub | www.crk.cz | Czech amateur radio operators | trees
+The Things Network | thethingsnetwork.org | Open network for small sensors, shared by the people who put up its antennas`);
 V(0, 'Names and routing', 'quiet', ['Who gave the internet its phone book?', 'A name nobody can take from you', 'Routing around a border', 'Peers without addresses'], `
 Handshake | handshake.org | Decentralised naming and certificate authority
 GNUnet | gnunet.org | GNU’s framework for secure peer-to-peer networking
@@ -99,7 +100,8 @@ Farm Hack | farmhack.org | Open tools for resilient farming
 OpenEnergyMonitor | openenergymonitor.org | Open tools for measuring energy | power
 REScoop.eu | www.rescoop.eu | A federation of citizen energy co-ops
 Som Energia | www.somenergia.coop | A renewable energy co-op in Spain
-Permakultura (CS) | www.permakulturacs.cz | The Czech permaculture association`);
+Permakultura (CS) | www.permakulturacs.cz | The Czech permaculture association
+Nea Guinea | neaguinea.org | Teaches small wind turbines, solar and self-reliance from Greece`);
 V(0, 'Open hardware', 'power', ['Printing the missing part', 'A laptop you can take apart', 'Who is allowed to fix this?', 'Launch your own satellite, slowly', 'Plastic in, chair out'], `
 RepRap | reprap.org | The 3D printer that prints its own parts
 Prusa Research | prusa3d.com | 3D printers from Prague
@@ -119,7 +121,10 @@ FreeCAD | www.freecad.org | Open 3D modelling for real objects
 e-NABLE | enablingthefuture.org | Volunteers 3D printing free hands and arms
 Sensor.Community | sensor.community | Air sensors built and hosted by citizens
 Safecast | safecast.org | Open radiation and environment data
-RoboDoupě | robodoupe.cz | A Czech robotics community`);
+RoboDoupě | robodoupe.cz | A Czech robotics community
+apertus° | apertus.org | Open cinema camera made by the people who film with it
+My Human Kit | myhumankit.org | Disabled people and makers build their own aids together
+Open Source Medical Supplies | opensourcemedicalsupplies.org | Checked designs for medical things you can make locally`);
 V(0, 'Free software', 'road', ['How do you fork a friendship?', 'Who maintains the thing everyone needs?', 'First patch, held by many hands', 'Thirty years of mailing lists', 'Leaving Big Tech one app at a time'], `
 Debian | debian.org | Volunteer-made operating system
 Free Software Foundation Europe | fsfe.org | People and policy for software freedom
@@ -159,7 +164,8 @@ LEAP | leap.se | Encryption tools for service providers`);
 V(0, 'Repair', 'power', ['Bring something broken', 'The right to open your own things', 'A toaster, an hour, three strangers', 'What is really worth fixing?'], `
 Restart Project | therestartproject.org | Repair parties, and the right to repair
 iFixit | www.ifixit.com | Repair manuals written by everyone
-Opravárna | www.opravarna.cz | A Czech network of repairers`);
+Opravárna | www.opravarna.cz | A Czech network of repairers
+Fixit Clinic | fixitclinic.org | Bring a broken thing, take it apart with somebody who has done it before`);
 
 // ---- 1 Sovereign economics
 V(1, 'Bitcoin in daily life', 'road', ['Money your grandmother could use without asking anyone', 'Pay for soup without a bank', 'Has anyone here actually lived without a bank?', 'A township that runs on bitcoin', 'Lost keys, true stories'], `
@@ -228,7 +234,17 @@ No Name Kitchen | www.nonamekitchen.org | Food and care for people on the move
 Community Exchange System | www.community-exchange.org | Local exchange groups around the world
 Sardex | www.sardexpay.net | A mutual credit network from Sardinia | road
 Bread Cooperative | bread.coop | Solidarity tools from a worker co-op | road
-Schumacher Center | centerforneweconomics.org | Local currencies and community land | quiet`);
+Schumacher Center | centerforneweconomics.org | Local currencies and community land | quiet
+Duniter | duniter.org | Software behind the Ğ1, a currency its members create in equal shares
+Community Forge | communityforge.net | Free sites for local exchange groups and time banks
+Mutual Aid Disaster Relief | mutualaiddisasterrelief.org | Solidarity, not charity, after storms and floods
+Refugees Welcome | refugees-welcome.net | Finds refugees a room in a shared home, not a camp
+Cooperation Town | cooperation.town | Neighbours who buy their food together
+Karrot | karrot.world | Tool for groups that save and share food
+Solikyl | solikyl.se | Shared fridges on the streets of Sweden
+Réseau Accorderie | accorderie.ca | An hour for an hour, in neighbourhoods across Quebec
+Broodfonds | broodfonds.nl | Self-employed people who cover for each other when ill
+Boston Ujima Project | ujimaboston.com | Neighbours vote on where their shared money goes`);
 V(1, 'Co-ops', 'open', ['Buying the house together, for good', 'A platform its drivers own', 'Meetings that end on time', 'One member, one vote, many dishes'], `
 Platform Cooperativism Consortium | platform.coop | Helps people start platform co-ops
 International Cooperative Alliance | ica.coop | Voice of co-operatives worldwide
@@ -245,7 +261,14 @@ CoopCycle | coopcycle.org | Bike delivery co-ops
 Cooperation Jackson | cooperationjackson.org | A solidarity economy in Mississippi
 Mondragon | www.mondragon-corporation.com | Worker co-ops from the Basque Country
 IWW | www.iww.org | A union for all workers
-Microsolidarity | www.microsolidarity.cc | Small groups that look after each other | trees`);
+Microsolidarity | www.microsolidarity.cc | Small groups that look after each other | trees
+RIPESS | ripess.org | World network of the solidarity economy
+MOBA | moba.coop | Co-operative housing pioneers from central and south-eastern Europe
+Exit to Community | e2c.how | How a start-up can end up belonging to its users
+Guerrilla Translation | guerrillatranslation.org | Translators who run their own commons-minded co-op
+Coopaname | coopaname.coop | Self-employed people in France sharing one co-operative
+Cooperativa Integral Catalana | cooperativa.cat | Everything a life needs, organised from below
+Community Economies | communityeconomies.org | Researchers of the economies that never make the news`);
 V(1, 'Prediction and justice markets', 'road', ['Bet on whether this circle agrees', 'What does the crowd know?', 'A jury of strangers', 'When being right pays, who listens?'], `
 Augur | augur.net | Decentralised prediction markets
 Manifold | manifold.markets | Playful prediction markets
@@ -289,7 +312,8 @@ Open Source Collective | oscollective.org | A fiscal home for open-source projec
 Open Source Pledge | opensourcepledge.com | Companies that pay their maintainers
 Drips | www.drips.network | Streams money to the software you depend on
 Hypercerts | hypercerts.org | Records who did good work and who funded it
-Goteo | www.goteo.org | Crowdfunding for the commons`);
+Goteo | www.goteo.org | Crowdfunding for the commons
+The Commons Conservancy | commonsconservancy.org | A legal home for projects that do not want to found one`);
 
 // ---- 2 Communication and identity
 V(2, 'Nostr', 'road', ['One key, every app', 'Run a relay from your backpack', 'Zapping a stranger', 'What happens when nobody can ban you?'], `
@@ -400,7 +424,8 @@ Open Food Facts | world.openfoodfacts.org | What is in your food, made public
 iNaturalist | www.inaturalist.org | People recording nature together | trees
 OpenAlex | openalex.org | An open index of the world's research
 COMMUNIA | communia-association.org | Defends the public domain
-Common Crawl | commoncrawl.org | An open copy of the web`);
+Common Crawl | commoncrawl.org | An open copy of the web
+The Maintainers | themaintainers.org | For those who keep things going after the launch party`);
 V(3, 'Search you control', 'quiet', ['Searching without being watched', 'The web that search engines forgot', 'Finding things by asking people'], `
 SearXNG | docs.searxng.org | Private search you can host yourself
 Marginalia | marginalia-search.com | Independent search for the small web
@@ -418,7 +443,8 @@ Hack Club | hackclub.com | Teenagers making things
 Recurse Center | www.recurse.com | A retreat for programmers | quiet
 School of Machines | www.schoolofma.org | Art and technology school in Berlin
 School for Poetic Computation | sfpc.study | Code, poetry and politics
-Czechitas | www.czechitas.cz | Teaches women in Czechia to code | road`);
+Czechitas | www.czechitas.cz | Teaches women in Czechia to code | road
+Ecoversities | ecoversities.org | Alliance of people and places rethinking what a university is`);
 V(3, 'Publishing under pressure', 'open', ['Protecting a source', 'A leak, step by step', 'Reporting from a place without a free press', 'Filming the police and staying safe'], `
 Freedom of the Press Foundation | freedom.press | Defends press freedom
 SecureDrop | securedrop.org | Lets sources send documents safely
@@ -599,7 +625,9 @@ Snapshot | snapshot.org | Off-chain voting
 Metagov | metagov.org | Laboratory for digital governance
 RaidGuild | www.raidguild.org | A guild of web3 builders
 Developer DAO | www.developerdao.com | Developers learning together
-Hats Protocol | www.hatsprotocol.xyz | Roles a community can give and take back`);
+Hats Protocol | www.hatsprotocol.xyz | Roles a community can give and take back
+BlockchainGov | blockchaingov.eu | Research into how blockchains are really governed
+SeeDAO | seedao.xyz | Chinese-speaking community learning and building together`);
 V(6, 'Deciding together', 'open', ['Decide something together before the soup is ready', 'Consent is not agreement', 'Where do we disagree less than we think?', 'A town that writes its own budget', 'Who does the dishes in a do-ocracy?'], `
 Loomio | loomio.com | Decisions without endless meetings
 Decidim | decidim.org | Participatory democracy platform from Barcelona
@@ -616,7 +644,12 @@ DemocracyNext | www.demnext.org | New institutions for citizens' assemblies
 CONSUL Democracy | consuldemocracy.org | Open participation software for cities
 Citizen OS | citizenos.com | Group decisions online
 Collective Intelligence Project | www.cip.org | Decisions about technology, made together
-Murmurations | murmurations.network | Helps communities find each other`);
+Murmurations | murmurations.network | Helps communities find each other
+Newspeak House | newspeak.house | London college and home for political technologists
+CommunityRule | communityrule.info | Write down how your group decides, on one page
+OpenCivics | opencivics.co | Network of people working on civic infrastructure
+Communecter | communecter.org | Free social network for a town and its commons
+Network Nations | networknations.network | Self-governing communities that need no territory`);
 V(6, 'Pop-up villages', 'road', ['What happens in week three', 'A town for one month', 'Who cooks in a network state?', 'Coming back to ordinary life'], `
 Edge City | edgecity.live | Frontier tech community in pop-up villages
 Zuzalu City | zuzalu.city | Tools for pop-up city communities
@@ -643,7 +676,30 @@ Suderbyn | suderbyn.se | An ecovillage on a Swedish island
 Longo maï | www.prolongomaif.ch | Farming co-operatives since 1973
 Foundation for Intentional Community | www.ic.org | A directory of ways to live together
 Transition Network | transitionnetwork.org | Towns preparing for a different future
-Closer | closer.earth | Tools for regenerative villages`);
+Closer | closer.earth | Tools for regenerative villages
+Cloughjordan Ecovillage | thevillage.ie | Ecovillage beside an old Irish town
+Dancing Rabbit | dancingrabbit.org | Ecovillage in rural Missouri
+Liminal Village | liminalvillage.com | Open-source village in central Italy
+Kommune Niederkaufungen | kommune-niederkaufungen.de | Some 80 people with one shared purse
+Lakabe | lakabe.org | Village in the Basque mountains, brought back to life by its squatters
+LILAC | lilac.coop | Straw-bale homes in Leeds with rent tied to income
+Can Batlló | canbatllo.org | Factory in Barcelona taken over by its neighbours
+Communa | communa.be | Turns empty buildings in Brussels into places for people
+Holzmarkt 25 | holzmarkt.com | A village by the river in the middle of Berlin
+Hôtel Pasteur | hotelpasteur.fr | A house in Rennes lent to whoever wants to try something
+Life Itself | lifeitself.org | Shared homes and research for a wiser society
+SquareOne Villages | squareonevillages.org | Tiny-home villages owned as co-ops`);
+V(6, 'Land and bioregions', 'trees', ['Which river do you live on?', 'Who looks after a field that belongs to nobody?', 'Borders drawn by water', 'What grew here before the car park?', 'Buying land so that nobody can sell it'], `
+Commonland | commonland.com | Restores whole landscapes together with those who live there
+Bioregional Weaving Labs | bioregionalweavinglabs.org | Regions across Europe learning to mend their land together
+Design School for Regenerating Earth | design-school-for-regenerating-earth.mn.co | Study groups organised by watershed instead of by country
+Regen Network | regen.network | Public ledger for the care of land
+OASA | oasa.earth | Buys land out of the market, for good
+Fibershed | fibershed.org | Clothes grown, dyed and sewn in one region
+Solidarische Landwirtschaft | solidarische-landwirtschaft.org | Farms in Germany paid for by the people they feed
+farmOS | farmos.org | Free software for keeping track of a farm
+Local Futures | localfutures.org | Has argued for local economies since the seventies
+Sarvodaya | sarvodaya.org | Village self-help movement in Sri Lanka`);
 V(6, 'Hosting strangers', 'road', ['How do you make a friend after thirty?', 'Best stranger you ever slept near', 'Tell me about your town', 'Trust, without stars'], `
 Couchers | couchers.org | Non-profit couch surfing
 Trustroots | trustroots.org | Travellers hosting each other
@@ -721,7 +777,12 @@ Distributed Design | distributeddesign.eu | Designs that travel, objects that do
 Maker Faire | makerfaire.com | Show what you made
 DIYbio | diybio.org | Biology outside the institution
 Open Insulin | openinsulin.org | Insulin a community can make
-Waag Futurelab | waag.org | Open labs for technology and society`);
+Waag Futurelab | waag.org | Open labs for technology and society
+Fab City | fab.city | Cities that want to make what they use
+Habibi.Works | habibi.works | Open workshops with refugees in northern Greece
+Tzoumakers | tzoumakers.gr | Village workshop for farmers in the Greek mountains
+Buinho | buinho.pt | Makerspace and residency in a village in Alentejo
+Rural Hackers | ruralhackers.com | Technology, art and village life in Galicia`);
 V(7, 'Art that misbehaves', 'open', ['A prank with consequences', 'Art nobody asked permission for', 'Paint it before it gets dark', 'Strange projects, show and tell'], `
 Ztohoven | ztohoven.com | Czech guerrilla art group
 Cross Club | crossclub.cz | Prague club built from scrap metal
@@ -813,5 +874,6 @@ ValleyDAO | www.valleydao.bio | Funds synthetic biology
 OpenFlexure | openflexure.org | A microscope you can print
 Gathering for Open Science Hardware | openhardware.science | Open tools for every lab
 OpenWorm | openworm.org | A worm, simulated together
-iGEM | www.igem.org | Student synthetic biology`);
+iGEM | www.igem.org | Student synthetic biology
+BioCurious | biocurious.org | Community biology lab in Silicon Valley`);
 })();

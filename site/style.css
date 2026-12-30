@@ -179,3 +179,6 @@ i.t{background:var(--k-t)}i.s{background:var(--k-s)}i.m{background:var(--k-m)}i.
 .pair{display:flex;gap:8px}.pair input{flex:1;min-width:0}.pair button{flex:none;align-self:stretch;margin-top:4px;padding:0 14px;border-radius:12px;background:var(--wash);font-weight:600;font-size:14px}
 .nowbox .acts{flex-wrap:wrap}
 #labels .egg>span{background:#f2b632;color:#22302a;border-radius:50%;padding:4px 7px;font-weight:700}#labels .egg.known>span{border-radius:11px;padding:5px 9px}
+#tree .lnk{display:inline-block;width:auto;min-height:36px;margin:2px 0 6px;padding:0 12px;border-radius:18px;background:var(--wash);font-size:14px;font-weight:600}
+.aka{font-weight:400;color:var(--soft)}#crewl b,#guestl b{display:block;font-size:14px;font-weight:500}
+#card .tag{flex-wrap:wrap}
