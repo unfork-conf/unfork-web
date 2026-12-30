@@ -59,7 +59,6 @@
     <div id="kinds" class="chips" role="radiogroup" aria-label="What would you start?"></div>
     <label class="field" for="what">Call it<input id="what" type="text" maxlength="60" autocomplete="off"></label>
     <button id="spot" class="main wide">Pick a spot on the ground</button>
-    <label class="slide" for="crowd"><span>People over the week <b id="crowdv">6,500</b></span><input id="crowd" type="range" min="1000" max="15000" step="250" value="6500"></label>
     <p class="note">A simulation of five days, Wednesday to Sunday, with two days of building before and two of packing up after. The people are invented, and so is what they do. The communities are real, but none of them has been asked yet.</p>
     </div>
   </section>
@@ -67,6 +66,8 @@
     <h1>Who is here</h1>
     <h2>Coordinators</h2>
     <div id="crewl" class="two"></div>
+    <h2>Special guest</h2>
+    <div id="guestl" class="two"></div>
     <h2>Everyone else</h2>
     <div id="kfigs" class="figs"></div>
     <div id="kbar" class="bar" aria-hidden="true"></div>
@@ -76,7 +77,7 @@
     <p id="folkn" class="note" role="status"></p>
     <div id="folkl" class="ppl"></div>
     <button id="more" class="more">Show 30 more</button>
-    <p class="note">Everyone except the coordinators is invented. The split between communities and visitors, and when people come and go, are assumptions. Apart from @convivialtree, none of the coordinators has been asked yet.</p>
+    <p class="note">Everyone except the coordinators and the special guest is invented. The split between communities and visitors, and when people come and go, are assumptions. Apart from @convivialtree, none of the coordinators has been asked yet, and neither has the guest. The lines about them come from their public profiles on X.</p>
   </section>
   <section id="who" hidden>
     <h1>Who could be here</h1>
@@ -134,7 +135,15 @@
 
 <div id="clock"><button id="play" aria-label="Pause"></button><output id="hour" for="day">14:00</output>
   <div id="line"><div id="days" role="group" aria-label="Jump to a day"></div><svg id="curve" viewBox="0 0 216 20" preserveAspectRatio="none" aria-hidden="true"></svg><input id="day" type="range" min="0" max="215.75" step="0.25" value="86" aria-label="Moment of the week"></div>
+  <button id="many" aria-expanded="false" aria-controls="manybox" aria-label="Number of people"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.6"/><path d="M2.5 19.5c0-3.8 2.9-6 6.5-6s6.5 2.2 6.5 6M15.5 4.9a3.4 3.4 0 010 6.3M18 14.2c2.2.9 3.5 2.7 3.5 5.3"/></svg><span id="manyv">6,500</span></button>
   <select id="speed" aria-label="Speed"><option value="1">1×</option><option value="4">4×</option><option value="10">10×</option><option value="30">30×</option></select></div>
+<div id="manybox" role="group" aria-label="Number of people" hidden>
+  <label class="slide" for="crowd"><span>People over the week <b id="crowdv">6,500</b></span><input id="crowd" type="range" min="1000" max="15000" step="250" value="6500"></label>
+  <dl id="manyl"></dl>
+  <label class="field" for="seed">Seed<span class="pair"><input id="seed" type="text" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="dice" type="button">New one</button></span></label>
+  <button id="share" type="button" class="main wide">Copy a link to this moment</button>
+  <p class="note">The same seed, number of people and moment open as the same gathering for everybody. From there each one goes its own way.</p>
+</div>
 <div id="ctrl" role="group" aria-label="Map view">
   <button id="zin" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id="zout" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
   <button id="rl" aria-label="Turn left"><svg viewBox="0 0 24 24"><path d="M5 5v5h5M5.6 10a7.5 7.5 0 1 1-.6 5"/></svg></button><button id="rr" aria-label="Turn right"><svg viewBox="0 0 24 24"><path d="M19 5v5h-5M18.400 10a7.500 7.500 0 1 0 .6 5"/></svg></button>

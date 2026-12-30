@@ -11,11 +11,14 @@ A push to `main` publishes `site/` to https://unfork.now through GitHub Pages (`
 | `communities.js` | The wish list: visions, communities, session topics, and where each likes to camp |
 | `people.js` | The nine themes and colours, invented people, what they start, kitchens, how fast each service works (`services`), who rides what and how fast (`rides`), art stations (`art`) and party names (`parties`) |
 | `site.js` | Where people walk and how each community picks its spot; how many kitchens, toilets and so on (`spread(...)`) |
-| `team.js` | The coordinators: handles only. Tree is first; the others come from a public post |
+| `team.js` | The coordinators and the special guest. Tree is first; the others come from a public post. The lines about them come from their public X profiles (December 2026); somebody without a line has no profile we could be sure of, so nothing is invented |
+| `people.js`, `secrets` and `whispers` | Small things hidden on the ground, and answers the search gives to a few odd questions |
 | `crowd.js` | How many people fit (`NMAX`), the agora in Hall 1, the jetty and boats, the coordinators’ rounds, sleep (the share who stay in town is `town` in `people.js`), meeting, starting things, stages, and the count of who has met whom (`meet`, up to four new people each time somebody sits down) |
 | `people.js`, `week` | The days, when it opens and ends, the moment the page opens at, and what gets built. Who comes and goes when is in `crowd.js`, under “the week” |
 | `people.js`, `full` and `first` | How many people it takes for every community to be here, and which communities come at any size |
 | `people.js` again | How many come as external visitors (`visitors`), and the scarf colours that mark each community (`bands`) |
+| `people.js`, `services` | Kitchens, toilets, showers and the rest. How many there are follows the number of people (`few` and `usual` in `crowd.js`) |
+| `ui.js`, `campCard` | The card of one community: when to find them, who they are close to, who they should meet |
 | `crowd.js`, `diary` | What the simulation remembers about each person: every hour of their week, whom they met on which day and where, distance covered, things started |
 | `people.js`, `shows` and `tongues` | What people can show others, and which languages they speak, by town |
 | `ui.js`, `personCard` | The card of one person, with its charts and introductions |
@@ -24,3 +27,10 @@ A push to `main` publishes `site/` to https://unfork.now through GitHub Pages (`
 | `places.js`, `venue.js` | The ground itself, with neutral names |
 
 None of the communities has been asked. three.js is MIT (`lib/three-LICENSE.txt`).
+
+## Links and seeds
+
+- `#handle` opens the card of a coordinator or guest (`#wslyvh`), `#name-from-town-number` that of an invented person. The card has a button that copies the link.
+- `?seed=word` grows another ground and other people. No seed means `unfork`. The link also carries the number of people (`people`) and the moment (`at`, hours since Monday 00:00) when they are not the usual ones.
+- The same seed, number of people and moment open as the same gathering in every browser: `EXACT` in `site.js` replaces the parts of `Math` that browsers round differently, and `anew` in `crowd.js` puts everything back before a week is lived through. Use neither `Math.random` nor the real clock in `site.js` or `crowd.js`. Once it plays, each screen goes its own way, because steps follow the speed of the device. Communities somebody adds stay in their own browser and change the result there.
+- Changing the code or the word lists changes what a seed grows.
