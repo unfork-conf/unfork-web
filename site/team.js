@@ -2,7 +2,7 @@
 // n: handle, exactly as they write it. name: the name they show in public next to the handle. x: their X profile. about: a line put together from what they say about themselves there (read in December 2026).
 // in: true once they are really taking part. guest: true for a special guest. with: the community they belong to, spelled as in communities.js; they sleep at its camp. Whoever has no line has no public profile we could be sure of: do not invent one.
 window.TEAM = [
-  { n: '@convivialtree', name: 'Tree', x: 'convivialtree', in: true, about: 'Anarcho-convivialist. Co-founder of Web3Privacy Now, ETHBrno and Gwei.cz. Misses the agoras where people gathered, debated and made sense of the world.' },
+  { n: '@convivialtree', name: 'Tree', x: 'convivialtree', in: true, rides: 'euc', about: 'Anarcho-convivialist. Co-founder of Web3Privacy Now, ETHBrno and Gwei.cz. Misses the agoras where people gathered, debated and made sense of the world.' },
   { n: '@KeenOfCoin', name: 'Coinmandeer', x: 'KeenOfCoin', with: 'Degen Grupa', about: 'Web3 interface designer and vibecoder, crypto fundamentalist and privacy seeker. Part of Web3Privacy Now.' },
   { n: 'cryptomario' },
   { n: '@iandreeacia', name: 'cia', x: 'iandreeacia', about: 'Community, events and growth. Believes that radical empathy is the new rebellion.' },
@@ -24,6 +24,6 @@ window.TEAM = [
   { n: '@jacobjelen', name: 'Jacob Jelen', x: 'jacobjelen', about: 'Product manager at Confirmo, designer, nerd and idealist.' },
   { n: '@ManuAlzuru', name: 'Manu Alzuru', x: 'ManuAlzuru', about: 'Humanist, lovepunk, engineer, DJ and optimist. Founder of ETHBarcelona and Block Ravers.' },
   { n: '@mbauwens', name: 'Michel Bauwens', x: 'mbauwens', about: 'Peer and commoner. Follows what grows out of peer-to-peer and the commons, with the P2P Foundation wiki.' },
-  { n: '@chrishobcroft', x: 'chrishobcroft', guest: true, about: 'Works for everyone, by their own account. On X since June 2007.' },
+  { n: '@chrishobcroft', x: 'chrishobcroft', guest: true, with: 'Uncloud Open Research', about: 'Works for everyone, by their own account. On X since June 2007.' },
   { n: 'Matesak', guest: true, with: 'Degen Grupa' }
 ];

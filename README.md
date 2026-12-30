@@ -11,7 +11,7 @@ A push to `main` publishes `site/` to https://unfork.now through GitHub Pages (`
 | `communities.js` | The wish list: visions, communities, session topics, and where each likes to camp |
 | `people.js` | The nine themes and colours, invented people, what they start, kitchens, how fast each service works (`services`), who rides what and how fast (`rides`), art stations (`art`) and party names (`parties`) |
 | `site.js` | Where people walk and how each community picks its spot; how many kitchens, toilets and so on (`spread(...)`) |
-| `team.js` | The coordinators and the special guest. Tree is first; the others come from a public post. The lines about them come from their public X profiles (December 2026); somebody without a line has no profile we could be sure of, so nothing is invented |
+| `team.js` | The coordinators and the special guest. Tree is first; the others come from a public post. The lines about them come from their public X profiles (December 2026); somebody without a line has no profile we could be sure of, so nothing is invented. `with` is their community, `rides` what they get around on |
 | `people.js`, `secrets` and `whispers` | Small things hidden on the ground, and answers the search gives to a few odd questions |
 | `crowd.js` | How many people fit (`NMAX`), the agora in Hall 1, the jetty and boats, the coordinators’ rounds, sleep (the share who stay in town is `town` in `people.js`), meeting, starting things, stages, and the count of who has met whom (`meet`, up to four new people each time somebody sits down) |
 | `people.js`, `week` | The days, when it opens and ends, the moment the page opens at, and what gets built. Who comes and goes when is in `crowd.js`, under “the week” |
@@ -23,6 +23,10 @@ A push to `main` publishes `site/` to https://unfork.now through GitHub Pages (`
 | `people.js`, `shows` and `tongues` | What people can show others, and which languages they speak, by town |
 | `ui.js`, `personCard` | The card of one person, with its charts and introductions |
 | `ui.js` | Compact and full pane, floating search and map filters, cards, the People tab, the Numbers tab, clock (`RATE` = festival hours per second) |
+| `layers.js` | The map layers: crowds, wifi, noise, shade, light at night, walks to the nearest toilet, water, food and first aid, neighbourhoods, meetings, main paths, and what to keep free. Each has its own numbers, colours and sentence |
+| `ui.js`, `svcCard` | The card of one service: how busy it is by the hour, what it uses up, who comes and from where |
+| `crowd.js`, `estimate` | Visits to services. Hours somebody watches are counted; hours that are skipped are estimated from how often people go (`EAT`, `WAKE`, `OFTEN`), which comes within about a fifth of the counted ones. What a visit uses up is `needs` in `people.js`, and a guess |
+| `crowd.js`, `outline` | The outline round whatever is under the pointer |
 | `world.js` | The 3D ground, light through the day, camera |
 | `places.js`, `venue.js` | The ground itself, with neutral names |
 
@@ -31,6 +35,7 @@ None of the communities has been asked. three.js is MIT (`lib/three-LICENSE.txt`
 ## Links and seeds
 
 - Everything that can be opened has a link, and its card has a button that copies it: `#community/…`, `#topic/…`, `#kitchen/…`, `#toilets/3`, `#art/…`, `#place/hall-2`, `#boat/…`, `#wheels/4`, `#hidden/…`, `#agora`, `#show/toilets`, and one word per service: `#info/2`, `#care/1`, `#night-safety/3`, `#sauna/1`. `#show/night-safety` also draws the lanes kept free for a fire engine, `#show/step-free` the step-free routes. Both are worked out from the paved ground on the map and nobody has checked them on site. What somebody adds lives only in their own browser, so it has none.
+- `#layer/wifi` opens the map with a layer on: `crowds`, `wifi`, `noise`, `shade`, `light`, `walk-toilets`, `walk-water`, `walk-food`, `walk-first-aid`, `topics`, `meetings`, `paths`, `fire-lanes`, `step-free-routes`. How far wifi reaches and how loud a stage is are assumptions, see `wifi` and `LOUD` in `layers.js`.
 - `#circle/title/x-y` opens a conversation or stage. If it is not there, `recall` in `crowd.js` lets it form again on that spot, but only with a title from our word lists, never with words from the link.
 - `#handle` opens the card of a coordinator or guest (`#wslyvh`), `#name-from-town-number` that of an invented person. The card has a button that copies the link.
 - `?seed=word` grows another ground and other people. No seed means `unfork`. The link also carries the number of people (`people`) and the moment (`at`, hours since Monday 00:00) when they are not the usual ones.

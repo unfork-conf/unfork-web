@@ -86,7 +86,8 @@ Immich | immich.app | Your photos on your own server
 Pi-hole | pi-hole.net | Blocks ads for a whole home network
 Start9 | start9.com | Personal servers anyone can run
 Turris | www.turris.com | Open routers made in Czechia
-Zulip | zulip.com | Open, organised team chat`);
+Zulip | zulip.com | Open, organised team chat
+Uncloud Open Research | | Thinkers and hackers rebuilding the web on a decentralised backbone`);
 V(0, 'Off-grid and low-tech', 'trees', ['How small can a power grid be?', 'A website that sleeps when it is cloudy', 'Tools that make us capable, tools that make us tenants', 'Computing with what is already there', 'What is enough?'], `
 Libre Solar | libre.solar | Open building blocks for DC energy
 Low-tech Magazine | solar.lowtechmagazine.com | Solar-powered magazine about simpler technology
@@ -501,7 +502,8 @@ Mises.cz | mises.cz | Czech home of Austrian economics
 Liberální institut | libinst.cz | Czech classical liberal institute
 INESS | iness.sk | Slovak institute for economic freedom
 Atlas Network | www.atlasnetwork.org | Connects freedom think tanks
-FEE | fee.org | Free-market education`);
+FEE | fee.org | Free-market education
+Svobodný přístav | pristav.urza.cz | Czech home port for anarcho-capitalists, where anyone may anchor in peace`);
 V(4, 'Lunarpunks', 'trees', ['Reading the lunarpunk manifesto in the dark', 'Solarpunk by day, lunarpunk by night', 'An anonymous DAO: who is in it?', 'Building the counter-economy'], `
 LunarDAO | lunardao.net | A lunarpunk DAO that funds privacy tools
 DarkFi | dark.fi | An anonymous network, chat and tools for communities`);

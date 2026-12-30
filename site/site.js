@@ -184,7 +184,7 @@ const settle = (com, vision, wait) => { const l = byVision.get(vision); let k = 
   order.forEach(v => { const l = v.list.filter(c => !alone(c) && !indoor.has(c)), f = v.list.filter(alone); while (l.length) { const c = l.shift(), m = [0, 1, 1, 2, 2, 3][rnd() * 6 | 0]; c.guests = l.splice(0, m); f.push(c); } fires.set(v, f); });
   const light = (c, v) => { const k = settle(c, v, true); (c.guests || []).forEach(g => late.push([g, v, k])); if (!k) late.push([c, v, null]); };
   order.forEach(v => fires.get(v).filter(c => c.wheels && c.wheels.length).forEach(c => light(c, v))); for (let r = 0; r < order[0].list.length; r++) order.forEach(v => { const c = fires.get(v).filter(c => !(c.wheels && c.wheels.length))[r]; if (c) light(c, v); });
-  late.forEach(([c, v, h]) => { if (h && join(c, v, h)) return; const l = camps.filter(k => !k.host && !k.hall && k.vision === v && k !== h).sort((a, b) => a.guests.length - b.guests.length); l.some(k => join(c, v, k)) || camps.filter(k => !k.host && !k.hall && k.theme === v.theme).some(k => join(c, v, k)); }); // no room there: the next fire over
+  late.forEach(([c, v, h]) => { if (h && join(c, v, h)) return; const l = camps.filter(k => !k.host && !k.hall && k.vision === v && k !== h).sort((a, b) => a.guests.length - b.guests.length); l.some(k => join(c, v, k)) || camps.filter(k => !k.host && !k.hall && k.theme === v.theme).some(k => join(c, v, k)) || camps.filter(k => !k.host && !k.hall && !k.guests.length).some(k => join(c, v, k)); }); // no room there: the next fire over
   for (let m = 1; m < 7; m++) camps.forEach(k => k.hall || pitch(k, m)); // every fire is lit, now the tents go up around them, one each in turn
 }
 // a few more came on wheels: some to a community, some on their own, all where a van could get to
@@ -212,5 +212,5 @@ for (let t = 0; t < 9000 && secrets.length < WORDS.secrets.length; t++) { const 
 tentsAll.forEach(t => { for (const u of t.v ? [-5, 0, 5] : [0]) { const c = toC(t.x + (u && Math.cos(t.f) * u), t.y + (u && Math.sin(t.f) * u)); if (surf[c] === 1 || surf[c] === 3) cost[c] = 12; } }); // walk around tents, not through them
 
 const drop = k => { unpitch(k); byVision.set(k.vision, byVision.get(k.vision).filter(q => q !== k)); };
-return { lamps, onGround: (x, y) => { const k = kind[fi(x, y)]; return k > 0 && k < 4; }, secrets, SEED, again, AGORA, dock, edge, onLawn, dEdge, lawn, FW, FH, Q, art, wheels, toBody, services, clearOf, V, S, GW, GH, OY, INF, N, surf, cost, field, next, toC, cx, cy, box, pip, rnd, pick, clamp, gates, reach, busy, isRoad, dRoad, dBlock, dWater, wood, woodTop, lakes, hallIds, hallAt, camps, meadows, inMeadow, tentsAll, solo, settle, drop, tentFree, WHY };
+return { lamps, kind, onGround: (x, y) => { const k = kind[fi(x, y)]; return k > 0 && k < 4; }, secrets, SEED, again, AGORA, dock, edge, onLawn, dEdge, lawn, FW, FH, Q, art, wheels, toBody, services, clearOf, V, S, GW, GH, OY, INF, N, surf, cost, field, next, toC, cx, cy, box, pip, rnd, pick, clamp, gates, reach, busy, isRoad, dRoad, dBlock, dWater, wood, woodTop, lakes, hallIds, hallAt, camps, meadows, inMeadow, tentsAll, solo, settle, drop, tentFree, WHY };
 })();
