@@ -35,7 +35,8 @@ dn42 | dn42.dev | A practice internet run by hobbyists | quiet
 FIPS | fips.network | An encrypted mesh that runs over any connection
 TollGate | tollgate.me | Neighbours selling each other Wi-Fi for tiny bitcoin payments
 Český radioklub | www.crk.cz | Czech amateur radio operators | trees
-The Things Network | thethingsnetwork.org | Open network for small sensors, shared by the people who put up its antennas`);
+The Things Network | thethingsnetwork.org | Open network for small sensors, shared by the people who put up its antennas
+Blackbox | blackbox.host | Offline kit with local AI, mesh radio and payments`);
 V(0, 'Names and routing', 'quiet', ['Who gave the internet its phone book?', 'A name nobody can take from you', 'Routing around a border', 'Peers without addresses'], `
 Handshake | handshake.org | Decentralised naming and certificate authority
 GNUnet | gnunet.org | GNU’s framework for secure peer-to-peer networking
@@ -58,7 +59,8 @@ WebTorrent | webtorrent.io | Streaming torrents in the browser
 Syncthing | syncthing.net | Keeps files in sync between your own devices
 DWeb | getdweb.net | Gatherings for people building a decentralised web | trees
 Hyphanet | www.hyphanet.org | The original Freenet, still running
-Peergos | peergos.org | Encrypted, peer-to-peer files and social space`);
+Peergos | peergos.org | Encrypted, peer-to-peer files and social space
+Freedom Browser | freedombrowser.eth.limo | Open-source browser with Swarm and IPFS built in`);
 V(0, 'Local-first software', 'trees', ['Software that works in a forest', 'Two people edited the same line. Now what?', 'Your notes should outlive the company', 'Syncing over a walk and a handshake'], `
 Ink & Switch | inkandswitch.com | Independent lab for tools for thought
 Automerge | automerge.org | Library for collaborative local-first apps
@@ -207,7 +209,8 @@ Stratum V2 | stratumprotocol.org | An open mining protocol
 SeedSigner | seedsigner.com | Build your own bitcoin signing device
 RoboSats | learn.robosats.org | Private person-to-person bitcoin exchange over Tor
 Payjoin | payjoin.org | Bitcoin payments that say less about you
-Alby | getalby.com | Open lightning wallets and tools`);
+Alby | getalby.com | Open lightning wallets and tools
+Ideal | ideal.group | Advanced cryptography for a more private bitcoin`);
 V(1, 'Private money', 'quiet', ['Cash, but online', 'Why your salary is nobody’s business', 'Paying privately, taxed honestly?', 'Zero knowledge, explained with an orange'], `
 Monero | getmonero.org | Private digital money
 Zcash | z.cash | Currency built on zero-knowledge proofs
@@ -218,7 +221,10 @@ Monero Konferenco | www.monerokon.org | The Monero community's own conference
 Feather Wallet | featherwallet.org | A free Monero desktop wallet
 BasicSwap | basicswapdex.com | Swap coins directly, with no middleman
 Firo | firo.org | A currency built for privacy
-Grin | grin.mw | A lightweight private currency`);
+Grin | grin.mw | A lightweight private currency
+Cake Wallet | cakewallet.com | A wallet that leaves the keys with you
+Walletbeat | walletbeat.eth.limo | Independent ratings of Ethereum wallets
+Sovright | sovright.com | Tools for choosing who sees your data; began with Zcash`);
 V(1, 'Mutual aid and local money', 'trees', ['What do we owe each other when nobody is counting?', 'Can a gift economy survive this many strangers?', 'A fund for when the river floods', 'One hour of yours for one of mine', 'Free food, no questions'], `
 Grassroots Economics | grassrootseconomics.org | Community currencies in Kenya and beyond
 Sarafu Network | sarafu.network | Swapping community vouchers
@@ -277,7 +283,8 @@ Metaculus | metaculus.com | Community forecasting
 Kleros | kleros.io | Disputes settled by crowd juries
 Degen Grupa | | Crypto degens from Plzeň | 1 atego | 1 truck
 Samotsvety | samotsvety.org | A small team of forecasters
-Seer | seer.pm | An open prediction market`);
+Seer | seer.pm | An open prediction market
+Strato | strato.nexus | A blockchain for finance, prediction markets and games`);
 V(1, 'Ethereum and public goods', 'road', ['Funding what everyone uses and nobody pays for', 'What would you fund with no committee?', 'What is Ethereum for, honestly?', 'Vote with your neighbour, not against them', 'Things built once and used by all'], `
 Ethereum Foundation | ethereum.foundation | Supports Ethereum’s development
 Protocol Guild | protocolguild.org | Funds Ethereum’s core contributors
@@ -301,7 +308,14 @@ Crypto Commons Association | www.crypto-commons.org | Meets in the Alps about di
 1Hive | 1hive.org | A community funding public goods together
 Greenpill Network | greenpill.network | Local chapters for regenerative projects | trees
 ReFi DAO | refidao.com | Regenerative finance, locally rooted | trees
-Security Alliance | securityalliance.org | Volunteers who answer when crypto is hacked`);
+Security Alliance | securityalliance.org | Volunteers who answer when crypto is hacked
+Flashbots | www.flashbots.net | Research into fairer, more private transactions
+MetaMask | metamask.io | The wallet many people first meet Ethereum with
+1kx | 1kx.capital | Research-driven investors in open networks
+Consensys Diligence | diligence.security | Checks smart contracts for holes
+ETHPanda | ethpanda.org | Network of Chinese-speaking Ethereum builders
+Ethereum Silviculture Society | | Tends public goods the way others tend forests
+Zisk | zisk.technology | Open-source tools for zero-knowledge proofs`);
 V(1, 'Paying for the commons', 'open', ['Say thank you with money', 'How we got our first grant', 'Transparent budgets, awkward silences', 'Is a donation a job?'], `
 Open Collective | opencollective.com | Transparent money for groups
 Liberapay | liberapay.com | Recurring donations for creators
@@ -314,7 +328,8 @@ Open Source Pledge | opensourcepledge.com | Companies that pay their maintainers
 Drips | www.drips.network | Streams money to the software you depend on
 Hypercerts | hypercerts.org | Records who did good work and who funded it
 Goteo | www.goteo.org | Crowdfunding for the commons
-The Commons Conservancy | commonsconservancy.org | A legal home for projects that do not want to found one`);
+The Commons Conservancy | commonsconservancy.org | A legal home for projects that do not want to found one
+GCC | www.gccofficial.org | A fund that keeps the digital commons going`);
 
 // ---- 2 Communication and identity
 V(2, 'Nostr', 'road', ['One key, every app', 'Run a relay from your backpack', 'Zapping a stranger', 'What happens when nobody can ban you?'], `
@@ -361,7 +376,8 @@ Blacksky | blackskyweb.xyz | Community-run tools on an open protocol
 Muni Town | muni.town | A collective building the open social web
 IndieWeb | indieweb.org | Your own website as your home
 Neocities | neocities.org | Free, handmade websites
-Gemini | geminiprotocol.net | A small, quiet alternative to the web | quiet`);
+Gemini | geminiprotocol.net | A small, quiet alternative to the web | quiet
+Mask Network | www.mask.io | A portal from social media to an open internet`);
 V(2, 'Encrypted messengers', 'quiet', ['Being forgotten on purpose', 'Messages with no account and no number', 'Chatting when the internet is off', 'Letters, radio, relays: how we stayed in touch', 'One chat app to talk to them all?'], `
 Signal | signal.org | Private messenger run by a non-profit
 SimpleX | simplex.chat | Messenger without user IDs
@@ -379,7 +395,8 @@ Marmot | marmot.build | Encrypted group chats tied to nostr identities
 Tox | tox.chat | Peer-to-peer calls and messages
 Snikket | snikket.org | Private messaging for your own circle, on XMPP
 Jitsi | jitsi.org | Open video calls
-OnionShare | onionshare.org | Share files and chat over Tor`);
+OnionShare | onionshare.org | Share files and chat over Tor
+Status | status.app | Private messenger, wallet and browser in one`);
 V(2, 'Identity you hold yourself', 'quiet', ['Who are you when nobody can verify it?', 'Eleven years under a pseudonym', 'Proving your age and nothing else', 'Signing each other’s keys'], `
 Decentralized Identity Foundation | identity.foundation | Standards for identity you control
 Solid | solidproject.org | Keep your data in your own store
@@ -389,7 +406,9 @@ Keyoxide | keyoxide.org | Prove which accounts are yours
 MyData | mydata.org | People in charge of their personal data
 BrightID | www.brightid.org | Prove you are one person, without saying who
 ZKPassport | zkpassport.id | Prove a fact without showing the passport
-Internet Identity Workshop | internetidentityworkshop.com | A long-running identity unconference`);
+Internet Identity Workshop | internetidentityworkshop.com | A long-running identity unconference
+human.tech | human.tech | Digital identity and private payments, with people in control
+Rarimo | rarimo.com | Prove your age or name without handing it over`);
 
 // ---- 3 Sovereign knowledge
 V(3, 'Keeping what matters', 'quiet', ['Books worth copying by hand', 'Saving a website the night before it dies', 'An encyclopedia for a school with no signal', 'What did your grandmother know that you don’t?', 'Shadow libraries: rescue or theft?'], `
@@ -468,7 +487,8 @@ V(4, 'Cypherpunks and crypto-anarchists', 'road', ['What did the cypherpunks get
 Paralelná Polis | paralelnapolis.sk | Crypto-anarchist space in Slovakia
 Logos | logos.co | Technology for parallel societies
 CryptoParty | cryptoparty.in | Learn encryption from each other
-Dark Prague | dark.events | Grew out of the Institute of Cryptoanarchy`);
+Dark Prague | dark.events | Grew out of the Institute of Cryptoanarchy
+Institute of Free Technology | free.technology | Start-up studio defending digital liberties`);
 V(4, 'Free cities', 'open', ['Start a country, bring a tent', 'Can you leave without going anywhere?', 'What a private city still can’t buy', 'Exit, voice, or a boat'], `
 Liberland | liberland.org | Self-declared republic on the Danube
 Free Cities Foundation | free-cities.org | Supports self-governing territories
@@ -555,7 +575,10 @@ Tuta | tuta.com | Encrypted email and calendar
 Rosenpass | rosenpass.eu | Keeps VPNs safe from future computers
 uBlock Origin | github.com/gorhill/uBlock | An ad and tracker blocker
 OSTIF | ostif.org | Security audits for open source
-Fileverse | fileverse.io | Encrypted documents, written together`);
+Fileverse | fileverse.io | Encrypted documents, written together
+Brave | brave.com | A browser that blocks ads and trackers
+Ludlow Institute | www.ludlowinstitute.org | Teaches people to protect their privacy
+NeverLocal | neverlocal.com | Explored the frontier of quantum cryptography`);
 V(5, 'Web3 privacy', 'road', ['Is a public ledger compatible with a private life?', 'Prove it without showing it', 'Privacy as a team sport', 'Donating without leaving a trace'], `
 Web3Privacy Now | web3privacy.info | Community defending privacy in web3
 Privacy Stewards of Ethereum | pse.dev | Privacy research for Ethereum
@@ -567,7 +590,20 @@ Noir | noir-lang.org | A language for private apps
 ZK Hack | zkhack.dev | Learn zero knowledge by breaking it
 ZKProof | zkproof.org | Open standards for zero knowledge | quiet
 Anoma | anoma.net | An operating system for many chains
-rotki | rotki.com | Track your crypto without telling anyone`);
+rotki | rotki.com | Track your crypto without telling anyone
+Armada | armada.wtf | Crowdfunded privacy for stablecoins
+Fairblock | www.fairblock.network | Confidential transactions for blockchains
+FAT Solutions | fatsolutions.xyz | Zero-knowledge tools people can actually use
+Fhenix | www.fhenix.io | Lets Ethereum compute on encrypted data
+Fluidkey | www.fluidkey.com | Private payments through stealth addresses
+INTMAX | intmax.io | A private payments layer on Ethereum
+IPTF | iptf.ethereum.org | Confidential systems for institutions on Ethereum
+Palliora | palliora.org | Finance and AI on data nobody else can see
+Privacy Pools | privacypools.com | Private payments on public chains
+Shutter Network | shutter.network | Threshold encryption against front-running
+Taceo | taceo.io | Adds privacy to blockchains already in use
+Teleport Computer | router.teleport.computer | Cryptography turned into working systems
+Warptoad | warptoad.org | One crowd to hide in, across many chains`);
 V(5, 'Digital rights', 'road', ['How a bad law gets stopped', 'What would you tell a minister in two minutes?', 'Reading your own data, all 400 pages', 'Sue them, politely', 'Cameras on our street'], `
 Electronic Frontier Foundation | eff.org | Defends rights in the digital world
 European Digital Rights | edri.org | Network of digital rights groups
@@ -599,7 +635,11 @@ Internet Freedom Foundation | internetfreedom.in | Digital rights in India
 Derechos Digitales | www.derechosdigitales.org | Digital rights in Latin America
 R3D | r3d.mx | Digital rights in Mexico
 SMEX | smex.org | Digital rights in West Asia and North Africa
-7amleh | 7amleh.org | Palestinian digital rights`);
+7amleh | 7amleh.org | Palestinian digital rights
+Coin Center | coincenter.org | Defends open blockchains in public policy
+European Ethereum Institute | ethereum.institute | Works for fair crypto rules in Europe
+Infinite Garden | | Where digital rights meet decentralised tech
+Plexos Institute | www.plexosinstitute.org | Public digital infrastructure for Latin America`);
 V(5, 'Protecting people at risk', 'quiet', ['Freedom tech under a dictatorship', 'Someone took your phone at the border', 'Finding spyware', 'Resting, when the work never stops'], `
 Human Rights Foundation | hrf.org | Stands with people under tyranny
 Front Line Defenders | frontlinedefenders.org | Protects human rights defenders
@@ -614,7 +654,8 @@ Qurium | www.qurium.org | Safe hosting for threatened media
 HURIDOCS | huridocs.org | Helps human rights groups keep evidence
 The Engine Room | www.theengineroom.org | Helps activists use technology well
 Chayn | www.chayn.co | Open resources for survivors of abuse
-Digital Defense Fund | digitaldefensefund.org | Security help for reproductive rights groups`);
+Digital Defense Fund | digitaldefensefund.org | Security help for reproductive rights groups
+Sentinel Alliance | www.sentinelalliance.org | Spyware victims and experts fighting spyware`);
 
 // ---- 6 Coordination without hierarchy
 V(6, 'DAOs', 'road', ['A treasury with no treasurer', 'What went wrong in ours', 'Voting is the easy part', 'Exit over voice?'], `
@@ -629,7 +670,10 @@ RaidGuild | www.raidguild.org | A guild of web3 builders
 Developer DAO | www.developerdao.com | Developers learning together
 Hats Protocol | www.hatsprotocol.xyz | Roles a community can give and take back
 BlockchainGov | blockchaingov.eu | Research into how blockchains are really governed
-SeeDAO | seedao.xyz | Chinese-speaking community learning and building together`);
+SeeDAO | seedao.xyz | Chinese-speaking community learning and building together
+Jito | www.jito.network | Network infrastructure for Solana, run by a DAO
+Factory Labs | | Studies incentives and how people coordinate
+Ethereum Governance AI | x.com/EthereumGovAI | Tries out AI in decentralised governance`);
 V(6, 'Deciding together', 'open', ['Decide something together before the soup is ready', 'Consent is not agreement', 'Where do we disagree less than we think?', 'A town that writes its own budget', 'Who does the dishes in a do-ocracy?'], `
 Loomio | loomio.com | Decisions without endless meetings
 Decidim | decidim.org | Participatory democracy platform from Barcelona
@@ -651,7 +695,8 @@ Newspeak House | newspeak.house | London college and home for political technolo
 CommunityRule | communityrule.info | Write down how your group decides, on one page
 OpenCivics | opencivics.co | Network of people working on civic infrastructure
 Communecter | communecter.org | Free social network for a town and its commons
-Network Nations | networknations.network | Self-governing communities that need no territory`);
+Network Nations | networknations.network | Self-governing communities that need no territory
+Vocdoni | vocdoni.io | Open-source online voting anyone can verify`);
 V(6, 'Pop-up villages', 'road', ['What happens in week three', 'A town for one month', 'Who cooks in a network state?', 'Coming back to ordinary life'], `
 Edge City | edgecity.live | Frontier tech community in pop-up villages
 Zuzalu City | zuzalu.city | Tools for pop-up city communities
@@ -690,7 +735,8 @@ Communa | communa.be | Turns empty buildings in Brussels into places for people
 Holzmarkt 25 | holzmarkt.com | A village by the river in the middle of Berlin
 Hôtel Pasteur | hotelpasteur.fr | A house in Rennes lent to whoever wants to try something
 Life Itself | lifeitself.org | Shared homes and research for a wiser society
-SquareOne Villages | squareonevillages.org | Tiny-home villages owned as co-ops`);
+SquareOne Villages | squareonevillages.org | Tiny-home villages owned as co-ops
+Mother AI | www.hellomother.co.uk | One shared place for a family’s calendar, meals and tasks`);
 V(6, 'Land and bioregions', 'trees', ['Which river do you live on?', 'Who looks after a field that belongs to nobody?', 'Borders drawn by water', 'What grew here before the car park?', 'Buying land so that nobody can sell it'], `
 Commonland | commonland.com | Restores whole landscapes together with those who live there
 Bioregional Weaving Labs | bioregionalweavinglabs.org | Regions across Europe learning to mend their land together

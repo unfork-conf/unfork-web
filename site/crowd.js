@@ -2,7 +2,7 @@
 // Every community has its own fire. Between them people start circles, and a circle that draws people with different visions can become a stage.
 (function () {
 const Math = window.EXACT;
-const { T, CX, CY, scene, env, clamp, C } = A, X = WORDS, S0 = SITE, { V, S, GW, GH, INF, surf, cost, toC, cx, cy, pip, gates, reach, hallAt, camps, lakes, hallIds, rnd, pick } = S0, NMAX = 15000, MAXC = 900;
+const { T, CX, CY, scene, env, clamp, C } = A, X = WORDS, S0 = SITE, { V, S, GW, GH, INF, surf, cost, toC, cx, cy, pip, gates, reach, hallAt, camps, lakes, hallIds, rnd, pick } = S0, NMAX = 15000, MAXC = 1000;
 const between = r => r[0] + rnd() * (r[1] - r[0]), centre = A.centre, mod = h => ((h % 24) + 24) % 24, fields = new Map(), field = c => { let f = fields.get(c); if (!f) fields.set(c, f = S0.field(c)); return f; };
 const clear = (() => { const o = new Float32Array(GW * GH); for (let c = 0; c < o.length; c++) { if (!cost[c]) continue; const i = c % GW, j = c / GW | 0; let r = 1; out: for (; r < 6; r++) for (let v = -r; v <= r; v++) for (let u = -r; u <= r; u++) { if (Math.max(Math.abs(u), Math.abs(v)) !== r) continue; const a = i + u, e = j + v; if (a < 0 || e < 0 || a >= GW || e >= GH || !cost[e * GW + a] || (surf[e * GW + a] === 5) !== (surf[c] === 5)) break out; } o[c] = r * S; } return o; })();
 
