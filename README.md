@@ -9,7 +9,7 @@ A push to `main` publishes `site/` to https://unfork.now through GitHub Pages (`
 | File | What to change there |
 | --- | --- |
 | `communities.js` | The wish list: visions, communities, session topics, and where each likes to camp |
-| `people.js` | The nine themes and colours, invented people, what they start, kitchens, how fast each service works (`services`), who rides what and how fast (`rides`), art stations (`art`) and party names (`parties`) |
+| `people.js` | The nine themes (Open AI is the ninth), one more for whoever fits none of them, their colours, invented people, what they start, kitchens, how fast each service works (`services`), who rides what and how fast (`rides`), art stations (`art`) and party names (`parties`) |
 | `site.js` | Where people walk and how each community picks its spot; how many kitchens, toilets and so on (`spread(...)`) |
 | `team.js` | The coordinators and the special guest. Tree is first; the others come from a public post. The lines about them come from their public X profiles (December 2026); somebody without a line has no profile we could be sure of, so nothing is invented. `with` is their community, `rides` what they get around on |
 | `people.js`, `secrets` and `whispers` | Small things hidden on the ground, and answers the search gives to a few odd questions |
@@ -17,16 +17,17 @@ A push to `main` publishes `site/` to https://unfork.now through GitHub Pages (`
 | `people.js`, `week` | The days, when it opens and ends, the moment the page opens at, and what gets built. Who comes and goes when is in `crowd.js`, under “the week” |
 | `people.js`, `full` and `first` | How many people it takes for every community to be here, and which communities come at any size |
 | `people.js` again | How many come as external visitors (`visitors`), and the scarf colours that mark each community (`bands`) |
-| `people.js`, `services` | All 20 kinds, from kitchens and toilets to washing-up, internet, care team, info points, night safety, family area, step-free points, shelter, tool library, lockers, shuttle, swap market, laundry and sauna: words, opening hours (`h`), who needs them (`share`) and how many there are for the number of people (`few`, `usual`) |
+| `people.js`, `train` | The festival shuttle (called `train` in the code): names of the shuttles, seats, stops. The line itself is `VENUE.line` in `venue.js`, down the middle of the roads; nothing is placed on a road (`offRoad` in `site.js`); how it drives, and how many run at which size (`fleet`), is in `crowd.js` |
+| `people.js`, `services` | All 20 kinds, from kitchens and toilets to washing-up, internet, care team, info points, night safety, family area, step-free points, shelter, tool library, lockers, bus to town, swap market, laundry and sauna: words, opening hours (`h`), who needs them (`share`) and how many there are for the number of people (`few`, `usual`) |
 | `ui.js`, `campCard` | The card of one community: when to find them, who they are close to, who they should meet |
 | `crowd.js`, `diary` | What the simulation remembers about each person: every hour of their week, whom they met on which day and where, distance covered, things started |
 | `people.js`, `shows` and `tongues` | What people can show others, and which languages they speak, by town |
 | `ui.js`, `personCard` | The card of one person, with its charts and introductions |
-| `ui.js` | Compact and full pane, floating search and map filters, cards, the People tab, the Numbers tab, clock (`RATE` = festival hours per second) |
+| `ui.js` | Compact and full pane, floating search and map filters, cards, the People tab, the Numbers tab, clock. Speeds are true: 1× is one second per second, and people never move slower than real walking pace (`PACE` in `world.js`). `PAIR` says which map layer a service brings along, `WHOLE` lists the views of the whole ground |
 | `layers.js` | The map layers: crowds, wifi, noise, shade, light at night, walks to the nearest toilet, water, food and first aid, neighbourhoods, meetings, main paths, and what to keep free. Each has its own numbers, colours and sentence |
 | `ui.js`, `svcCard` | The card of one service: how busy it is by the hour, what it uses up, who comes and from where |
 | `crowd.js`, `estimate` | Visits to services. Hours somebody watches are counted; hours that are skipped are estimated from how often people go (`EAT`, `WAKE`, `OFTEN`), which comes within about a fifth of the counted ones. What a visit uses up is `needs` in `people.js`, and a guess |
-| `crowd.js`, `outline` | The outline round whatever is under the pointer |
+| `crowd.js`, `outline` | The outline round whatever is under the pointer or has its card open |
 | `world.js` | The 3D ground, light through the day, camera |
 | `places.js`, `venue.js` | The ground itself, with neutral names |
 
@@ -35,7 +36,7 @@ None of the communities has been asked. three.js is MIT (`lib/three-LICENSE.txt`
 ## Links and seeds
 
 - Everything that can be opened has a link, and its card has a button that copies it: `#community/…`, `#topic/…`, `#kitchen/…`, `#toilets/3`, `#art/…`, `#place/hall-2`, `#boat/…`, `#wheels/4`, `#hidden/…`, `#agora`, `#show/toilets`, and one word per service: `#info/2`, `#care/1`, `#night-safety/3`, `#sauna/1`. `#show/night-safety` also draws the lanes kept free for a fire engine, `#show/step-free` the step-free routes. Both are worked out from the paved ground on the map and nobody has checked them on site. What somebody adds lives only in their own browser, so it has none.
-- `#layer/wifi` opens the map with a layer on: `crowds`, `wifi`, `noise`, `shade`, `light`, `walk-toilets`, `walk-water`, `walk-food`, `walk-first-aid`, `topics`, `meetings`, `paths`, `fire-lanes`, `step-free-routes`. How far wifi reaches and how loud a stage is are assumptions, see `wifi` and `LOUD` in `layers.js`.
+- There is one selector. `#show/…` opens a service with its colours on the map (`#show/first-aid`, `#show/festival-shuttle`) or a view of the whole ground (`#show/crowds`, `#show/noise`), and hides the other labels. Older `#layer/…` links still work. `#shuttle/…` and `#stop/…` open one shuttle or stop. How far wifi reaches and how loud a stage is are assumptions, see `wifi` and `LOUD` in `layers.js`.
 - `#circle/title/x-y` opens a conversation or stage. If it is not there, `recall` in `crowd.js` lets it form again on that spot, but only with a title from our word lists, never with words from the link.
 - `#handle` opens the card of a coordinator or guest (`#wslyvh`), `#name-from-town-number` that of an invented person. The card has a button that copies the link.
 - `?seed=word` grows another ground and other people. No seed means `unfork`. The link also carries the number of people (`people`) and the moment (`at`, hours since Monday 00:00) when they are not the usual ones.

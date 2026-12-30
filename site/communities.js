@@ -881,36 +881,41 @@ Boom Festival | www.boomfestival.org | Psychedelic culture and ecology in Portug
 Mars College | mars.college | An off-grid college in the desert
 Vibecamp | vibe.camp | A festival for friendly nerds`);
 
-// ---- 8 Outside the list
-V(8, 'Open AI models', 'road', ['What should we never hand over to a machine?', 'Running a model on a laptop in a forest', 'Who does your assistant work for?', 'Models small enough to understand', 'Should we stop?'], `
+// ---- 8 Open AI
+V(8, 'Open AI models', 'road', ['What should we never hand over to a machine?', 'Models small enough to understand', 'What is in the data?', 'Open weights, open data, or both?'], `
 EleutherAI | eleuther.ai | Non-profit, open AI research
 LAION | laion.ai | Open datasets and models
 Nous Research | nousresearch.com | Open AI training and research
 Hugging Face | huggingface.co | Shared home for open models
 Ai2 | allenai.org | Truly open AI research
+Marin | marin.community | Building models in the open
+Swiss AI | www.swiss-ai.org | Open models from Swiss universities
+Masakhane | www.masakhane.io | African languages, by Africans`);
+V(8, 'AI on your own computer', 'power', ['Running a model on a laptop in a forest', 'Who does your assistant work for?', 'How small can it get and still help?', 'Bring a machine, leave with a model'], `
 ggml | ggml.ai | AI on ordinary hardware
 Ollama | ollama.com | Run open models locally
 LocalAI | localai.io | Your own AI on your own hardware
+EXO Labs | exolabs.net | Run big models on the computers you have
+Jan | www.jan.ai | An open assistant on your own computer
+Open WebUI | openwebui.com | A self-hosted home for models
+vLLM | vllm.ai | Runs open models fast
+ComfyUI | comfy.org | Open tools for making images`);
+V(8, 'Training models together', 'road', ['A thousand small computers instead of one big one', 'Learning from data nobody has to hand over', 'Who owns a model that everybody trained?'], `
 Petals | petals.dev | Run large models together, torrent-style
 AI Horde | aihorde.net | Volunteers sharing their computers for AI
 Prime Intellect | primeintellect.ai | Training open models together
-PauseAI | pauseai.info | Campaign to pause frontier AI
-OpenMined | openmined.org | Learning from data without seeing it
 Flower | flower.ai | Training models across many devices
-EXO Labs | exolabs.net | Run big models on the computers you have
-vLLM | vllm.ai | Runs open models fast
-Jan | www.jan.ai | An open assistant on your own computer
-Open WebUI | openwebui.com | A self-hosted home for models
-ComfyUI | comfy.org | Open tools for making images
-Marin | marin.community | Building models in the open
-Swiss AI | www.swiss-ai.org | Open models from Swiss universities
+OpenMined | openmined.org | Learning from data without seeing it`);
+V(8, 'Who AI should serve', 'quiet', ['Should we stop?', 'AI as a public good', 'Who gets hurt first?', 'What a machine can’t decide for you'], `
+PauseAI | pauseai.info | Campaign to pause frontier AI
 Public AI Network | publicai.network | AI as public infrastructure
-Masakhane | www.masakhane.io | African languages, by Africans
 DAIR Institute | dair-institute.org | AI research rooted in communities | quiet
 ACS Research | acsresearch.org | Alignment of complex systems, from Prague | quiet
 LessWrong | www.lesswrong.com | A community about thinking clearly | quiet
 Efektivní altruismus Česko | www.efektivni-altruismus.cz | Doing good, carefully | quiet`);
-V(8, 'Open science', 'quiet', ['An experiment you can repeat tonight', 'Research without a university', 'How long do you want to live?', 'Papers nobody could publish'], `
+
+// ---- 9 Outside the list
+V(9, 'Open science', 'quiet', ['An experiment you can repeat tonight', 'Research without a university', 'How long do you want to live?', 'Papers nobody could publish'], `
 Foresight Institute | foresight.org | Supports ambitious, long-term science
 VitaDAO | vitadao.com | Community funding longevity research
 ResearchHub | researchhub.com | Open science discussion and funding

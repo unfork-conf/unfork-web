@@ -158,8 +158,9 @@ let W = 1, H = 1, fly = 0;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function place() {
   const v = view, s = Math.sin(v.pol); cam.position.set(v.x + Math.sin(v.az) * s * v.d, Math.cos(v.pol) * v.d, v.z + Math.cos(v.az) * s * v.d); cam.lookAt(v.x, 0, v.z);
-  cam.near = Math.max(5, v.d * .12); cam.far = v.d * 3 + 2600; cam.setViewOffset(W, H, (pad.r - pad.l) / 2, (pad.b - pad.t) / 2, W, H); cam.updateMatrixWorld();
+  cam.near = Math.max(5, v.d * .12); cam.far = v.d * 3 + 2600; cam.setViewOffset(W, H, (pan.r - pan.l) / 2, (pan.b - pan.t) / 2, W, H); cam.updateMatrixWorld();
 }
+const pan = { l: 0, r: 0, t: 0, b: 0 }, aim = { l: 0, r: 0, t: 0, b: 0 }; // how far the middle of the picture sits from the middle of the window. It only moves as part of a flight, so opening a card never makes the map jump
 const ppu = () => H / (2 * Math.tan(cam.fov * Math.PI / 360) * view.d); // screen pixels per plan unit at the target
 const edge = V.ground[0].r[0].filter((_, i) => i % 3 === 0).map(q => [q[0] - CX, q[1] - CY]);
 function home() { // fit the whole ground into the free part of the screen, turned to suit its shape
@@ -169,14 +170,14 @@ function home() { // fit the whole ground into the free part of the screen, turn
     const mx = (x0 + x1) / 2 * v.d / f, my = (y0 + y1) / 2 * v.d / f / cp; v.x += mx * c + my * s; v.z += -mx * s + my * c; v.d *= Math.max((x1 - x0) / w, (y1 - y0) / h); }
   return v;
 }
-function go(t, instant) { Object.assign(goal, t); if (instant || still) Object.assign(view, goal), fly = 0; else fly = 1; }
+function go(t, instant) { Object.assign(goal, t); Object.assign(aim, pad); if (instant || still) { Object.assign(view, goal); Object.assign(pan, aim); fly = 0; } else fly = 1; }
 function resize() { W = innerWidth; H = innerHeight; R.setPixelRatio(Math.min(small ? 2 : 2, devicePixelRatio || 1)); R.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); }
 const v3 = new T.Vector3(), ray = new T.Raycaster(), pl = new T.Plane(new T.Vector3(0, 1, 0), 0);
 function project(x, y, h) { v3.set(x - CX, h || 0, y - CY).project(cam); return [(v3.x + 1) / 2 * W, (1 - v3.y) / 2 * H, v3.z]; }
 function unproject(px, py) { ray.setFromCamera({ x: px / W * 2 - 1, y: 1 - py / H * 2 }, cam); return ray.ray.intersectPlane(pl, v3) ? [v3.x + CX, v3.z + CY] : null; }
 function frame(dt) {
-  if (fly) { const k = 1 - Math.exp(-dt * 2.6); let r = 0; for (const p of ['x', 'z', 'az', 'pol']) { r += Math.abs(goal[p] - view[p]) * (p.length > 1 ? 200 : 1); view[p] += (goal[p] - view[p]) * k; } r += Math.abs(goal.d - view.d) * .2; view.d *= Math.pow(goal.d / view.d, k); if (r < .4) fly = 0; }
+  if (fly) { const k = 1 - Math.exp(-dt * 2.6); let r = 0; for (const p of ['x', 'z', 'az', 'pol']) { r += Math.abs(goal[p] - view[p]) * (p.length > 1 ? 200 : 1); view[p] += (goal[p] - view[p]) * k; } for (const p in pan) { r += Math.abs(aim[p] - pan[p]); pan[p] += (aim[p] - pan[p]) * k; } r += Math.abs(goal.d - view.d) * .2; view.d *= Math.pow(goal.d / view.d, k); if (r < .4) fly = 0; }
   floors.material.emissiveIntensity = env.night * .45 * open; place(); R.render(scene, cam);
 }
-window.A = { T, V, CX, CY, scene, cam, R, env, view, goal, pad, pip, centre, mix, clamp, C, Tris, add, lit, setHour, setOpen, getOpen: () => open, home, go, resize, project, unproject, ppu, frame, still, small, stopFly() { fly = 0; Object.assign(goal, view); }, size: () => [W, H] };
+window.A = { PACE: .105, T, V, CX, CY, scene, cam, R, env, view, goal, pad, pip, centre, mix, clamp, C, Tris, add, lit, setHour, setOpen, getOpen: () => open, home, go, resize, project, unproject, ppu, frame, still, small, stopFly() { fly = 0; Object.assign(goal, view); }, size: () => [W, H] };
 })();
