@@ -1,0 +1,2 @@
+// The core coordinators, from a public post by Tree. Handles only: nothing else about them is written or invented here.
+window.TEAM = ['@KeenOfCoin', 'cryptomario', '@iandreeacia', '@mr_ligi', '@robdotrego', '@jensei_', '@TMIYChao', '@Domi_Zas', '@kvbik', '@LenklaH', 'niclaz', '@BabyBitProd', '@wslyvh', 'ajs', '@_czepluch', '@_franzihei', 'q9f', '@DusanKmetyo', '@jacobjelen', '@ManuAlzuru', '@mbauwens'];
