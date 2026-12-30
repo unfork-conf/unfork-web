@@ -153,6 +153,30 @@ LinuxDays | www.linuxdays.cz | A free Linux conference in Prague
 InstallFest | www.installfest.cz | A Czech open-source weekend
 Pyvec | pyvec.org | Supports the Czech Python community
 FOSDEM | fosdem.org | Europe's big free software weekend`);
+V(0, 'Linux and open-source foundations', 'road', ['Who pays for the thing everybody uses?', 'My first kernel patch, sent back twice', 'Why do you use that desktop?', 'A foundation is a garage with a lawyer', 'Installing it on whatever you brought'], `
+Linux Foundation | www.linuxfoundation.org | A home for Linux and many other open projects
+Omarchy | omarchy.org | A ready-made Linux desktop, built on Arch and Hyprland
+Hyprland | hypr.land | A tiling window manager for Linux that likes to look good
+Fedora | fedoraproject.org | Community-built Linux for laptops, servers and clouds
+openSUSE | www.opensuse.org | Free Linux systems in several flavours
+Gentoo | www.gentoo.org | A flexible Linux you put together yourself
+Alpine Linux | alpinelinux.org | A very small Linux
+Linux Mint | www.linuxmint.com | An easy, comfortable Linux desktop
+elementary OS | elementary.io | A thoughtful, ethical desktop
+Asahi Linux | asahilinux.org | Linux for Apple’s own chips
+Linux From Scratch | www.linuxfromscratch.org | A book that shows how to build your own Linux
+FreeBSD | www.freebsd.org | A free Unix-like system for servers and desktops
+OpenBSD | www.openbsd.org | A free Unix-like system, careful about security
+Apache Software Foundation | apache.org | Volunteers looking after hundreds of projects
+Eclipse Foundation | www.eclipse.org | A vendor-neutral home for open-source projects
+Free Software Foundation | www.fsf.org | Works for the freedom to use, study, share and change software
+Open Source Initiative | opensource.org | Looks after the definition of open source
+Software in the Public Interest | www.spi-inc.org | A non-profit home for projects such as Debian
+NumFOCUS | numfocus.org | Supports open code for better science
+Python Software Foundation | www.python.org/psf-landing | The people behind the Python language
+Rust Foundation | rustfoundation.org | Supports the Rust language and those who maintain it
+Mozilla Foundation | www.mozillafoundation.org | Works for an open internet
+OpenUK | openuk.uk | Speaks up for open technology in Britain`);
 V(0, 'Community servers', 'quiet', ['Who do you trust with your email?', 'Twenty years of keeping a server alive', 'What we do when the police write to us', 'Feminist servers: tea, cables, care', 'Small, slow and still online'], `
 NoLog.cz | nolog.cz | Czech collective running private services
 Riseup | riseup.net | Email and tools for activists, since 1999

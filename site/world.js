@@ -170,7 +170,8 @@ function home() { // fit the whole ground into the free part of the screen, turn
     const mx = (x0 + x1) / 2 * v.d / f, my = (y0 + y1) / 2 * v.d / f / cp; v.x += mx * c + my * s; v.z += -mx * s + my * c; v.d *= Math.max((x1 - x0) / w, (y1 - y0) / h); }
   return window.A.homed = v;
 }
-function go(t, instant) { Object.assign(goal, t); Object.assign(aim, pad); if (instant || still) { Object.assign(view, goal); Object.assign(pan, aim); fly = 0; } else fly = 1; }
+// by the shortest way round: whole turns somebody made by hand are forgotten first, or the map would unwind every one of them. (keep: the turn buttons mean the way they point)
+function go(t, instant, keep) { Object.assign(goal, t); Object.assign(aim, pad); if (!keep) view.az -= 2 * Math.PI * Math.round((view.az - goal.az) / (2 * Math.PI)); if (instant || still) { Object.assign(view, goal); Object.assign(pan, aim); fly = 0; } else fly = 1; }
 function resize() { W = innerWidth; H = innerHeight; R.setPixelRatio(Math.min(small ? 2 : 2, devicePixelRatio || 1)); R.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); }
 const v3 = new T.Vector3(), ray = new T.Raycaster(), pl = new T.Plane(new T.Vector3(0, 1, 0), 0);
 function project(x, y, h) { v3.set(x - CX, h || 0, y - CY).project(cam); return [(v3.x + 1) / 2 * W, (1 - v3.y) / 2 * H, v3.z]; }

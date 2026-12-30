@@ -175,7 +175,10 @@ i.t{background:var(--k-t)}i.s{background:var(--k-s)}i.m{background:var(--k-m)}i.
 .wk [class^=h],.ramp [class^=h]{background:color-mix(in srgb,var(--k-t) var(--p),var(--bg))}.h1{--p:26%}.h2{--p:44%}.h3{--p:62%}.h4{--p:81%}.h5{--p:100%}
 .ramp{display:flex;align-items:center;gap:2px;margin-top:8px;font-size:13px;color:var(--soft)}.ramp i{width:18px;height:12px;border-radius:2px}.ramp span:first-child{margin-right:6px}.ramp span:last-child{margin-left:6px}
 .mix{display:flex;gap:2px;height:16px;margin-top:8px}.mix i{border-radius:3px;min-width:3px}
-#card .meter.go button{display:flex;align-items:center;gap:8px;min-height:28px;text-align:left}#card .meter.go button:hover span{text-decoration:underline}.nowbox .bar{margin-top:8px}
+#card .meter.go button{display:flex;align-items:center;gap:8px;min-height:28px;text-align:left}#card .meter.go button:hover span{text-decoration:underline}
+#card .mates{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#card .mates button{min-height:30px;padding:4px 11px;border-radius:99px;background:color-mix(in srgb,currentColor 9%,transparent);font-size:14px;line-height:1.25;text-align:left}
+#card .mates button:hover{background:color-mix(in srgb,currentColor 17%,transparent)}.nowbox .bar{margin-top:8px}
 .pair{display:flex;gap:8px}.pair input{flex:1;min-width:0}.pair button{flex:none;align-self:stretch;margin-top:4px;padding:0 14px;border-radius:12px;background:var(--wash);font-weight:600;font-size:14px}
 .nowbox .acts{flex-wrap:wrap}
 #labels .egg>span{background:#f2b632;color:#22302a;border-radius:50%;padding:4px 7px;font-weight:700}#labels .egg.known>span{border-radius:11px;padding:5px 9px}
