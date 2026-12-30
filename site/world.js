@@ -164,11 +164,11 @@ const pan = { l: 0, r: 0, t: 0, b: 0 }, aim = { l: 0, r: 0, t: 0, b: 0 }; // how
 const ppu = () => H / (2 * Math.tan(cam.fov * Math.PI / 360) * view.d); // screen pixels per plan unit at the target
 const edge = V.ground[0].r[0].filter((_, i) => i % 3 === 0).map(q => [q[0] - CX, q[1] - CY]);
 function home() { // fit the whole ground into the free part of the screen, turned to suit its shape
-  const w = Math.max(120, W - pad.l - pad.r - 70), h = Math.max(120, H - pad.t - pad.b - 60), a = w / h, v = { x: 0, z: 0, d: 3000, az: a > 1.7 ? -.3 : a > 1 ? -.3 - (1.7 - a) * .6 : -.75 - Math.min(1, (1 - a) * 1.6) * .5, pol: .74 };
+  const w = Math.max(120, W - pad.l - pad.r - (W <= 640 ? 36 : 70)), h = Math.max(120, H - pad.t - pad.b - 60), a = w / h, v = { x: 0, z: 0, d: 3000, az: a > 1.7 ? -.3 : a > 1 ? -.3 - (1.7 - a) * .6 : -.75 - Math.min(1, (1 - a) * 1.6) * .5, pol: .74 };
   const f = H / (2 * Math.tan(cam.fov * Math.PI / 360)), s = Math.sin(v.az), c = Math.cos(v.az), sp = Math.sin(v.pol), cp = Math.cos(v.pol);
   for (let k = 0; k < 14; k++) { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const q of edge) { const X = q[0] - v.x, Z = q[1] - v.z, r = X * c - Z * s, b = X * s + Z * c, dep = v.d - b * sp, sx = r / dep * f, sy = b * cp / dep * f; x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy); }
     const mx = (x0 + x1) / 2 * v.d / f, my = (y0 + y1) / 2 * v.d / f / cp; v.x += mx * c + my * s; v.z += -mx * s + my * c; v.d *= Math.max((x1 - x0) / w, (y1 - y0) / h); }
-  return v;
+  return window.A.homed = v;
 }
 function go(t, instant) { Object.assign(goal, t); Object.assign(aim, pad); if (instant || still) { Object.assign(view, goal); Object.assign(pan, aim); fly = 0; } else fly = 1; }
 function resize() { W = innerWidth; H = innerHeight; R.setPixelRatio(Math.min(small ? 2 : 2, devicePixelRatio || 1)); R.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); }
