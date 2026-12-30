@@ -202,3 +202,4 @@ i.t{background:var(--k-t)}i.s{background:var(--k-s)}i.m{background:var(--k-m)}i.
 .plain{list-style:none;margin:6px 0 0;padding:0;font-size:15px}.plain li{padding:6px 0;border-top:1px solid var(--line)}
 @media(max-width:640px){#others .small{display:flex}}
 #others:not([hidden])~#near{display:none}
+#labels .way>span{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 4h6v16h-6M4 12h11M11 8l4 4-4 4'/%3E%3C/svg%3E");display:flex;align-items:center;gap:5px;padding:4px 9px 4px 6px;border-radius:7px;background:#ffd23f;color:#22302a;font-weight:700;box-shadow:0 0 0 1.5px #22302a}#labels .way>span::before{content:"";flex:none;width:14px;height:14px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
