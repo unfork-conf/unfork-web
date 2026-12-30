@@ -27,16 +27,16 @@
 @media(prefers-reduced-motion:reduce){#ring,#ring:after{animation:none}#ring i,#boot{transition:none}}
 </style>
 <link rel="preload" href="lib/three.min.js" as="script">
-<link rel="preload" href="venue.js" as="script">
-<link rel="preload" href="places.js" as="script">
-<link rel="preload" href="people.js" as="script">
-<link rel="preload" href="communities.js" as="script">
-<link rel="preload" href="site.js" as="script">
-<link rel="preload" href="world.js" as="script">
-<link rel="preload" href="team.js" as="script">
-<link rel="preload" href="crowd.js" as="script">
-<link rel="preload" href="ui.js" as="script">
-<link rel="stylesheet" href="style.css">
+<link rel="preload" href="venue.js?v=dev" as="script">
+<link rel="preload" href="places.js?v=dev" as="script">
+<link rel="preload" href="people.js?v=dev" as="script">
+<link rel="preload" href="communities.js?v=dev" as="script">
+<link rel="preload" href="site.js?v=dev" as="script">
+<link rel="preload" href="world.js?v=dev" as="script">
+<link rel="preload" href="team.js?v=dev" as="script">
+<link rel="preload" href="crowd.js?v=dev" as="script">
+<link rel="preload" href="ui.js?v=dev" as="script">
+<link rel="stylesheet" href="style.css?v=dev">
 </head>
 <body>
 <div id="boot"><div id="ring" aria-hidden="true"></div><div><b>A new kind of gathering</b><p id="bootmsg" role="status">Getting the map</p></div></div>
@@ -157,7 +157,7 @@
     if (failed) return;
     if (k === parts.length) return painted(function () { painted(function () { if (failed) return; removeEventListener('error', broke); boot.className = 'gone'; setTimeout(function () { boot.remove(); }, 700); }); });
     if (says[parts[k]]) msg.textContent = says[parts[k]];
-    (says[parts[k]] ? painted : function (go) { go(); })(function () { var s = document.createElement('script'); s.src = parts[k]; s.onload = function () { ring.children[k].className = 'in'; next(k + 1); }; s.onerror = function () { fail('Part of the page didn’t load.'); }; document.body.appendChild(s); });
+    (says[parts[k]] ? painted : function (go) { go(); })(function () { var s = document.createElement('script'); s.src = parts[k] + (k ? '?v=dev' : ''); s.onload = function () { ring.children[k].className = 'in'; next(k + 1); }; s.onerror = function () { fail('Part of the page didn’t load.'); }; document.body.appendChild(s); });
   })(0);
 })();
 </script>
