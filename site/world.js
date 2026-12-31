@@ -82,15 +82,15 @@ const townU = { uBg: { value: C('#fff') }, uNight: { value: 0 } };
       float water=step(.9,c.b-c.r+.35)*step(c.r,.5);
       vec3 land=uBg*(uNight>.0?mix(c.r*1.02,2.05-c.r*1.02,uNight*.55):c.r*1.02);
       vec3 k=mix(land,mix(vec3(.42,.70,.74),vec3(.10,.30,.36),uNight)*mix(1.,.9,uNight)*.55+uBg*.45,water);
-      float d=length(w/vec2(1120.,860.));gl_FragColor=vec4(k,1.-smoothstep(.72,1.02,d));}` })), -30);
+      float d=length(w/vec2(1120.,860.));gl_FragColor=vec4(k,1.-smoothstep(.72,1.02,d));}` })), -30).userData.map = true;
 }
 
 // ---------- the ground itself, painted in plan order in one draw call ----------
-const lit = o => new T.MeshLambertMaterial(Object.assign({ vertexColors: true }, o));
+let soil = null; const lit = o => new T.MeshLambertMaterial(Object.assign({ vertexColors: true }, o));
 {
   const K = { grass: ['#8fb04a', '#96b650', '#88aa46'].map(C), path: [C('#e6cfa4')], pave: [C('#d9c3a0')], water: [C('#2f9fbe')] }, t = new Tris();
   V.ground.forEach((g, i) => { const k = K[g.c][g.c === 'grass' ? i % 3 : 0]; t.flat(g.r, 0, k); });
-  const m = add(new T.Mesh(t.geo(), lit({ depthWrite: false, side: T.DoubleSide })), -20); m.receiveShadow = true;
+  const m = add(new T.Mesh(t.geo(), lit({ depthWrite: false, side: T.DoubleSide })), -20); soil = m; m.receiveShadow = true;
   { const n = m.geometry.attributes.normal; for (let i = 0; i < n.count; i++) n.setXYZ(i, 0, 1, 0); }
 }
 
@@ -133,7 +133,7 @@ function build(list, hall) {
 }
 function T_merge(t) { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(t.p, 3)); return g; }
 for (const [h, z] of [['H2', 11], ['H3', 6]]) V.build.push({ s: 'flat', hall: 1, h: z, p: V.halls[h] }); // these two came without walls
-build(V.build.filter(b => !b.hall), false); build(V.build.filter(b => b.hall), true);
+const houses = build(V.build.filter(b => !b.hall), false), halls = build(V.build.filter(b => b.hall), true);
 const floors = (() => { const t = new Tris(); for (const k in V.halls) t.flat([V.halls[k]], .12, C('#e2c79a')); const m = add(new T.Mesh(t.geo(), lit({ side: T.DoubleSide, emissive: C('#ff9d5c'), emissiveIntensity: 0 })), 0); m.receiveShadow = true; return m; })();
 let open = 0;
 function setOpen(v) { // roofs lift away so you can see who is inside
@@ -195,7 +195,13 @@ function project(x, y, h) { v3.set(x - CX, h || 0, y - CY).project(cam); return 
 function unproject(px, py) { ray.setFromCamera({ x: px / W * 2 - 1, y: 1 - py / H * 2 }, cam); return ray.ray.intersectPlane(pl, v3) ? [v3.x + CX, v3.z + CY] : null; }
 function frame(dt) {
   if (fly) { const k = 1 - Math.exp(-dt * 2.6); let r = 0; for (const p of ['x', 'z', 'az', 'pol']) { r += Math.abs(goal[p] - view[p]) * (p.length > 1 ? 200 : 1); view[p] += (goal[p] - view[p]) * k; } for (const p in pan) { r += Math.abs(aim[p] - pan[p]); pan[p] += (aim[p] - pan[p]) * k; } r += Math.abs(goal.d - view.d) * .2; view.d *= Math.pow(goal.d / view.d, k); if (r < .4) fly = 0; }
-  floors.material.emissiveIntensity = env.night * .45 * Math.max(open, eye.k); place(); R.render(scene, cam);
+  floors.material.emissiveIntensity = env.night * .45 * Math.max(open, eye.k); place(); if (window.A.plain && eye.k < .02) flatMap(() => R.render(scene, cam)); else R.render(scene, cam);
 }
-window.A = { PACE: .105, T, V, CX, CY, scene, cam, R, env, view, goal, pad, pip, centre, mix, clamp, C, Tris, add, lit, setHour, setOpen, getOpen: () => open, home, go, resize, project, unproject, ppu, frame, still, small, eye, eyeFrom, eyeBack, stopFly() { fly = 0; Object.assign(goal, view); }, size: () => [W, H] };
+// ---------- the plain map: only ground, water, paths and buildings in pale flat tones, so that the colours of a layer can be read. Whatever else belongs on it carries userData.map ----------
+const flatMap = (() => { let l = null; const ink = new T.Color(), dusk = C('#5f727a'), K = [[C('#e6cfa4'), C('#ffffff')], [C('#d9c3a0'), C('#dfe0da')], [C('#2f9fbe'), C('#a9cbd6')]], grass = C('#f3f3ec');
+  const flat = (m, f, o) => { const g = m.geometry.clone(), p = g.attributes.position, n = g.attributes.normal, c = g.attributes.color, k = new T.Color(); for (let i = 0; i < p.count; i++) { k.setRGB(c.getX(i), c.getY(i), c.getZ(i)); f(k, n.getY(i), p, i); c.setXYZ(i, k.r, k.g, k.b); } const q = new T.Mesh(g, new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide, depthWrite: o > 0, transparent: o < 0 })); q.renderOrder = o; q.visible = false; q.userData.flat = true; scene.add(q); return q; };
+  const make = () => { const at = scene.children.slice(), house = lid => (k, y, p, i) => { k.set(Math.abs(y) > .5 ? '#c3c8c4' : '#a4aca9'); if (lid) p.setY(i, Math.min(p.getY(i), 2.4)); };
+    l = [flat(soil, k => { const e = K.find(q => Math.abs(q[0].r - k.r) + Math.abs(q[0].g - k.g) + Math.abs(q[0].b - k.b) < .02); k.copy(e ? e[1] : grass); }, -20), flat(houses[0], house(), 1), flat(houses[1], house(), 1), flat(halls[0], house(true), 1), flat(floors, k => k.set('#e3e6e1'), 0)]; return at; };
+  return draw => { if (!l) make(); ink.set('#ffffff').lerp(dusk, env.night); const was = scene.children.map(o => o.visible); scene.children.forEach(o => { if (o.isMesh || o.isLine || o.isGroup) o.visible = !!o.userData.flat || (o.visible && !!o.userData.map); }); l.forEach(m => m.material.color.copy(ink)); const s = R.shadowMap.needsUpdate; R.shadowMap.needsUpdate = false; draw(); R.shadowMap.needsUpdate = s; scene.children.forEach((o, i) => { o.visible = was[i]; }); }; })();
+window.A = { plain: false, PACE: .105, T, V, CX, CY, scene, cam, R, env, view, goal, pad, pip, centre, mix, clamp, C, Tris, add, lit, setHour, setOpen, getOpen: () => open, home, go, resize, project, unproject, ppu, frame, still, small, eye, eyeFrom, eyeBack, stopFly() { fly = 0; Object.assign(goal, view); }, size: () => [W, H] };
 })();

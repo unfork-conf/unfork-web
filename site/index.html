@@ -11,20 +11,21 @@
 <meta property="og:url" content="https://unfork.now/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23f4bfa6' stroke='%2322302a' stroke-width='4'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23d33a1c'/%3E%3C/svg%3E">
 <style>
-/* The loading screen: people gather into a circle, one for every part that has really loaded. */
+/* The loading screen: people gather into a circle as the work gets done, and the lines below say what is happening. */
 #boot{position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;gap:26px;padding:24px;text-align:center;background:#f4bfa6;color:#22302a;font:16px/1.4 "Familjen Grotesk",system-ui,sans-serif;transition:opacity .6s}
 #boot.gone{opacity:0;pointer-events:none}
 #boot b{display:block;font-size:30px;line-height:1.1;letter-spacing:-.02em}
-#boot p{margin:8px 0 0;min-height:1.4em}
+#boot p{margin:8px 0 0;min-height:1.4em;font-weight:600}
+#boot small{display:block;max-width:min(420px,86vw);min-height:1.4em;margin-top:2px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:15px;font-variant-numeric:tabular-nums}
 #boot button{margin-top:16px;min-height:46px;padding:0 22px;border-radius:23px;background:#22302a;color:#fff;font-weight:700}
-#ring{position:relative;width:168px;height:168px;animation:ring 26s linear infinite}
-#ring:before{content:"";position:absolute;inset:21px;border:5px solid #fff;border-radius:50%;opacity:.75}
-#ring:after{content:"";position:absolute;inset:64px;border-radius:50%;background:#d33a1c;animation:fire 1.3s ease-in-out infinite alternate}
+#ring{position:relative;width:168px;height:168px;justify-self:center}
+#ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}#ring circle{fill:none;stroke:#fff;stroke-width:5;opacity:.5}#ring #arc{stroke:#22302a;opacity:1;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .25s}
+#ring:after{content:"";position:absolute;inset:55px;border-radius:50%;background:#d33a1c;animation:fire .9s ease-in-out infinite alternate}
+#ring span{position:absolute;inset:0;z-index:1;display:grid;place-content:center;color:#fff;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
 #ring i{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px;border-radius:50%;background:var(--c);opacity:0;transform:rotate(var(--a)) translateY(-94px) scale(.4);transition:transform .7s cubic-bezier(.2,.8,.3,1),opacity .3s}
 #ring i.in{opacity:1;transform:rotate(var(--a)) translateY(-61px)}
-@keyframes ring{to{transform:rotate(360deg)}}
-@keyframes fire{from{transform:scale(.8)}to{transform:scale(1.12)}}
-@media(prefers-reduced-motion:reduce){#ring,#ring:after{animation:none}#ring i,#boot{transition:none}}
+@keyframes fire{from{transform:scale(.92)}to{transform:scale(1.14)}}
+@media(prefers-reduced-motion:reduce){#ring:after{animation:none}#ring i,#ring #arc,#boot{transition:none}}
 </style>
 <link rel="preload" href="lib/three.min.js" as="script">
 <link rel="preload" href="venue.js?v=dev" as="script">
@@ -36,13 +37,16 @@
 <link rel="preload" href="team.js?v=dev" as="script">
 <link rel="preload" href="friction.js?v=dev" as="script">
 <link rel="preload" href="crowd.js?v=dev" as="script">
+<link rel="preload" href="haul.js?v=dev" as="script">
 <link rel="preload" href="grid.js?v=dev" as="script">
 <link rel="preload" href="layers.js?v=dev" as="script">
+<link rel="preload" href="evac.js?v=dev" as="script">
+<link rel="preload" href="eye.js?v=dev" as="script">
 <link rel="preload" href="ui.js?v=dev" as="script">
 <link rel="stylesheet" href="style.css?v=dev">
 </head>
 <body>
-<div id="boot"><div id="ring" aria-hidden="true"></div><div><b>A new kind of gathering</b><p id="bootmsg" role="status">Getting the map</p></div></div>
+<div id="boot"><div id="ring" aria-hidden="true"><svg viewBox="0 0 168 168"><circle cx="84" cy="84" r="61"/><circle id="arc" cx="84" cy="84" r="61" pathLength="100"/></svg><span id="bootn">0%</span></div><div><b>A new kind of gathering</b><p id="bootmsg" role="status">Loading the page</p><small id="bootsub" aria-hidden="true"></small></div></div>
 <canvas id="gl" aria-label="Map of the ground with the people on it"></canvas>
 <div id="labels" aria-hidden="true"></div>
 
@@ -76,8 +80,8 @@
   </section>
   <section id="folk" hidden>
     <h1>Who is here</h1>
-    <h2>Coordinators</h2>
-    <div id="crewl" class="two"></div>
+    <h2>The crew</h2>
+    <div id="crewl"></div>
     <h2>Special guests</h2>
     <div id="guestl" class="two"></div>
     <h2>Everyone else</h2>
@@ -158,7 +162,7 @@
 
 <div id="ntip" aria-hidden="true" hidden></div>
 
-<aside id="card" hidden aria-label="Details"><button id="cardx" class="x" aria-label="Close details"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="cardc"></div></aside>
+<aside id="card" hidden aria-label="Details"><button id="cardx" class="x" aria-label="Close details"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button id="cardz" class="x" hidden><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21M7.500 10.500h6"/><path class="up" d="M10.500 7.500v6"/></svg></button><div id="cardc"></div></aside>
 
 <div id="clock"><button id="grip" aria-expanded="false" aria-label="Show more"></button><button id="play" aria-label="Pause"></button><span id="dow" aria-hidden="true">Thu</span><output id="hour" for="day">14:00</output>
   <div id="line"><div id="days" role="group" aria-label="Jump to a day"></div><svg id="curve" viewBox="0 0 216 20" preserveAspectRatio="none" aria-hidden="true"></svg><input id="day" type="range" min="0" max="215.75" step="0.25" value="86" aria-label="Moment of the week"></div>
@@ -185,21 +189,34 @@
 <p id="hint" hidden role="status"></p>
 <script>
 (function () {
-  var parts = ['lib/three.min.js', 'venue.js', 'places.js', 'people.js', 'communities.js', 'site.js', 'world.js', 'team.js', 'friction.js', 'crowd.js', 'grid.js', 'layers.js', 'eye.js', 'ui.js'], boot = document.getElementById('boot'), msg = document.getElementById('bootmsg'), ring = document.getElementById('ring'), failed = false;
-  var says = { 'site.js': 'Finding a spot for every community', 'world.js': 'Planting the trees', 'crowd.js': 'Waking people up', 'ui.js': 'Opening the gate' };
+  var parts = ['lib/three.min.js', 'venue.js', 'places.js', 'people.js', 'communities.js', 'site.js', 'world.js', 'team.js', 'friction.js', 'crowd.js', 'haul.js', 'grid.js', 'layers.js', 'evac.js', 'eye.js', 'ui.js'], boot = document.getElementById('boot'), msg = document.getElementById('bootmsg'), sub = document.getElementById('bootsub'), num = document.getElementById('bootn'), arc = document.getElementById('arc'), ring = document.getElementById('ring'), failed = false;
+  // How long each part takes on a usual computer, so that the circle fills evenly. Parts that pause (STEPS) say themselves how far they are.
+  var takes = { 'ground.js': 20, 'site.js': 3600, 'world.js': 90, 'crowd.js': 700, 'ui.js': 1800 }, whole = 600, spent = 0, best = 0, job = null, got = {}, first = 700;
+  var says = { 'site.js': 'Reading the map', 'world.js': 'Planting the trees', 'crowd.js': 'Waking people up', 'ui.js': 'Living through the week so far' };
   var colours = ['#2f6bff', '#e9b33a', '#22a79a', '#8d4fe0', '#f07a2e', '#e8458f', '#22302a', '#ffffff', '#5aa37a', '#2f7f9f'];
   parts.forEach(function (_, k) { var d = document.createElement('i'); d.style.setProperty('--a', k * 360 / parts.length + 'deg'); d.style.setProperty('--c', colours[k % colours.length]); ring.appendChild(d); });
   var font = document.createElement('link'); font.rel = 'stylesheet'; font.href = 'https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&display=swap'; document.head.appendChild(font);
   // Let the screen repaint before the next heavy part; hidden tabs get no frames, so there is a timer as well.
   function painted(go) { if (document.hidden) return go(); var done = false, once = function () { if (!done) { done = true; go(); } }; requestAnimationFrame(function () { requestAnimationFrame(once); }); setTimeout(once, 90); }
-  function fail(text) { if (failed) return; failed = true; msg.textContent = text; var b = document.createElement('button'); b.textContent = 'Try again'; b.onclick = function () { location.reload(); }; msg.after(b); }
+  function fail(text) { if (failed) return; failed = true; msg.textContent = text; sub.textContent = ''; var b = document.createElement('button'); b.textContent = 'Try again'; b.onclick = function () { location.reload(); }; msg.after(b); }
   function broke() { var c = document.createElement('canvas'); fail(c.getContext('webgl2') || c.getContext('webgl') ? 'Something went wrong while opening the ground.' : 'This browser can’t show 3D, which this page needs.'); }
   addEventListener('error', broke);
+  parts.forEach(function (p) { whole += takes[p] || 8; });
+  function show(f, text, more) { // a tenth is for what has arrived, the rest for what has been worked out. It never goes back
+    var n = 0; for (var p in got) n++; best = Math.max(best, Math.min(99, Math.round(100 * (.1 * n / parts.length + .9 * f)))); num.textContent = best + '%'; arc.style.strokeDashoffset = 100 - best;
+    for (var i = 0; i < parts.length; i++) if (best >= 100 * i / parts.length) ring.querySelectorAll('i')[i].className = 'in'; if (text && msg.textContent !== text) msg.textContent = text; if (more != null) sub.textContent = more; }
+  function arrived(list) { list.forEach(function (e) { parts.forEach(function (p) { if (e.name.split('?')[0].slice(-p.length - 1) === '/' + p) got[p] = 1; }); }); if (!failed) show(spent / whole); }
+  try { new PerformanceObserver(function (l) { arrived(l.getEntries()); }).observe({ type: 'resource', buffered: true }); } catch (e) { }
+  window.STEPS = function (steps, end) { job = { steps: steps, end: end }; };
+  var pipe = new MessageChannel(), then = null; pipe.port1.onmessage = function () { var go = then; then = null; if (go) go(); };
+  function breathe(go) { then = go; if (document.hidden) return pipe.port2.postMessage(0); var sent = false, once = function () { if (!sent) { sent = true; pipe.port2.postMessage(0); } }; requestAnimationFrame(once); setTimeout(once, 60); }
+  function work(k, go) { var j = job, t = takes[parts[k]] || 8; job = null; if (!j) return go(); (function slice() { if (failed) return; var end = performance.now() + 80, r; do r = j.steps.next(); while (!r.done && performance.now() < end); if (r.done) { if (j.end) j.end(r.value); return go(); } show((spent + t * r.value[0]) / whole, r.value[1], r.value[2]); breathe(slice); })(); }
   (function next(k) {
     if (failed) return;
-    if (k === parts.length) return painted(function () { painted(function () { if (failed) return; removeEventListener('error', broke); boot.className = 'gone'; setTimeout(function () { boot.remove(); }, 700); }); });
-    if (says[parts[k]]) msg.textContent = says[parts[k]];
-    (says[parts[k]] ? painted : function (go) { go(); })(function () { var s = document.createElement('script'); s.src = parts[k] + (k ? '?v=dev' : ''); s.onload = function () { ring.children[k].className = 'in'; next(k + 1); }; s.onerror = function () { fail('Part of the page didn’t load.'); }; document.body.appendChild(s); });
+    if (k === parts.length) { show(spent / whole, 'Opening the gate', ''); return painted(function () { painted(function () { if (failed) return; removeEventListener('error', broke); delete window.STEPS; best = 100; num.textContent = '100%'; arc.style.strokeDashoffset = 0; boot.className = 'gone'; setTimeout(function () { boot.remove(); }, 700); }); }); }
+    var p = parts[k], late = [setTimeout(function () { show(spent / whole, 'Loading the page', 'part ' + (k + 1) + ' of ' + parts.length); }, first), setTimeout(function () { sub.textContent = 'part ' + (k + 1) + ' of ' + parts.length + '. The connection is slow, still loading'; }, 4000)];
+    if (says[p] && got[p]) show(spent / whole, says[p], '');
+    (says[p] ? painted : function (go) { go(); })(function () { var s = document.createElement('script'); s.src = p + (k ? '?v=dev' : ''); s.onload = function () { late.forEach(clearTimeout); got[p] = 1; work(k, function () { spent += takes[p] || 8; show(spent / whole); next(k + 1); }); }; s.onerror = function () { late.forEach(clearTimeout); fail('Part of the page didn’t load.'); }; document.body.appendChild(s); });
   })(0);
 })();
 </script>
