@@ -157,16 +157,32 @@ function setOpen(v) { // roofs lift away so you can see who is inside
 const view = { x: 0, z: 0, d: 2600, az: .28, pol: .86 }, goal = Object.assign({}, view), pad = { l: 0, r: 0, t: 0, b: 0 };
 let W = 1, H = 1, fly = 0;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// ---------- down on the ground: the same camera, at somebody's eyes. k: 0 is the map, 1 is down there (eye.js moves it) ----------
+const eye = { k: 0, x: 0, y: 0, h: 3, yaw: 0, pitch: 0, from: null }, low = new T.PerspectiveCamera(), MAPFOV = cam.fov, soft = k => k * k * (3 - 2 * k), under = C('#8a9a6a'), bounce = C('#c9c4ae');
+const sky = add(new T.Mesh(new T.SphereGeometry(1, 24, 16), new T.ShaderMaterial({ side: T.BackSide, depthTest: false, depthWrite: false, uniforms: { uBg: townU.uBg, uN: townU.uNight, uK: { value: 0 } },
+  vertexShader: 'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader: `uniform vec3 uBg;uniform float uN,uK;varying vec3 d;float h(vec3 p){return fract(sin(dot(p,vec3(12.99,78.23,37.72)))*43758.55);}
+    void main(){vec3 n=normalize(d);float t=pow(clamp(n.y,0.,1.),.62)*uK;vec3 top=mix(vec3(.47,.74,.84),vec3(.02,.07,.12),uN);vec3 k=mix(uBg,top,t*.85);
+      vec3 q=n*90.,c=floor(q);float s=step(.988,h(c))*smoothstep(.34,.0,length(fract(q)-.5))*smoothstep(.04,.3,n.y)*uN*uK;gl_FragColor=vec4(k+s*vec3(.95,.93,.8),1.);}` })), -100);
+sky.frustumCulled = false; sky.visible = false;
+function eyeFrom() { place(); eye.from = { p: cam.position.clone(), q: cam.quaternion.clone() }; } // the way down starts at the picture you see now
+function eyeBack() { eye.from = null; fly = 0; Object.assign(view, { x: eye.x - CX, z: eye.y - CY, d: 300, pol: .85, az: eye.yaw + Math.PI }); Object.assign(goal, view); } // and back up to right above where you stood
+function stoop() {
+  const s = soft(eye.k), f = eye.from; amb.groundColor.copy(under).lerp(bounce, s); /* light comes back up from the ground, or the shade under a roof would be black */ sky.visible = s > 0; if (!s) return; sky.material.uniforms.uK.value = s; const p0 = f ? f.p : cam.position, q0 = f ? f.q : cam.quaternion, x1 = eye.x - CX, z1 = eye.y - CY, cp = Math.cos(eye.pitch);
+  low.position.set(x1, eye.h, z1); low.lookAt(x1 + Math.sin(eye.yaw) * cp, eye.h + Math.sin(eye.pitch), z1 + Math.cos(eye.yaw) * cp); const y0 = Math.max(p0.y, eye.h * 1.01), y = y0 * Math.pow(eye.h / y0, s), w = s === 1 ? 1 : (y0 - y) / (y0 - eye.h);
+  const px = mix(p0.x, x1, w), pz = mix(p0.z, z1, w); low.quaternion.slerpQuaternions(q0.clone(), low.quaternion.clone(), s); cam.position.set(px, y, pz); cam.quaternion.copy(low.quaternion); cam.fov = mix(MAPFOV, W < H ? 74 : 58, s); cam.near = Math.max(.3, (y - 22) * .12); cam.far = 4200;
+  cam.setViewOffset(W, H, (pan.r - pan.l) / 2 * (1 - s), (pan.b - pan.t) / 2 * (1 - s), W, H); cam.updateMatrixWorld(); sky.position.copy(cam.position); sky.scale.setScalar(2000);
+}
 function place() {
-  const v = view, s = Math.sin(v.pol); cam.position.set(v.x + Math.sin(v.az) * s * v.d, Math.cos(v.pol) * v.d, v.z + Math.cos(v.az) * s * v.d); cam.lookAt(v.x, 0, v.z);
-  cam.near = Math.max(5, v.d * .12); cam.far = v.d * 3 + 2600; cam.setViewOffset(W, H, (pan.r - pan.l) / 2, (pan.b - pan.t) / 2, W, H); cam.updateMatrixWorld();
+  cam.fov = MAPFOV; const v = view, s = Math.sin(v.pol); cam.position.set(v.x + Math.sin(v.az) * s * v.d, Math.cos(v.pol) * v.d, v.z + Math.cos(v.az) * s * v.d); cam.lookAt(v.x, 0, v.z);
+  cam.near = Math.max(5, v.d * .12); cam.far = v.d * 3 + 2600; cam.setViewOffset(W, H, (pan.r - pan.l) / 2, (pan.b - pan.t) / 2, W, H); cam.updateMatrixWorld(); if (eye.k > 0) stoop(); else sky.visible = false;
 }
 const pan = { l: 0, r: 0, t: 0, b: 0 }, aim = { l: 0, r: 0, t: 0, b: 0 }; // how far the middle of the picture sits from the middle of the window. It only moves as part of a flight, so opening a card never makes the map jump
-const ppu = () => H / (2 * Math.tan(cam.fov * Math.PI / 360) * view.d); // screen pixels per plan unit at the target
+const ppu = () => H / (2 * Math.tan((eye.k > .5 ? 58 : MAPFOV) * Math.PI / 360) * (eye.k > .5 ? 30 : view.d)); // screen pixels per plan unit at the target
 const edge = V.ground[0].r[0].filter((_, i) => i % 3 === 0).map(q => [q[0] - CX, q[1] - CY]);
 function home() { // fit the whole ground into the free part of the screen, turned to suit its shape
   const w = Math.max(120, W - pad.l - pad.r - (W <= 640 ? 36 : 70)), h = Math.max(120, H - pad.t - pad.b - 60), a = w / h, v = { x: 0, z: 0, d: 3000, az: a > 1.7 ? -.3 : a > 1 ? -.3 - (1.7 - a) * .6 : -.75 - Math.min(1, (1 - a) * 1.6) * .5, pol: .74 };
-  const f = H / (2 * Math.tan(cam.fov * Math.PI / 360)), s = Math.sin(v.az), c = Math.cos(v.az), sp = Math.sin(v.pol), cp = Math.cos(v.pol);
+  const f = H / (2 * Math.tan(MAPFOV * Math.PI / 360)), s = Math.sin(v.az), c = Math.cos(v.az), sp = Math.sin(v.pol), cp = Math.cos(v.pol);
   for (let k = 0; k < 14; k++) { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const q of edge) { const X = q[0] - v.x, Z = q[1] - v.z, r = X * c - Z * s, b = X * s + Z * c, dep = v.d - b * sp, sx = r / dep * f, sy = b * cp / dep * f; x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy); }
     const mx = (x0 + x1) / 2 * v.d / f, my = (y0 + y1) / 2 * v.d / f / cp; v.x += mx * c + my * s; v.z += -mx * s + my * c; v.d *= Math.max((x1 - x0) / w, (y1 - y0) / h); }
   return window.A.homed = v;
@@ -179,7 +195,7 @@ function project(x, y, h) { v3.set(x - CX, h || 0, y - CY).project(cam); return 
 function unproject(px, py) { ray.setFromCamera({ x: px / W * 2 - 1, y: 1 - py / H * 2 }, cam); return ray.ray.intersectPlane(pl, v3) ? [v3.x + CX, v3.z + CY] : null; }
 function frame(dt) {
   if (fly) { const k = 1 - Math.exp(-dt * 2.6); let r = 0; for (const p of ['x', 'z', 'az', 'pol']) { r += Math.abs(goal[p] - view[p]) * (p.length > 1 ? 200 : 1); view[p] += (goal[p] - view[p]) * k; } for (const p in pan) { r += Math.abs(aim[p] - pan[p]); pan[p] += (aim[p] - pan[p]) * k; } r += Math.abs(goal.d - view.d) * .2; view.d *= Math.pow(goal.d / view.d, k); if (r < .4) fly = 0; }
-  floors.material.emissiveIntensity = env.night * .45 * open; place(); R.render(scene, cam);
+  floors.material.emissiveIntensity = env.night * .45 * Math.max(open, eye.k); place(); R.render(scene, cam);
 }
-window.A = { PACE: .105, T, V, CX, CY, scene, cam, R, env, view, goal, pad, pip, centre, mix, clamp, C, Tris, add, lit, setHour, setOpen, getOpen: () => open, home, go, resize, project, unproject, ppu, frame, still, small, stopFly() { fly = 0; Object.assign(goal, view); }, size: () => [W, H] };
+window.A = { PACE: .105, T, V, CX, CY, scene, cam, R, env, view, goal, pad, pip, centre, mix, clamp, C, Tris, add, lit, setHour, setOpen, getOpen: () => open, home, go, resize, project, unproject, ppu, frame, still, small, eye, eyeFrom, eyeBack, stopFly() { fly = 0; Object.assign(goal, view); }, size: () => [W, H] };
 })();
