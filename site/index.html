@@ -35,6 +35,7 @@
 <link rel="preload" href="world.js?v=dev" as="script">
 <link rel="preload" href="team.js?v=dev" as="script">
 <link rel="preload" href="crowd.js?v=dev" as="script">
+<link rel="preload" href="grid.js?v=dev" as="script">
 <link rel="preload" href="layers.js?v=dev" as="script">
 <link rel="preload" href="ui.js?v=dev" as="script">
 <link rel="stylesheet" href="style.css?v=dev">
@@ -170,11 +171,13 @@
   <button id="zin" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id="zout" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
   <button id="rl" aria-label="Turn left"><svg viewBox="0 0 24 24"><path d="M5 5v5h5M5.6 10a7.5 7.5 0 1 1-.6 5"/></svg></button><button id="rr" aria-label="Turn right"><svg viewBox="0 0 24 24"><path d="M19 5v5h-5M18.400 10a7.500 7.500 0 1 0 .6 5"/></svg></button>
   <button id="tilt" aria-label="Look from above or from the side"><svg viewBox="0 0 24 24"><path d="M3 15l9-5 9 5-9 5zM12 10V3M9 6l3-3 3 3"/></svg></button><button id="rst" aria-label="See the whole ground"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <span id="tags"><button id="eye" aria-pressed="false" aria-label="Hide all labels"><svg viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/><path class="no" d="M4 4l16 16"/></svg></button><button id="eyes" aria-expanded="false" aria-controls="tagbox" aria-label="Choose which labels show"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button></span>
+  <div id="tagbox" role="group" aria-label="Labels on the map" hidden></div>
 </div>
 <p id="hint" hidden role="status"></p>
 <script>
 (function () {
-  var parts = ['lib/three.min.js', 'venue.js', 'places.js', 'people.js', 'communities.js', 'site.js', 'world.js', 'team.js', 'crowd.js', 'layers.js', 'ui.js'], boot = document.getElementById('boot'), msg = document.getElementById('bootmsg'), ring = document.getElementById('ring'), failed = false;
+  var parts = ['lib/three.min.js', 'venue.js', 'places.js', 'people.js', 'communities.js', 'site.js', 'world.js', 'team.js', 'crowd.js', 'grid.js', 'layers.js', 'ui.js'], boot = document.getElementById('boot'), msg = document.getElementById('bootmsg'), ring = document.getElementById('ring'), failed = false;
   var says = { 'site.js': 'Finding a spot for every community', 'world.js': 'Planting the trees', 'crowd.js': 'Waking people up', 'ui.js': 'Opening the gate' };
   var colours = ['#2f6bff', '#e9b33a', '#22a79a', '#8d4fe0', '#f07a2e', '#e8458f', '#22302a', '#ffffff', '#5aa37a', '#2f7f9f'];
   parts.forEach(function (_, k) { var d = document.createElement('i'); d.style.setProperty('--a', k * 360 / parts.length + 'deg'); d.style.setProperty('--c', colours[k % colours.length]); ring.appendChild(d); });
