@@ -14,7 +14,7 @@ function flood(from, weigh) { // on foot from the nearest of several places: how
   return { len, back }; }
 const here = f => { let n = 0, ok = 0; for (let i = 0; i < sim.n; i++) { if (!A.st[i] || (A.st[i] === 5 && A.inTown(i))) continue; const q = cell(A.px[i], A.py[i]); if (q < 0) continue; n++; if (f(q)) ok++; } return [ok, n]; }, up = () => camps.filter(k => k.on && !A.shut(k.hearth)), at = (g, x, y) => { const q = cell(x, y); return q < 0 ? NaN : g[q]; };
 const top = g => { let b = -1, v = 0; for (let q = 0; q < FN; q++) if (kind[q] && g[q] > v) { v = g[q]; b = q; } return b < 0 ? null : { v, x: X0(b), y: Y0(b), n: A.placeName(X0(b), Y0(b)) }; };
-const open = k => A.svcs.filter(s => s.type === k && A.isOpen(s, sim.hour)), B = s => `<b>${s}</b>`;
+const open = k => A.svcs.filter(s => (s.type === k || (k === 'food' && s.type === 'cook')) && A.isOpen(s, sim.hour)), B = s => `<b>${s}</b>`;
 // ---------- the layers ----------
 const L = [];
 const layer = o => { L.push(o); return o; };
@@ -32,7 +32,7 @@ layer({ id: 'shade', g: 'Right now', n: 'Shade', every: 6, unit: '', marks: [[.2
   calc() { const g = fine(), d = env.dir, l = Math.max(.12, d.y), sx = -d.x / l, sy = -d.z / l, roof = (x, y) => { const q = cell(x, y); if (q >= 0) g[q] = 1; }; if (sim.hour < 5 || sim.hour > 21) return g.fill(1);
     for (const t of V.trees) { const r = t[2] * .42, h = t[2] * .62; stamp(g, t[0] + sx * h, t[1] + sy * h, r + 1, () => 1); }
     for (const b of V.build) { if (!b.p) continue; let a = 1e9, c = 1e9, e = -1e9, f = -1e9; b.p.forEach(p => { a = Math.min(a, p[0]); c = Math.min(c, p[1]); e = Math.max(e, p[0]); f = Math.max(f, p[1]); }); const h = b.h || 6; for (let y = c; y <= f; y += Q) for (let x = a; x <= e; x += Q) if (S0.pip(b.p, x, y)) for (let k = 0; k <= 1; k += .2) roof(x + sx * h * k, y + sy * h * k); }
-    for (const s of A.svcs) if (A.built(s) && s.type === 'shade') stamp(g, s.x + sx * 4, s.y + sy * 4, 10, () => 1); for (let q = 0; q < FN; q++) if (kind[q] === 5) g[q] = 1; return blur(g, 1, 1); },
+    for (const s of A.svcs) if (A.built(s) && (s.type === 'shade' || s.type === 'chill')) stamp(g, s.x + sx * 4, s.y + sy * 4, 10, () => 1); for (let q = 0; q < FN; q++) if (kind[q] === 5) g[q] = 1; return blur(g, 1, 1); },
   say(g) { if (sim.hour < 5 || sim.hour > 21) return 'The sun is down. All of it is shade.'; let a = 0, n = 0; for (let q = 0; q < FN; q++) if (kind[q] && kind[q] !== 4 && kind[q] !== 5) { n++; if (g[q] > .5) a++; } const [b, m] = here(q => g[q] > .5); return `${B(pct(a, n))} of the open ground is in the shade now, and ${pct(b, m)} of the people. It moves with the sun, so try another hour.`; }, read: v => v > .5 ? 'In the shade' : 'In the sun' });
 layer({ id: 'light', g: 'Right now', n: 'Light at night', s: 'Light', every: 6, unit: '', marks: [[.02, 'Dark'], [.3, 'Some'], [1.3, 'Bright']], ramp: [[.02, '#241a5e', .62], [.12, '#4a3a8c', .4], [.3, '#ffd873', .25], [.7, '#ffcf4a', .55], [1.3, '#fff0a8', .8]], also: 'lamps dark safe lights',
   calc() { const g = fine(), add = (x, y, r, k) => stamp(g, x, y, r, (d, v) => v + k * (1 - d / r) * (1 - d / r)); S0.lamps.forEach(l => add(l.x, l.y, 24, 1.3)); up().forEach(k => k.hall || add(k.x, k.y, 20, 1)); A.svcs.forEach(s => A.built(s) && add(s.x, s.y, 17, .9)); A.stages().forEach(c => add(c.x, c.y, 45, 1.6)); for (let q = 0; q < FN; q++) if (kind[q] === 5) g[q] = 1.2; return g; },
