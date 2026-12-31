@@ -79,7 +79,7 @@ Syncthing | syncthing.net | Keeps files in sync between your own devices | produ
 DWeb | getdweb.net | Gatherings for people building a decentralised web | trees | gathers
 Hyphanet | www.hyphanet.org | The original Freenet, still running | product
 Peergos | peergos.org | Encrypted, peer-to-peer files and social space | product
-Freedom Browser | freedombrowser.eth.limo | Open-source browser with Swarm and IPFS built in | product`);
+Freedom Browser | freedom.baby | Open-source browser that runs its own Swarm and IPFS nodes`);
 V(0, 'Local-first software', 'trees', ['Software that works in a forest', 'Two people edited the same line. Now what?', 'Your notes should outlive the company', 'Syncing over a walk and a handshake'], `
 Ink & Switch | inkandswitch.com | Independent lab for tools for thought
 Automerge | automerge.org | Library for collaborative local-first apps | product
@@ -312,6 +312,7 @@ Stratum V2 | stratumprotocol.org | An open mining protocol | product
 256 Foundation | 256foundation.org | Open-source mining
 SeedSigner | seedsigner.com | Build your own bitcoin signing device | product
 RoboSats | learn.robosats.org | Private person-to-person bitcoin exchange over Tor | product
+Mostro | mostro.network | Person-to-person bitcoin exchange over Lightning and Nostr | product
 Payjoin | payjoin.org | Bitcoin payments that say less about you | product
 Alby | getalby.com | Open lightning wallets and tools | product
 Ideal | ideal.group | Advanced cryptography for a more private bitcoin | product
@@ -670,6 +671,13 @@ Cowley Club | www.cowley.club | A do-it-yourself social centre in Brighton | gat
 Rote Flora | www.rote-flora.de | An autonomous cultural centre in Hamburg | gathers
 Can Masdeu | canmasdeu.net | A squatted community in the hills above Barcelona | gathers
 Forte Prenestino | forteprenestino.net | An occupied fort and social centre in Rome | gathers`);
+V(4, 'Agorists and the counter-economy', 'road', ['What did you last trade without a receipt?', 'Do you need permission to bake bread?', 'Which colour is your market?', 'How eight people can look after each other', 'An agora is a place before it is a theory'], `
+Freedom Cells | freedomcells.org | Local groups of about eight who organise themselves | gathers
+Hack Liberty | hackliberty.org | Cypherpunks, engineers and philosophers who run private services
+Really Really Free Market | en.wikipedia.org/wiki/Really_Really_Free_Market | Markets where everything is given and nothing is sold | gathers
+Monerotopia | monerotopia.com | A Monero conference with a market that takes Monero | gathers
+Molinari Institute | praxeology.net/molinari.htm | Promotes the philosophy of market anarchism
+XmrBazaar | xmrbazaar.com | A marketplace for things and services, paid in Monero | product`);
 V(4, 'Libertarians', 'road', ['What would make you change your mind?', 'The smallest state that still works', 'Markets for things we never sold before'], `
 Students For Liberty | studentsforliberty.org | Network of pro-liberty students | gathers
 Mises.cz | mises.cz | Czech home of Austrian economics

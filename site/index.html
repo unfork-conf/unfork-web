@@ -161,7 +161,8 @@
 <div id="clock"><button id="grip" aria-expanded="false" aria-label="Show more"></button><button id="play" aria-label="Pause"></button><span id="dow" aria-hidden="true">Thu</span><output id="hour" for="day">14:00</output>
   <div id="line"><div id="days" role="group" aria-label="Jump to a day"></div><svg id="curve" viewBox="0 0 216 20" preserveAspectRatio="none" aria-hidden="true"></svg><input id="day" type="range" min="0" max="215.75" step="0.25" value="86" aria-label="Moment of the week"></div>
   <button id="many" aria-expanded="false" aria-controls="manybox" aria-label="Number of people"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.6"/><path d="M2.5 19.5c0-3.8 2.9-6 6.5-6s6.5 2.2 6.5 6M15.5 4.9a3.4 3.4 0 010 6.3M18 14.2c2.2.9 3.5 2.7 3.5 5.3"/></svg><span id="manyv">6,500</span></button>
-  <select id="speed" aria-label="Speed, 1× is real time" title="1× is real time"><option value="1">1×</option><option value="30">30×</option><option value="120">120×</option><option value="480">480×</option><option value="1200">1,200×</option><option value="3600">3,600×</option></select></div>
+  <div id="speed" role="group" aria-label="Speed"><button id="slower" aria-label="Slower" title="Slower ( , )"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.5 6.5L6 12l5.5 5.5M18 6.5L12.5 12l5.5 5.5"/></svg></button><button id="pace" aria-expanded="false" aria-controls="paces"></button><button id="faster" aria-label="Faster" title="Faster ( . )"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 6.5L18 12l-5.5 5.5M6 6.5l5.5 5.5L6 17.5"/></svg></button></div>
+  <div id="paces" role="group" aria-label="Speed" hidden></div></div>
 <div id="manybox" role="group" aria-label="Number of people" hidden>
   <label class="slide" for="crowd"><span>People over the week <b id="crowdv">6,500</b></span><input id="crowd" type="range" min="1000" max="15000" step="250" value="6500"></label>
   <dl id="manyl"></dl>
