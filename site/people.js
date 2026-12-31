@@ -11,8 +11,9 @@ window.WORDS = {
     pack: ['Loading the last truck but one', 'Whose jacket is this?', 'Rolling up cable', 'Finding every tent peg', 'Cooking whatever is left', 'Raking the fire pits', 'Sorting the bins one more time', 'Carrying tables back', 'Who drives past Vienna?', 'What do we do differently next time?', 'Washing two hundred bowls', 'Combing the lawn for bottle caps', 'Taking down the lights', 'Giving away the last bread'],
     build: ['Unloading the first truck', 'Counting tent pegs', 'Who has the long ladder?', 'Pulling cable to the far lawn', 'Painting signs', 'Where should the kitchen face?', 'Hanging lights along the road', 'Raising a mast for the mesh', 'Sorting borrowed tools', 'Carrying tables into the halls', 'Benches out of pallets', 'Marking where the fires go', 'Fixing the wheelbarrow', 'Testing the speakers, quietly', 'Straw for the wet corner', 'Bins, and who empties them']
   },
-  full: 15000, // at this many people every community is here; with fewer people fewer communities come, about 16 people each
+  full: 15000, // at this many people every community is here; with fewer people fewer communities come
   first: ['Sovereign Engineering', 'FIPS', 'TollGate', 'Blossom', 'Marmot', 'Zapstore', 'Bordel', 'Degen Grupa', 'LunarDAO', 'DarkFi', 'Department of Decentralization', 'MeshCore', 'XMPP', 'Fileverse', 'Web3Privacy Now', 'Paralelná Polis', 'Uncloud Open Research', 'Svobodný přístav'], // these come at any size
+  few: 6, // at a small gathering there is one community for every six people. At a big one every community brings more
   visitors: .2, // share of people who come on their own, from outside; everybody else comes with one of the communities
   visitor: { n: 'External visitors', c: '#8f968f' }, // what they wear on the map: plain grey, no scarf
   bands: ['#ffffff', '#22262b', '#ff5a36', '#ffd62e', '#19b5a5', '#2b6cff', '#f0439a', '#7bd043', '#8d5bff', '#8a4b2a', '#8fd3ff', '#ffb27a'], // scarf colours: each community gets one, and wears it on its flag too

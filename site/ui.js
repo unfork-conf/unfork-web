@@ -676,7 +676,7 @@ function clockUI() { const real = speed * REAL < 60; $('hour').textContent = hhm
 $('day').oninput = e => { sliding = true; hour = Math.min(W5.end - .11, +e.target.value); clockUI(); if (Math.abs(hour - jumped) > 1.5) jump(true); }; $('day').onchange = () => { sliding = false; jump(); };
 
 // ---------- labels floating over the ground ----------
-const greyC = A.C(X.visitor.c), hue3 = i => A.isVisitor(i) ? greyC : A.colOf[A.grp[i]], personH = () => clamp(5.6 / A.ppu(), 3.7, 8.6), pool = [], box = $('labels'), pins = [];
+const greyC = A.C(X.visitor.c), hue3 = i => A.isVisitor(i) ? greyC : A.colOf[A.grp[i]], personH = () => clamp(4.8 / A.ppu(), 3, 7.4), pool = [], box = $('labels'), pins = [];
 const heart = v => { const on = v.camps.filter(k => k.on), l = on.filter(k => !k.stray), m = l.length ? l : on; if (!m.length) return null; let b = 1e9, o = m[0]; for (const k of m) { let s = 0; for (const q of m) s += Math.hypot(k.x - q.x, k.y - q.y); if (s < b) { b = s; o = k; } } return o; }; let hearts = [];
 const tagOf = c => /^(camp|vis)\b/.test(c) ? 'camp' : /^svc (art|train)/.test(c) ? c.slice(4) === 'art' ? 'art' : 'way' : /^svc/.test(c) ? 'svc' : /^(stage|rave)/.test(c) ? 'art' : /^(circ|egg)/.test(c) ? 'folk' : /^(halt|tram|way|gate|hall|plot|wc|park)/.test(c) ? 'way' : '';
 function labels() {
