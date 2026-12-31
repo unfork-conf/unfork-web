@@ -1,0 +1,13 @@
+// Lays out the ground for the usual seed once, so that visitors do not have to: writes the notes of the slow searches to site/ground.js and lets the page load it before site.js.
+// Then it lays the ground out a second time from the notes and stops the publish if anything differs. Run by .github/workflows, or by hand on a copy of site/: node .github/ground.js <folder>
+const fs = require('fs'), path = require('path'), vm = require('vm'), dir = process.argv[2] || 'site';
+const read = f => fs.readFileSync(path.join(dir, f), 'utf8'), files = ['people.js', 'communities.js', 'places.js', 'venue.js', 'team.js', 'site.js'];
+const lay = ground => { const w = { URLSearchParams, console, location: { search: '', hash: '' }, document: { createElementNS: () => ({ style: {} }), createElement: () => ({ style: {} }) } }; w.window = w.self = w; if (ground) w.GROUND = JSON.parse(ground); vm.createContext(w); const t = Date.now(); vm.runInContext(files.map(read).join('\n;'), w); return { S: vm.runInContext('SITE', w), ms: Date.now() - t }; };
+const print = S => { const seen = new Map(), out = []; const go = v => { if (typeof v === 'function') return; if (v === null || typeof v !== 'object') return out.push(String(v)); if (seen.has(v)) return out.push('#' + seen.get(v)); seen.set(v, seen.size); if (ArrayBuffer.isView(v)) return out.push(v.join()); if (typeof v.forEach === 'function') return v.forEach((x, k) => { go(k); go(x); }); for (const k in v) { out.push(k); go(v[k]); } };
+  ['camps', 'services', 'art', 'wheels', 'tentsAll', 'solo', 'lamps', 'secrets', 'drops', 'meadows', 'cost'].forEach(k => go(S[k])); out.push(S.rnd()); return out.join('|'); };
+const a = lay(null), notes = JSON.stringify({ seed: a.S.SEED, notes: a.S.notes }), b = lay(notes);
+if (a.S.camps.length < 100 || print(a.S) !== print(b.S)) { console.error('The ground from the notes is not the same as the one worked out.'); process.exit(1); }
+fs.writeFileSync(path.join(dir, 'ground.js'), 'window.GROUND=' + notes + ';\n');
+const page = read('index.html'), from = "'site.js', ", preload = '<link rel="preload" href="site.js?v=dev" as="script">'; if (page.split(from).length !== 2 || page.split(preload).length !== 2) { console.error('index.html does not list site.js the way this script expects.'); process.exit(1); }
+fs.writeFileSync(path.join(dir, 'index.html'), page.replace(from, "'ground.js', " + from).replace(preload, preload.replace('site.js', 'ground.js') + '\n' + preload));
+console.log(`${a.S.camps.length} communities. Worked out in ${a.ms} ms, from the notes in ${b.ms} ms, ${Math.round(notes.length / 1024)} KB.`);

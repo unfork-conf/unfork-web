@@ -128,7 +128,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 #near>b{padding:0 0 6px;font-size:15px}#day:focus-visible{outline:0}#day:focus-visible::-webkit-slider-thumb{outline:2px solid var(--ink);outline-offset:2px}#day:focus-visible::-moz-range-thumb{outline:2px solid var(--ink);outline-offset:2px}
 body.night .dot{box-shadow:inset 0 0 0 1px rgba(255,255,255,.38)}
 /* the small pane: when it is, how many are here, and what is where */
-.slim .full{display:none}.slim #panel section{padding-top:14px;padding-bottom:16px}.slim #name{padding-left:18px}.slim #panel section{padding-left:18px;padding-right:18px}.slim nav button{font-size:14px;min-height:42px}
+.slim .full{display:none}.slim #panel section{padding-top:14px;padding-bottom:16px}.slim #name{padding-left:18px}.slim #panel section{padding-left:18px;padding-right:18px}.slim nav button{font-size:12.5px;letter-spacing:-.02em;padding:0 3px;min-height:42px}
 .slim #now h1{font-size:22px;line-height:1.12}.slim #dayname{font-size:14px}.slim #figs{gap:8px 12px;margin-top:12px}.slim #figs div:nth-child(n+5){display:none}.slim #figs b{font-size:24px}.slim #figs span{margin-top:1px;font-size:13px;line-height:1.25}
 @media(min-width:641px){body.slim{--side:300px}}
 @media(max-width:1080px){#card{right:auto;left:16px;top:16px;width:var(--side);max-height:calc(100% - 32px);z-index:3}.carded #search{right:16px}}

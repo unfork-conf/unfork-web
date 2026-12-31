@@ -11,13 +11,18 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # The usual ground is laid out here once, so that visitors do not have to work it out.
+      # Stops the publish if the result is not the same as without it.
+      - name: Lay out the ground
+        run: node .github/ground.js site
+
       # Browsers keep files for ten minutes. A new version tag with every publish
       # stops them from mixing old files with new ones.
       - name: Tag the files with this version
         run: |
           sed -i "s/?v=dev/?v=${GITHUB_SHA::8}/g" site/index.html
           if grep -qF "?v=dev" site/index.html; then exit 1; fi
-          test "$(grep -oF "?v=${GITHUB_SHA::8}" site/index.html | wc -l)" -ge 11
+          test "$(grep -oF "?v=${GITHUB_SHA::8}" site/index.html | wc -l)" -ge 13
 
       - name: Upload Artifacts
         uses: actions/upload-pages-artifact@v3
