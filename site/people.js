@@ -267,3 +267,34 @@ window.WORDS = {
     party: { n: 'Throw a party', size: [80, 140], ph: 'Everybody gets one song' }
   }
 };
+// ---------- what the letter is about, asked in the language of every topic ----------
+window.WORDS.ai = { n: 'What do we still think for ourselves?', about: 'Machines are getting good at thinking for people. That is not one topic among others, so every topic is asked about it here, and none of them can answer it alone.',
+  ask: [ // one row for every topic, in the same order as the groups
+    ['Who owns the machines that think for us?', 'Can a village run its own intelligence?', 'What does a model cost in water and power?'],
+    ['What is money for when nobody needs our work?', 'Who gets paid when a machine does it?', 'What is worth doing for nothing?'],
+    ['How do you know there is a person on the other side?', 'Would you tell a machine what you tell a friend?', 'Who are you when a machine can sound like you?'],
+    ['How do we keep learning when the answer is always there?', 'What should never be learned from a machine?', 'Who remembers how it was done before?'],
+    ['How do we refuse an authority that is only being helpful?', 'Can you obey a machine without noticing?', 'What is left of us when we hand over the thinking?'],
+    ['What happens to secrets when one machine reads everything?', 'How do you hide from something that guesses?', 'Who watches the machine that watches?'],
+    ['Would you let a machine count the votes?', 'Can strangers agree faster than a machine decides?', 'What must people decide together, even if slowly?'],
+    ['What is art when everybody can make anything?', 'What do your hands know that a machine doesn’t?', 'Is it still play if the machine plays better?'],
+    ['Can everybody build a big model together?', 'Who should be able to switch it off?', 'What would a machine for all of us refuse to do?'],
+    ['What did you last work out on your own?', 'Do you still ask your neighbour first?', 'What would you never let a machine do for you?']] };
+// what the new circles talk about when a big one splits
+window.WORDS.turns = ['What if the opposite is true?', 'Who disagrees, and why?', 'And who pays for it?', 'How would we start on Monday?', 'Let’s try it instead of talking', 'Who is missing from this?', 'What went wrong last time?', 'The part nobody said out loud', 'Same question, smaller circle', 'What would your grandmother say?', 'Does it work with ten people?', 'Does it work with ten thousand?', 'What would we have to give up?', 'One of us has done this before', 'Draw it on the ground', 'What if nobody is in charge of it?', 'The boring half of the plan', 'Two of us are not convinced'];
+// what people decide to do together once they keep meeting. One row for every topic
+window.WORDS.works = [
+  ['A mesh for one street', 'A power grid for nine houses', 'The router anybody can repair', 'A server that lives in a library', 'A mast kit in one backpack', 'Email for a whole village'],
+  ['A mutual aid fund with no office', 'A shop where the prices are a conversation', 'Books that forty people can read', 'A loan between strangers', 'Paying for what everybody uses', 'A market once a month'],
+  ['A way to leave together', 'Letters that only friends can open', 'A chat for one valley', 'How to moderate without a moderator', 'Names that nobody gives out', 'A radio with a thousand owners'],
+  ['A night school in ten towns', 'The library of things that vanished', 'A search that keeps no list', 'Repair manuals in every language', 'A class with no teacher', 'What should outlive its server'],
+  ['A handbook for saying no', 'Rules that end by themselves', 'An atlas of places without a boss', 'A pamphlet a week', 'What institutions did well', 'A court nobody is forced to go to'],
+  ['Threat models on napkins', 'A phone for bad days', 'The camera map of our town', 'First aid for hacked people', 'A crypto party in every library', 'Privacy for people who have nothing to hide'],
+  ['Meetings that end on time', 'How sixty people share a kitchen', 'Deciding with a thousand people', 'A map of who can help with what', 'How to stop without a fight', 'A festival with no head office'],
+  ['A workshop on wheels', 'An orchestra out of radiators', 'A roof made of old banners', 'A theatre in an empty shop', 'Robots that fail on purpose', 'The open key to a hackerspace'],
+  ['A small model that speaks our language', 'An assistant that never leaves the house', 'Training together, one night a week', 'A dataset everybody agreed to', 'A test for machines that flatter', 'What we will never hand over'],
+  ['A long table in every town', 'A choir that meets by the river', 'Measuring the same pond everywhere', 'A free year for one of us', 'Neighbours who know each other’s names', 'A spare seat to the next one']];
+// six months later
+window.WORDS.fates = { up: ['They meet every month in %t', 'It runs in %t now, and somebody in %u wants to copy it', 'It turned into a guide anybody can copy', 'It is smaller than they planned, and it works', 'Forty people help with it by now', 'The first one stands in %t'],
+  rest: ['Resting since the winter. They still write to each other', 'Waiting for somebody with time', 'Half finished, and nobody has said it is over'],
+  end: ['It ended in spring. Nobody had the time', 'It ended over money, politely', 'It split into two ideas, and then into none', 'They tried it once in %t and it did not work'] };

@@ -35,6 +35,13 @@ A push to `main` publishes `site/` to https://unfork.now through GitHub Pages (`
 | `ui.js`, `svcCard` | The card of one service: how busy it is by the hour, what it uses up, who comes and from where |
 | `crowd.js`, `estimate` | Visits to services. Hours somebody watches are counted; hours that are skipped are estimated from how often people go (`EAT`, `WAKE`, `OFTEN`), which comes within about a fifth of the counted ones. What a visit uses up is `needs` in `people.js`, and a guess |
 | `crowd.js`, `outline` | The outline round whatever is under the pointer or has its card open |
+| `site.js`, `cover` | The roof every community sits under when it rains: eleven kinds (`ROOFS`), chosen by the name of the community and placed before the tents, clear of roads, walls, trees and each other. About one in ten stays under the open sky. The shapes are `covers` in `crowd.js`, the words `ROOF` in `ui.js` |
+| `crowd.js`, `pals`, `works` and `threads` | What meetings lead to. People look for those they met on an earlier day; some who keep meeting begin something together (`begin`, names in `works` in `people.js`); circles that get too big split, and stages dissolve into small circles (`partOff`) |
+| `crowd.js`, `health` | The figures at the top of the Numbers tab: who is alone, who gives something, how much of the attention the biggest gatherings take. Nobody is ranked by how many people they know |
+| `crowd.js`, `BELIEVE` | Four assumptions about people that can be changed under “What if people were different?”. The first number is the usual position. The week is then lived again from Monday |
+| `people.js`, `ai` | “What do we still think for ourselves?”, with three questions for each topic |
+| `crowd.js`, `after` | Six months later: which friendships and projects last. A simple made-up rule, only ever about invented people |
+| `ui.js`, `storyOf` and `meCard` | Somebody’s story, put together from what the simulation did to them (never for coordinators, guests or paid people), and “Imagine yourself here”. What a visitor writes there stays in the memory of the page |
 | `world.js` | The 3D ground, light through the day, camera |
 | `places.js`, `venue.js` | The ground itself, with neutral names |
 
@@ -46,6 +53,7 @@ None of the communities has been asked. three.js is MIT (`lib/three-LICENSE.txt`
 - There is one selector. `#show/…` opens a service with its colours on the map (`#show/first-aid`, `#show/festival-shuttle`) or a view of the whole ground (`#show/crowds`, `#show/noise`), and hides the other labels. Older `#layer/…` links still work. `#shuttle/…` and `#stop/…` open one shuttle or stop. How far wifi reaches and how loud a stage is are assumptions, see `wifi` and `LOUD` in `layers.js`.
 - `#circle/title/x-y` opens a conversation or stage. If it is not there, `recall` in `crowd.js` lets it form again on that spot, but only with a title from our word lists, never with words from the link.
 - `#handle` opens the card of a coordinator or guest (`#wslyvh`), `#name-from-town-number` that of an invented person. The card has a button that copies the link.
+- `#imagine`, `#question`, `#later` and `#project/…` open the pages about what it is for. `?what=2020` carries changed assumptions, one digit each in the order of `BELIEVE`.
 - `?seed=word` grows another ground and other people. No seed means `unfork`. The link also carries the number of people (`people`) and the moment (`at`, hours since Monday 00:00) when they are not the usual ones.
 - The same seed, number of people and moment open as the same gathering in every browser: `EXACT` in `site.js` replaces the parts of `Math` that browsers round differently, and `anew` in `crowd.js` puts everything back before a week is lived through. Use neither `Math.random` nor the real clock in `site.js` or `crowd.js`. Once it plays, each screen goes its own way, because steps follow the speed of the device. Communities somebody adds stay in their own browser and change the result there.
 - Changing the code or the word lists changes what a seed grows.

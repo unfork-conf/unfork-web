@@ -55,9 +55,12 @@
     <h1 id="mood">The middle of the day</h1>
     <div id="figs" class="figs"></div>
     <button id="rule"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.4"/><path d="M3 3l18 18"/></svg><span>No photos<small>Unless a sign says so, or you ask</small></span></button>
+    <button id="imagine"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-4 3-6.500 7-6.500s7 2.500 7 6.500"/></svg><span>Imagine yourself here<small>Three questions, one week</small></span></button>
     <div class="full">
     <h2>Happening now</h2>
     <div id="feed" class="ppl"></div>
+    <h2>What it is about</h2>
+    <div id="deep" class="ppl"></div>
     <h2>Rituals and games</h2>
     <div id="rites" class="ppl"></div>
     <h2>Start something yourself</h2>
@@ -99,8 +102,23 @@
     <p id="addmsg" class="note" role="status"></p>
   </section>
   <section id="nums" hidden>
-    <h1>Who meets whom</h1>
+    <h1>What comes of it</h1>
     <div id="nfigs" class="figs"></div>
+    <h2>What gets better</h2>
+    <ul id="r-good" class="meter"></ul>
+    <h2>What to worry about</h2>
+    <ul id="r-bad" class="meter bad"></ul>
+    <h2>Begun together</h2>
+    <p class="note">People who kept meeting and started something. The number is how many take part.</p>
+    <div id="l-works" class="ppl"></div>
+    <h2>Questions that travelled</h2>
+    <p class="note">When a circle gets too big it splits, and when a stage is over people sit down around it. The number is how many circles came out of one.</p>
+    <div id="l-threads" class="ppl"></div>
+    <h2>What if people were different?</h2>
+    <p class="note">All of this rests on assumptions, and nobody knows if they are true. Change one, and the week is lived again from Monday.</p>
+    <div id="what-if"></div>
+    <p id="whatsay" class="note" role="status"></p>
+    <h2>Who meets whom</h2>
     <div class="chips"><button id="nlines" aria-pressed="true">Lines on the map</button></div>
     <p class="note">Each line joins two people from different communities who met a little while ago and have since gone their own ways.</p>
     <h2 id="h-week">People here, day by day</h2>
@@ -113,10 +131,8 @@
     <ul id="r-who" class="meter"></ul>
     <h2>Where it happens</h2>
     <ul id="r-where" class="meter"></ul>
-    <h2>Communities that met the most</h2>
+    <h2>Communities that mix the most</h2>
     <div id="l-pairs" class="ppl"></div>
-    <h2>Met the most people</h2>
-    <div id="l-top" class="ppl"></div>
     <details id="ntable"><summary>The charts as tables</summary><div></div></details>
     <p class="note">Counted from this simulation, with invented people. It shows how mixing could work and is not a forecast. Two people count once, the first time they end up side by side at a fire, a stage, a table or anywhere else. Counting starts on Monday morning, with the first ones who come to build.</p>
   </section>
