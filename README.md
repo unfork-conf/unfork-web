@@ -8,7 +8,7 @@ A push to `main` publishes `site/` to https://unfork.now through GitHub Pages (`
 
 | File | What to change there |
 | --- | --- |
-| `communities.js` | The wish list: visions, communities, session topics, and where each likes to camp |
+| `communities.js` | The wish list: visions, communities, session topics, and where each likes to camp. `\| gathers` marks people who really meet and `\| product` a company, app or library: the first arrive early as the festival grows, the second last (the order is set in `crowd.js`) |
 | `people.js` | The nine themes (Open AI is the ninth), one more for whoever fits none of them, their colours, invented people, what they start, kitchens, how fast each service works (`services`), who rides what and how fast (`rides`), art stations (`art`) and party names (`parties`) |
 | `site.js` | Where people walk and how each community picks its spot; how many kitchens, toilets and so on (`spread(...)`) |
 | `team.js` | The coordinators and the special guest. Tree is first; the others come from a public post. The lines about them come from their public X profiles (December 2026); somebody without a line has no profile we could be sure of, so nothing is invented. `with` is their community, `rides` what they get around on |
