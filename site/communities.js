@@ -65,7 +65,7 @@ libp2p | libp2p.io | Modular peer-to-peer network stack | product
 iroh | iroh.computer | Peer-to-peer connections for any app | product
 Namecoin | www.namecoin.org | Names without a registrar, since 2011 | product`);
 V(0, 'Storage without owners', 'road', ['What should outlive the server it sits on?', 'Paying strangers to remember', 'Find it by what it is, not where it is', 'Can a web page have no home?', 'What we would delete if we could'], `
-Protocol Labs | protocol.ai | Network behind IPFS, Filecoin and libp2p | product
+Protocol Labs | pl.xyz | Network behind IPFS, Filecoin and libp2p | product
 IPFS | ipfs.tech | Finding files by their content, not their location | product
 Filecoin | fil.org | Decentralised storage market | product
 Arweave | arweave.org | Network for storing data permanently | product
@@ -94,7 +94,8 @@ Logseq | logseq.com | Open notes that live on your own device | product
 Joplin | joplinapp.org | Open note-taking with end-to-end encryption | product
 LocalSend | localsend.org | Send files to devices near you | product
 Solar Protocol | solarprotocol.net | A web network that follows the sun
-Urbit | urbit.org | A personal server and network, rebuilt from scratch | road | product`);
+Urbit | urbit.org | A personal server and network, rebuilt from scratch | road | product
+Local-First Conf | www.localfirstconf.com | A yearly conference in Berlin | gathers`);
 V(0, 'Self-hosting', 'power', ['Host your village’s email and stay sane', 'Backups: a support group', 'Whose computer is the cloud?', 'What runs in your cupboard?'], `
 YunoHost | yunohost.org | Makes running your own server manageable
 Nextcloud | nextcloud.com | Self-hosted files and collaboration | product
@@ -108,7 +109,9 @@ Pi-hole | pi-hole.net | Blocks ads for a whole home network | product
 Start9 | start9.com | Personal servers anyone can run | product
 Turris | www.turris.com | Open routers made in Czechia | product
 Zulip | zulip.com | Open, organised team chat | product
-Uncloud Open Research | | Thinkers and hackers rebuilding the web on a decentralised backbone`);
+Uncloud Open Research | | Thinkers and hackers rebuilding the web on a decentralised backbone
+vpsFree.cz | vpsfree.cz | A Czech association that runs servers for its members | gathers
+Small Technology Foundation | small-tech.org | Two people building a web where everyone has their own place`);
 V(0, 'Off-grid and low-tech', 'trees', ['How small can a power grid be?', 'A website that sleeps when it is cloudy', 'Tools that make us capable, tools that make us tenants', 'Computing with what is already there', 'What is enough?'], `
 Libre Solar | libre.solar | Open building blocks for DC energy | product
 Low-tech Magazine | solar.lowtechmagazine.com | Solar-powered magazine about simpler technology | product
@@ -155,7 +158,7 @@ NixOS | nixos.org | Reproducible builds and systems
 KDE | kde.org | Community making free desktop software | gathers
 GNOME | gnome.org | Free, independent desktop | gathers
 Codeberg | codeberg.org | Community-led home for code
-Radicle | radicle.xyz | Peer-to-peer code collaboration | product
+Radicle | radicle.dev | Peer-to-peer code collaboration | product
 OpenAlt | openalt.org | Czech community and conference for open tech | gathers
 Blender | blender.org | Free 3D creation suite
 Software Freedom Conservancy | sfconservancy.org | Non-profit home for free software projects
@@ -200,7 +203,8 @@ EuroPython | europython.eu | Europe's community Python conference | gathers
 PyCon SK | pycon.sk | The Slovak Python conference | gathers
 OpenRheinRuhr | openrheinruhr.de | A free software weekend in the Ruhr | gathers
 FSF Latin America | fsfla.org | Software freedom in Latin America
-Software Livre | softwarelivre.org | Brazil's free software community`);
+Software Livre | softwarelivre.org | Brazil's free software community
+SOIT | soit.sk | Slovak society for open information technology | gathers`);
 V(0, 'Linux and open-source foundations', 'road', ['Who pays for the thing everybody uses?', 'My first kernel patch, sent back twice', 'Why do you use that desktop?', 'A foundation is a garage with a lawyer', 'Installing it on whatever you brought'], `
 Linux Foundation | www.linuxfoundation.org | A home for Linux and many other open projects
 Omarchy | omarchy.org | A ready-made Linux desktop, built on Arch and Hyprland
@@ -237,7 +241,11 @@ Linuxwochen Austria | linuxtage.at | Linux days in Austrian towns | gathers
 Kieler Linuxtage | www.kielux.de | Open source and Linux days in Kiel | gathers
 LUGOS | lugos.si | The Slovenian Linux users' society | gathers
 LUGOD | www.lugod.org | Linux users of Davis, California | gathers
-POuL | poul.org | Student Linux users of the Milan Polytechnic | gathers`);
+POuL | poul.org | Student Linux users of the Milan Polytechnic | gathers
+Linux App Summit | linuxappsummit.org | Brings app makers from the Linux world together | gathers
+All Systems Go! | all-systems-go.io | A conference about the foundations of Linux | gathers
+EuroBSDCon | www.eurobsdcon.org | The European conference for BSD systems | gathers
+DevConf.CZ | www.devconf.info | A free, open-source community conference in Brno | gathers`);
 V(0, 'Community servers', 'quiet', ['Who do you trust with your email?', 'Twenty years of keeping a server alive', 'What we do when the police write to us', 'Feminist servers: tea, cables, care', 'Small, slow and still online'], `
 NoLog.cz | nolog.cz | Czech collective running private services | gathers
 Riseup | riseup.net | Email and tools for activists, since 1999
@@ -260,7 +268,9 @@ SDF | sdf.org | A public access Unix system with a long memory
 Ctrl-C.club | ctrl-c.club | A small shared server for friends of the terminal
 so36.net | so36.net | A few tinkerers from Kreuzberg hosting for others | gathers
 PUSCII | puscii.nl | A volunteer internet collective in Utrecht | gathers
-sindominio.net | sindominio.net | A self-run server from the Spanish social movements`);
+sindominio.net | sindominio.net | A self-run server from the Spanish social movements
+LURK | lurk.org | Hosts discussions about net culture and politics
+tildeverse | tildeverse.org | A loose association of small shared computers`);
 V(0, 'Repair', 'power', ['Bring something broken', 'The right to open your own things', 'A toaster, an hour, three strangers', 'What is really worth fixing?'], `
 Restart Project | therestartproject.org | Repair parties, and the right to repair | gathers
 iFixit | www.ifixit.com | Repair manuals written by everyone | product
@@ -295,7 +305,13 @@ Peach | peachbitcoin.com | Buy and sell bitcoin person to person | product
 Satoshi Spritz | satoshispritz.it | Bitcoin meet-ups over a drink, in Italy and abroad | gathers
 Bitcoin Park | bitcoinpark.com | A shared campus for bitcoin people in Nashville | gathers
 Africa Bitcoin Conference | afrobitcoin.org | A yearly gathering of African bitcoiners | gathers
-TABConf | tabconf.com | A technical bitcoin conference in Atlanta | gathers`);
+TABConf | tabconf.com | A technical bitcoin conference in Atlanta | gathers
+Dvadsaťjeden | dvadsatjeden.org | The Slovak bitcoin community | gathers
+Bitcoin FilmFest | bitcoinfilmfest.com | A film festival for bitcoin cinema | gathers
+Baltic Honeybadger | baltichoneybadger.com | A bitcoin-only conference in Riga | gathers
+BTCHel | btchel.com | The Nordic bitcoin conference | gathers
+Federation of Bitcoin Circular Economies | fbce.io | Links places where bitcoin is everyday money
+Bitcoin Smiles | bitcoinsmiles.org | Free dental care in rural El Salvador, paid for in bitcoin`);
 V(1, 'Building bitcoin', 'quiet', ['Reviewing code nobody can roll back', 'Ecash among neighbours', 'Who pays the people who keep it running?', 'Trading with nobody in the middle'], `
 Brink | brink.dev | Bitcoin research and development centre
 OpenSats | opensats.org | Charity funding open bitcoin work
@@ -317,7 +333,11 @@ Payjoin | payjoin.org | Bitcoin payments that say less about you | product
 Alby | getalby.com | Open lightning wallets and tools | product
 Ideal | ideal.group | Advanced cryptography for a more private bitcoin | product
 BitDevs | bitdevs.org | Meet-ups that discuss bitcoin research and development | gathers
-Bitshala | bitshala.org | A grassroots school for bitcoin developers in India | gathers`);
+Bitshala | bitshala.org | A grassroots school for bitcoin developers in India | gathers
+Chaincode Labs | chaincode.com | Research and teaching for bitcoin developers
+Summer of Bitcoin | www.summerofbitcoin.org | Internships that bring students into open-source bitcoin
+2140 | 2140.dev | A European foundation that employs bitcoin protocol developers
+ISMOS | ismos.xyz | Bitcoin courses and residencies in Spanish`);
 V(1, 'Private money', 'quiet', ['Cash, but online', 'Why your salary is nobody’s business', 'Paying privately, taxed honestly?', 'Zero knowledge, explained with an orange'], `
 Monero | getmonero.org | Private digital money
 Zcash | z.cash | Currency built on zero-knowledge proofs | product
@@ -331,7 +351,9 @@ Firo | firo.org | A currency built for privacy | product
 Grin | grin.mw | A lightweight private currency | product
 Cake Wallet | cakewallet.com | A wallet that leaves the keys with you | product
 Walletbeat | walletbeat.eth.limo | Independent ratings of Ethereum wallets | product
-Sovright | sovright.com | Tools for choosing who sees your data; began with Zcash | product`);
+Sovright | sovright.com | Tools for choosing who sees your data; began with Zcash | product
+Zcash Foundation | zfnd.org | A public charity that builds private money
+ZecHub | zechub.wiki | Teaches Zcash in the open`);
 V(1, 'Mutual aid and local money', 'trees', ['What do we owe each other when nobody is counting?', 'Can a gift economy survive this many strangers?', 'A fund for when the river floods', 'One hour of yours for one of mine', 'Free food, no questions'], `
 Grassroots Economics | grassrootseconomics.org | Community currencies in Kenya and beyond | gathers
 Sarafu Network | sarafu.network | Swapping community vouchers | product
@@ -402,7 +424,8 @@ BEES coop | www.bees-coop.be | A cooperative supermarket in Brussels | gathers
 Supercoop Bordeaux | www.supercoop.fr | A supermarket run by its members | gathers
 SuperQuinquin | www.superquinquin.fr | A members' supermarket in Lille | gathers
 SuperCoop Berlin | www.supercoop.de | A members' supermarket in Berlin | gathers
-Platform Coops | platformcoops.de | A co-op building shared digital infrastructure`);
+Platform Coops | platformcoops.de | A co-op building shared digital infrastructure
+Hypha Worker Co-op | hypha.coop | A worker co-op that builds technology together | gathers`);
 V(1, 'Prediction and justice markets', 'road', ['Bet on whether this circle agrees', 'What does the crowd know?', 'A jury of strangers', 'When being right pays, who listens?'], `
 Augur | augur.net | Decentralised prediction markets | product
 Manifold | manifold.markets | Playful prediction markets | product
@@ -437,7 +460,7 @@ Greenpill Network | greenpill.network | Local chapters for regenerative projects
 ReFi DAO | refidao.com | Regenerative finance, locally rooted | trees | gathers
 Security Alliance | securityalliance.org | Volunteers who answer when crypto is hacked
 Flashbots | www.flashbots.net | Research into fairer, more private transactions
-MetaMask | metamask.io | The wallet many people first meet Ethereum with | product
+MetaMask | metamask.com | The wallet many people first meet Ethereum with | product
 1kx | 1kx.capital | Research-driven investors in open networks | product
 Consensys Diligence | diligence.security | Checks smart contracts for holes | product
 ETHPanda | ethpanda.org | Network of Chinese-speaking Ethereum builders
@@ -448,7 +471,10 @@ EthCC | ethcc.io | The Ethereum Community Conference in France | gathers
 ETHWarsaw | www.ethwarsaw.dev | Ethereum builders meeting in Warsaw | gathers
 ETH Belgrade | ethbelgrade.rs | An Ethereum event in the Balkans | gathers
 ETHCluj | www.ethcluj.org | Ethereum community in Cluj-Napoca | gathers
-SheFi | shefi.org | Teaches women about crypto and AI`);
+SheFi | shefi.org | Teaches women about crypto and AI
+ETHRome | ethrome.org | A hackathon in Rome, by builders for builders | gathers
+ETH Bratislava | ethbratislava.com | A conference and hackathon in Slovakia | gathers
+0xPARC | 0xparc.org | Research and experiments with programmable cryptography`);
 V(1, 'Paying for the commons', 'open', ['Say thank you with money', 'How we got our first grant', 'Transparent budgets, awkward silences', 'Is a donation a job?'], `
 Open Collective | opencollective.com | Transparent money for groups
 Liberapay | liberapay.com | Recurring donations for creators
@@ -462,7 +488,8 @@ Drips | www.drips.network | Streams money to the software you depend on | produc
 Hypercerts | hypercerts.org | Records who did good work and who funded it | product
 Goteo | www.goteo.org | Crowdfunding for the commons
 The Commons Conservancy | commonsconservancy.org | A legal home for projects that do not want to found one
-GCC | www.gccofficial.org | A fund that keeps the digital commons going`);
+GCC | www.gccofficial.org | A fund that keeps the digital commons going
+Prototype Fund | prototypefund.de | Grants for open-source ideas in Germany`);
 
 // ---- 2 Communication and identity
 V(2, 'Nostr', 'road', ['One key, every app', 'Run a relay from your backpack', 'Zapping a stranger', 'What happens when nobody can ban you?'], `
@@ -507,7 +534,8 @@ Scholar Social | scholar.social | A Mastodon server for people who study things
 kolektiva.social | kolektiva.social | A Mastodon server for anarchist collectives
 Sunbeam City | sunbeam.city | A solarpunk corner of the fediverse
 Merveilles | merveilles.town | A small town of artists and makers online
-Mastodon NZ | mastodon.nz | A Mastodon server for New Zealand`);
+Mastodon NZ | mastodon.nz | A Mastodon server for New Zealand
+Berlin Fediverse Day | berlinfedi.day | Talks and workshops about the fediverse at c-base | gathers`);
 V(2, 'Open social protocols', 'open', ['Can a feed belong to its readers?', 'Moving house with all your followers', 'Gossip as a protocol', 'What do you only say face to face?'], `
 AT Protocol | atproto.com | The open protocol behind Bluesky | product
 Free Our Feeds | freeourfeeds.com | Campaign for social media in public hands
@@ -572,7 +600,8 @@ Monoskop | monoskop.org | A wiki for arts and studies | product
 Long Now Foundation | longnow.org | Thinking in ten thousand years | trees
 Video Game History Foundation | gamehistory.org | Keeps old games from vanishing
 Stop Killing Games | www.stopkillinggames.com | Games you bought should keep working | road
-Distributed Proofreaders | www.pgdp.net | Volunteers proofreading old books page by page`);
+Distributed Proofreaders | www.pgdp.net | Volunteers proofreading old books page by page
+Internet Archive Europe | www.internetarchive.eu | A non-profit research library in the Netherlands`);
 V(3, 'Shared knowledge', 'road', ['Mapping this field together, right now', 'Write the missing article', 'Lend your voice to a small language', 'Who decides what is true?'], `
 Wikimedia ČR | wikimedia.cz | The Czech community around Wikipedia | gathers
 OpenStreetMap | openstreetmap.org | The map anyone can edit | gathers
@@ -612,7 +641,9 @@ Czechitas | www.czechitas.cz | Teaches women in Czechia to code | road | gathers
 Ecoversities | ecoversities.org | Alliance of people and places rethinking what a university is
 Code Club | codeclub.org | Free coding clubs for young people | gathers
 R-Ladies | rladies.org | Local groups for women and gender minorities who use R | gathers
-codebar | codebar.io | Free coding workshops for people underrepresented in tech | gathers`);
+codebar | codebar.io | Free coding workshops for people underrepresented in tech | gathers
+Jugend hackt | jugendhackt.org | Young people who want to improve the world with code | gathers
+Chaos macht Schule | www.ccc.de/schule | Hackers from the Chaos Computer Club visiting schools | gathers`);
 V(3, 'Publishing under pressure', 'open', ['Protecting a source', 'A leak, step by step', 'Reporting from a place without a free press', 'Filming the police and staying safe'], `
 Freedom of the Press Foundation | freedom.press | Defends press freedom
 SecureDrop | securedrop.org | Lets sources send documents safely | product
@@ -740,7 +771,8 @@ OSTIF | ostif.org | Security audits for open source
 Fileverse | fileverse.io | Encrypted documents, written together
 Brave | brave.com | A browser that blocks ads and trackers | product
 Ludlow Institute | www.ludlowinstitute.org | Teaches people to protect their privacy
-NeverLocal | neverlocal.com | Explored the frontier of quantum cryptography | product`);
+NeverLocal | neverlocal.com | Explored the frontier of quantum cryptography | product
+Techlore | www.techlore.tech | Privacy and security explained for everybody`);
 V(5, 'Web3 privacy', 'road', ['Is a public ledger compatible with a private life?', 'Prove it without showing it', 'Privacy as a team sport', 'Donating without leaving a trace'], `
 Web3Privacy Now | web3privacy.info | Community defending privacy in web3 | gathers
 Privacy Stewards of Ethereum | pse.dev | Privacy research for Ethereum
@@ -759,7 +791,7 @@ FAT Solutions | fatsolutions.xyz | Zero-knowledge tools people can actually use 
 Fhenix | www.fhenix.io | Lets Ethereum compute on encrypted data | product
 Fluidkey | www.fluidkey.com | Private payments through stealth addresses | product
 INTMAX | intmax.io | A private payments layer on Ethereum | product
-IPTF | iptf.ethereum.org | Confidential systems for institutions on Ethereum
+EthSystems | ethsystems.org | Confidential systems for institutions on Ethereum
 Palliora | palliora.org | Finance and AI on data nobody else can see | product
 Privacy Pools | privacypools.com | Private payments on public chains | product
 Shutter Network | shutter.network | Threshold encryption against front-running | product
@@ -808,7 +840,10 @@ IT-Pol | www.itpol.dk | Danish digital rights association
 Xnet | xnet-x.net | Digital rights from Barcelona
 EFN | efn.no | Electronic Frontier Norway
 Effi | effi.org | Electronic Frontier Finland
-PrivacyWeek | privacyweek.at | A week about privacy, in Austria | gathers`);
+PrivacyWeek | privacyweek.at | A week about privacy, in Austria | gathers
+Winterkongress | www.digitale-gesellschaft.ch | Yearly congress of the Swiss Digitale Gesellschaft | gathers
+FIfF | www.fiff.de | Computer scientists for peace and social responsibility | gathers
+Bits & Bäume | bits-und-baeume.org | A movement for digital life that lasts | gathers`);
 V(5, 'Protecting people at risk', 'quiet', ['Freedom tech under a dictatorship', 'Someone took your phone at the border', 'Finding spyware', 'Resting, when the work never stops'], `
 Human Rights Foundation | hrf.org | Stands with people under tyranny
 Front Line Defenders | frontlinedefenders.org | Protects human rights defenders
@@ -824,7 +859,8 @@ HURIDOCS | huridocs.org | Helps human rights groups keep evidence
 The Engine Room | www.theengineroom.org | Helps activists use technology well
 Chayn | www.chayn.co | Open resources for survivors of abuse
 Digital Defense Fund | digitaldefensefund.org | Security help for reproductive rights groups
-Sentinel Alliance | www.sentinelalliance.org | Spyware victims and experts fighting spyware`);
+Sentinel Alliance | www.sentinelalliance.org | Spyware victims and experts fighting spyware
+Digital Rights Community | www.digitalrights.community | Meeting place for people who defend digital rights | gathers`);
 
 // ---- 6 Coordination without hierarchy
 V(6, 'DAOs', 'road', ['A treasury with no treasurer', 'What went wrong in ours', 'Voting is the easy part', 'Exit over voice?'], `
@@ -876,7 +912,9 @@ Zuitzerland | www.zuitzerland.ch | A pop-up village in the Swiss Alps | gathers
 Invisible Garden | invisible.garden | A travelling school for Ethereum developers | gathers
 Crecimiento | crecimiento.build | Pop-up city and tech community in Argentina | gathers
 Commons Hub | www.commons-hub.at | A communal guesthouse in the Austrian Alps | trees | gathers
-Frontier Tower | frontiertower.io | A sixteen-floor vertical village | gathers`);
+Frontier Tower | frontiertower.io | A sixteen-floor vertical village | gathers
+ShanhaiWoo | shanhaiwoo.com | A month-long pop-up village | gathers
+Ipê City | ipe.city | A frontier tech community that began in Brazil | gathers`);
 V(6, 'Living together', 'trees', ['Thirty years in the same village', 'Conflict, slowly', 'How we share a kitchen, a car and a dog', 'Planting for people we won’t meet'], `
 Global Ecovillage Network | ecovillage.org | Ecovillages around the world | gathers
 Tamera | tamera.org | Peace research village in Portugal | gathers
@@ -927,7 +965,8 @@ VrijCoop | vrijcoop.org | Dutch housing co-ops helping each other | gathers
 Sostre Cívic | sostrecivic.coop | Cooperative housing in Catalonia | gathers
 ECOLISE | www.ecolise.eu | European network of community-led initiatives
 Habitat Participatif France | www.habitatparticipatif-france.fr | People building and running homes together
-Colibris | colibris-lemouvement.org | A French movement where everyone does their part`);
+Colibris | colibris-lemouvement.org | A French movement where everyone does their part
+Edgeryders | edgeryders.eu | A large community of changemakers and activists`);
 V(6, 'Land and bioregions', 'trees', ['Which river do you live on?', 'Who looks after a field that belongs to nobody?', 'Borders drawn by water', 'What grew here before the car park?', 'Buying land so that nobody can sell it'], `
 Commonland | commonland.com | Restores whole landscapes together with those who live there
 Bioregional Weaving Labs | bioregionalweavinglabs.org | Regions across Europe learning to mend their land together
@@ -948,7 +987,10 @@ AMAP | reseau-amap.org | French groups who share a farm's harvest | gathers
 Incredible Edible | www.incredibleedible.org.uk | Growing food in public places for anyone to pick | gathers
 Community Land Trust Network | www.communitylandtrusts.org.uk | Land held by and for a community
 KPZinfo | kpzinfo.cz | Czech community-supported agriculture
-Ekozahrady | ekozahrady.com | A Czech permaculture garden that teaches | gathers`);
+Ekozahrady | ekozahrady.com | A Czech permaculture garden that teaches | gathers
+AMPI | www.asociaceampi.cz | A Czech association for local food and the land it grows on | gathers
+Regens Unite | www.regensunite.com | A network of local communities that work on regeneration | gathers
+Limity jsme my | limityjsmemy.cz | A Czech climate justice movement | gathers`);
 V(6, 'Hosting strangers', 'road', ['How do you make a friend after thirty?', 'Best stranger you ever slept near', 'Tell me about your town', 'Trust, without stars'], `
 Couchers | couchers.org | Non-profit couch surfing | gathers
 Trustroots | trustroots.org | Travellers hosting each other | gathers
@@ -1001,7 +1043,7 @@ Hackerspace Brussels | hsbxl.be | Hackerspace in Brussels | gathers
 RevSpace | revspace.nl | Hackerspace in The Hague | gathers
 Technologia Incognita | techinc.nl | Hackerspace in Amsterdam | gathers
 Hack42 | hack42.nl | Hackerspace in Arnhem | gathers
-Level2 | level2.lu | Hackerspace in Luxembourg | gathers
+syn2cat | syn2cat.lu | Luxembourg’s hackerspace, now at Warp3 in Differdange | gathers
 Tetalab | www.tetalab.org | Hackerspace in Toulouse | gathers
 Hackeriet | hackeriet.no | Hackerspace in Oslo | gathers
 init Lab | initlab.org | Hackerspace in Sofia | gathers
@@ -1041,7 +1083,7 @@ Connected Community HackerSpace | www.hackmelbourne.org | Hackerspace in Melbour
 Starship Factory | starship-factory.ch | Makerspace in Basel | gathers
 Bitwäscherei | bitwaescherei.ch | Hackerspace collective in Zurich | gathers
 NURDspace | nurdspace.nl | Hackerspace in Wageningen | gathers
-TkkrLab | tkkrlab.nl | Hackerspace in Enschede | gathers
+TkkrLab | www.tkkrlab.com | Hackerspace in Enschede | gathers
 Randomdata | randomdata.nl | Hackerspace in Utrecht | gathers
 Pixelbar | www.pixelbar.nl | Hackerspace in Rotterdam | gathers
 Hackerspace Gent | 0x20.be | Hackerspace in Ghent | gathers
@@ -1082,7 +1124,15 @@ TyFab | tyfab.fr | A digital workshop in Brest | gathers
 Maison du Libre | www.mdl29.net | A home for free software people in Brest | gathers
 Hacklabbo | hacklabbo.indivia.net | Hacklab in Bologna | gathers
 Verde Binario | www.verdebinario.org | An Italian group giving old computers new lives | gathers
-Reaktor23 | reaktor23.org | Hackerspace in Austria | gathers`);
+Reaktor23 | reaktor23.org | Hackerspace in Austria | gathers
+Hackstub | hackstub.eu | Hackerspace in Strasbourg | gathers
+OpenLab Augsburg | openlab-augsburg.de | Hackerspace in Augsburg | gathers
+Fuz | fuz.re | Hackerspace in Paris | gathers
+Mz* Baltazar’s Lab | www.mzbaltazarslaboratory.org | Feminist space for hackers and others in Vienna | gathers
+Chaos Computer Club Wien | c3w.at | The Chaos Computer Club in Vienna | gathers
+CCC-CH | www.ccc-ch.ch | The Chaos Computer Club in Switzerland | gathers
+Ljudmila | ljudmila.org | Digital culture lab in Ljubljana | gathers
+CHT hackbase | totalism.org | A hackbase that tries out ways of living and working | gathers`);
 V(7, 'Hacker camps', 'open', ['How do you power a field?', 'Ten thousand metres of cable', 'Things we would never do again', 'Camp stories after midnight'], `
 Electromagnetic Field | emfcamp.org | British camp for the curious | gathers
 BornHack | bornhack.dk | Danish hacker camp | gathers
@@ -1098,7 +1148,17 @@ DEF CON | defcon.org | The largest hacker conference | gathers
 MRMCD | mrmcd.net | A yearly hacker gathering from the Rhine-Main region | gathers
 Datenspuren | datenspuren.de | A privacy and hacker conference in Dresden | gathers
 BSides Prague | www.bsidesprg.cz | A community security conference | gathers
-Camp++ | camp.hsbp.org | A hacker camp by the Budapest hackerspace | gathers`);
+Camp++ | camp.hsbp.org | A hacker camp by the Budapest hackerspace | gathers
+PIFcamp | pif.camp | Slovene summer hack camp | trees | gathers
+Critical Decentralisation Cluster | decentral.community | A cluster of decentralisation groups at the Chaos congress | gathers
+Hackover | hackover.de | A small hacker event in Hannover | gathers
+leHACK | lehack.org | A hacker convention in Paris | gathers
+Pass the SALT | www.pass-the-salt.org | Security and free software, in Lille | gathers
+hack.lu | hack.lu | An open convention about security and society in Luxembourg | gathers
+Disobey | disobey.fi | A Nordic security event in Helsinki | gathers
+SEC-T | www.sec-t.org | A community security conference in Stockholm | gathers
+NorthSec | nsec.io | A security festival in Montreal | gathers
+Hack && Tell | hackandtell.org | Evenings where people show what they have made | gathers`);
 V(7, 'Making things', 'power', ['Graft an apple tree', 'Sharpen your knives here', 'Benches, because there are never enough', 'Biology on a kitchen table'], `
 Fab Foundation | fabfoundation.org | Global network of fab labs
 Hackteria | hackteria.org | Open source biology and art | trees
@@ -1121,7 +1181,11 @@ Edinburgh Tool Library | www.edinburghtoollibrary.org.uk | Borrow tools, share s
 Toronto Tool Library | torontotoollibrary.com | Borrow tools instead of buying them | gathers
 DingFabrik | www.dingfabrik.de | A fab lab in Cologne | gathers
 Offene Werkstätten | offene-werkstaetten.org | A network of open workshops in Germany | gathers
-The Remakery | www.remakery.org | A co-operative workshop in south London | gathers`);
+The Remakery | www.remakery.org | A co-operative workshop in south London | gathers
+Maker Faire Česko | makerfaire.cz | Festivals of makers and inventors in Czechia | gathers
+FabLab München | www.fablab-muenchen.de | An open workshop in Munich | gathers
+PrusaLab | prusalab.cz | A prototyping workshop in Prague | gathers
+Fablab Slovensko | fablab.sk | Open workshops in Slovakia | gathers`);
 V(7, 'Art that misbehaves', 'open', ['A prank with consequences', 'Art nobody asked permission for', 'Paint it before it gets dark', 'Strange projects, show and tell'], `
 Ztohoven | ztohoven.com | Czech guerrilla art group | gathers
 Cross Club | crossclub.cz | Prague club built from scrap metal | gathers
@@ -1152,7 +1216,16 @@ Piksel | piksel.no | A Bergen festival for art and free technology | gathers
 KONTEJNER | kontejner.org | Art, science and technology in Zagreb | gathers
 ufaFabrik | www.ufafabrik.de | A cultural village in an old Berlin film works | gathers
 Trans Europe Halles | teh.net | A network of grassroots cultural centres | gathers
-dorkbot | dorkbot.org | People doing strange things with electricity | gathers`);
+dorkbot | dorkbot.org | People doing strange things with electricity | gathers
+Hackers & Designers | hackersanddesigners.nl | Workshops between technology, design and art | gathers
+NØ School Nevers | noschoolnevers.com | A summer school for artists, hackers and activists in Burgundy | gathers
+Vašulka Kitchen Brno | vasulkakitchen.org | Archive and lab for video art and new media | gathers
+Critical Engineering Working Group | criticalengineering.org | Artists and engineers who question the machines we depend on
+Bioart Society | bioartsociety.fi | Art and living matter, from Helsinki | gathers
+Kersnikova | kersnikova.org | A home for art, science and technology in Ljubljana | gathers
+Medialab-Matadero | www.medialab-matadero.es | A place for collective experiments in Madrid | gathers
+Punctum | punctum.cz | A community space in Prague’s Žižkov | gathers
+Lunchmeat | www.lunchmeatfestival.cz | A Prague festival of electronic music and new media art | gathers`);
 V(7, 'Live code and demoscene', 'open', ['Dance to somebody typing', '64 kilobytes and a lot of coffee', 'Accordion versus laptop', 'Bring something that makes noise'], `
 TOPLAP | toplap.org | Home of live coding | gathers
 Algorave | algorave.com | Parties with live-coded music | gathers
@@ -1178,7 +1251,8 @@ Mountainbytes | www.mountainbytes.ch | A demoparty in Switzerland | gathers
 Outline | www.outlinedemoparty.nl | A demoparty in the Netherlands | gathers
 Silly Venture | www.sillyventure.eu | An Atari demoparty in Poland | gathers
 FOReVER | forever.zeroteam.sk | A retro computer party in Slovakia | gathers
-Flashparty | flashparty.rebelion.digital | A demoscene event in Argentina | gathers`);
+Flashparty | flashparty.rebelion.digital | A demoscene event in Argentina | gathers
+Bastl Instruments | bastl-instruments.com | Electronic instruments made in Brno | product`);
 V(7, 'Festivals that build themselves', 'open', ['No spectators: what does that take?', 'Leave no trace, in practice', 'Who built this, and who takes it down?', 'When a party becomes a town'], `
 Kiez Burn | www.kiezburn.org | A co-created event near Berlin | gathers
 Nowhere | www.goingnowhere.org | A participant-built event in the Spanish desert | gathers
