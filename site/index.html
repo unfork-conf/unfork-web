@@ -34,6 +34,7 @@
 <link rel="preload" href="site.js?v=dev" as="script">
 <link rel="preload" href="world.js?v=dev" as="script">
 <link rel="preload" href="team.js?v=dev" as="script">
+<link rel="preload" href="friction.js?v=dev" as="script">
 <link rel="preload" href="crowd.js?v=dev" as="script">
 <link rel="preload" href="grid.js?v=dev" as="script">
 <link rel="preload" href="layers.js?v=dev" as="script">
@@ -57,6 +58,7 @@
     <div id="figs" class="figs"></div>
     <button id="rule"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.4"/><path d="M3 3l18 18"/></svg><span>No photos<small>Unless a sign says so, or you ask</small></span></button>
     <button id="imagine"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-4 3-6.500 7-6.500s7 2.500 7 6.500"/></svg><span>Imagine yourself here<small>Three questions, one week</small></span></button>
+    <button id="hard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15a4 4 0 0 1 .5-8A5.500 5.500 0 0 1 18 8.500 3.300 3.300 0 0 1 17.500 15"/><path d="M13 11l-3 5h4l-3 5"/></svg><span>When it gets difficult<small id="hards">Rain, an outage, empty shifts</small></span></button>
     <div class="full">
     <h2>Happening now</h2>
     <div id="feed" class="ppl"></div>
@@ -177,7 +179,7 @@
 <p id="hint" hidden role="status"></p>
 <script>
 (function () {
-  var parts = ['lib/three.min.js', 'venue.js', 'places.js', 'people.js', 'communities.js', 'site.js', 'world.js', 'team.js', 'crowd.js', 'grid.js', 'layers.js', 'ui.js'], boot = document.getElementById('boot'), msg = document.getElementById('bootmsg'), ring = document.getElementById('ring'), failed = false;
+  var parts = ['lib/three.min.js', 'venue.js', 'places.js', 'people.js', 'communities.js', 'site.js', 'world.js', 'team.js', 'friction.js', 'crowd.js', 'grid.js', 'layers.js', 'ui.js'], boot = document.getElementById('boot'), msg = document.getElementById('bootmsg'), ring = document.getElementById('ring'), failed = false;
   var says = { 'site.js': 'Finding a spot for every community', 'world.js': 'Planting the trees', 'crowd.js': 'Waking people up', 'ui.js': 'Opening the gate' };
   var colours = ['#2f6bff', '#e9b33a', '#22a79a', '#8d4fe0', '#f07a2e', '#e8458f', '#22302a', '#ffffff', '#5aa37a', '#2f7f9f'];
   parts.forEach(function (_, k) { var d = document.createElement('i'); d.style.setProperty('--a', k * 360 / parts.length + 'deg'); d.style.setProperty('--c', colours[k % colours.length]); ring.appendChild(d); });

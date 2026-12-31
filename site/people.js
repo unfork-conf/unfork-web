@@ -309,3 +309,34 @@ window.WORDS.electricity = {
   up: 8, down: 206, // cables lie from Monday morning until the last tent is gone
   kinds: { camp: 'Communities', food: 'Kitchens', svc: 'Other services', stage: 'Stages and parties', hall: 'Halls and the agora', shuttle: 'The shuttles', art: 'Art', lamp: 'Lamps' }
 };
+// When it gets difficult: requests for help, disagreements, tiredness, and things that go wrong. friction.js does the rest. The chances in there are guesses; the words are here. Everybody in it is invented, and no community is ever named in a disagreement
+window.WORDS.friction = {
+  // what people ask each other for: the words, how many it takes, and hands, know (somebody who knows) or give (somebody has too much)
+  asks: [['Hold this pole for a minute', 3, 'hands'], ['Peel forty kilos of carrots', 6, 'hands'], ['Carry eleven tables', 5, 'hands'], ['Wash up after dinner for two hundred', 6, 'hands'], ['Push a van out of the mud', 5, 'hands'], ['Fold a very large tent', 4, 'hands'], ['Hang up a kilometre of string', 3, 'hands'], ['Bring back forty borrowed chairs', 5, 'hands'], ['Cook dinner for whoever is on shift', 4, 'hands'], ['Find a lost key in the grass', 4, 'hands'],
+    ['Who speaks Czech and Spanish?', 1, 'know'], ['Somebody who can mend a zip', 1, 'know'], ['Who knows this mushroom?', 1, 'know'], ['A puncture, and no idea how', 1, 'know'], ['Somebody to read a contract with me', 1, 'know'], ['Who can tune a piano?', 1, 'know'], ['My laptop will not wake up', 1, 'know'], ['Somebody who has done this before', 2, 'know'], ['First talk tonight, who listens to it once?', 2, 'know'], ['I came alone. Who shows me around?', 1, 'know'],
+    ['More tomatoes than we can eat', 5, 'give'], ['Two sleeping bags to lend', 2, 'give'], ['Half a pot of soup, still warm', 4, 'give'], ['A seat to Vienna on Sunday', 1, 'give'], ['I can teach four people to solder', 4, 'give'], ['Bread for the neighbours', 4, 'give']],
+  wet: [['Dig a ditch before the water comes', 5, 'hands'], ['Hold on to a flying roof', 4, 'hands'], ['Dry socks for a stranger', 2, 'give'], ['Room for five under our roof', 5, 'give'], ['Get the books inside', 4, 'hands']],
+  via: { friend: 'Friends', near: 'People close by', board: 'A noticeboard at an info point', net: 'The local network' },
+  // why people fall out, and how it can end when they sort it out
+  rows: {
+    noise: { n: 'A party next to people who want to sleep', ways: ['The music stops at the end of the song', 'Bass off, voices on', 'The dancers walk them to a quieter place for the night'] },
+    space: { n: 'A stage grew where a circle was sitting', ways: ['The circle gets the place until six, the stage after that', 'They move twenty steps and take their shade along', 'The circle becomes the first thing on the stage'] },
+    heated: { n: 'A discussion that turned nasty', ways: ['Two small circles instead of a big one', 'Each says what the other one meant, until it is right', 'They still disagree, and eat together'] },
+    hog: { n: 'One person did all the talking', ways: ['Whoever has spoken waits for three others', 'They had not noticed, and say thank you', 'A stone goes round, and only its holder speaks'] },
+    photo: { n: 'Somebody took a picture without asking', ways: ['The picture is deleted, and both have looked', 'They did not know the rule, and now tell others', 'The camera goes into a locker'] },
+    work: { n: 'Always the same ones do the washing-up', ways: ['A list, and everybody’s name is on it', 'Those who never came take the evening', 'The day off starts now'] },
+    tools: { n: 'Two projects, one good drill', ways: ['They build the two things together', 'Mornings for one, evenings for the other', 'Somebody knows somebody with a second one'] },
+    town: { n: 'Neighbours in town cannot sleep', ways: ['The speakers turn round', 'A phone number that is really answered', 'The neighbours are invited, and two of them come'] },
+    again: { n: 'The third time with the same person', ways: ['A promise, and somebody who checks', 'Three days without a stage'] } },
+  hows: { self: 'Between themselves', friend: 'With a friend of one of them', known: 'Somebody who is good at it', circle: 'The neighbours sat down together', team: 'The care or safety team' },
+  hot: ['Should anybody ever be turned away at the gate?', 'Do we need rules at all?', 'Who gave you the right to decide?', 'Is a company welcome here?', 'Would you let a machine settle this?'],
+  // things that go wrong, or change: name, for how many hours (none: until the end), what it does, and what somebody can watch for
+  what: {
+    rain: ['Heavy rain', 3, 'Whoever sits in the open looks for a roof. Boats stay in, and tents need hands.'],
+    heat: ['A heatwave', 9, 'Everybody drinks twice as much, looks for shade and tires faster.'],
+    power: ['A transformer station fails', 2, 'Kitchens, stages and services behind the busiest transformer station go dark.'],
+    net: ['The network goes down', 5, 'Requests for help travel only by mouth and on paper.'],
+    hands: ['The volunteers walk away', 0, 'Most of those on a shift put it down, and hardly anybody takes their place. Paid people stay.'],
+    topic: ['A question that divides', 24, 'One in three new conversations is about something people fall out over.'],
+    ai: ['Everybody asks a machine first', 0, 'Most of those who need somebody who knows ask a machine, and fewer start a circle. Then switch off the network as well.'] }
+};

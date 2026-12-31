@@ -33,13 +33,14 @@ const KEYS = [
   [24, '#10292e', '#7fa6b8', .26, '#3d6470', .52, 1]];
 const col = KEYS.map(k => [1, 2, 4].map(i => new T.Color(k[i])));
 const env = { hour: 6, night: 0, bg: new T.Color(), sunC: new T.Color(), ambC: new T.Color(), sunI: 1, ambI: 1, dir: new T.Vector3() };
-let shadowHour = -9;
+let shadowHour = -9; const cloud = new T.Color('#8b989c');
 function setHour(h) {
   h = ((h % 24) + 24) % 24; env.hour = h;
   let i = 0; while (i < KEYS.length - 2 && KEYS[i + 1][0] <= h) i++;
   const a = KEYS[i], b = KEYS[i + 1], t = (h - a[0]) / (b[0] - a[0]);
   env.bg.copy(col[i][0]).lerp(col[i + 1][0], t); env.sunC.copy(col[i][1]).lerp(col[i + 1][1], t); env.ambC.copy(col[i][2]).lerp(col[i + 1][2], t);
   env.sunI = mix(a[3], b[3], t); env.ambI = mix(a[5], b[5], t); env.night = mix(a[6], b[6], t);
+  if (env.wet > 0) { env.bg.lerp(cloud, env.wet * .5 * (1 - env.night * .8)); env.sunC.lerp(cloud, env.wet * .6 * (1 - env.night)); env.sunI *= 1 - .6 * env.wet; env.ambI *= 1 - .1 * env.wet; } // under a rain cloud
   const day = h >= 5 && h <= 21, f = day ? (h - 5) / 16 : .35, el = day ? .42 + Math.sin(f * Math.PI) * .6 : .95, az = Math.PI * (1.05 - f * 1.1);
   env.dir.set(Math.cos(Math.PI - az) * -Math.cos(el), Math.sin(el), Math.sin(az) * Math.cos(el) * .75 + .18).normalize();
   sun.position.copy(env.dir).multiplyScalar(1800); sun.color.copy(env.sunC); sun.intensity = env.sunI; amb.color.copy(env.ambC); amb.intensity = env.ambI;
