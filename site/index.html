@@ -48,7 +48,7 @@
 
 <main id="panel">
   <div id="name"><strong>A new kind of gathering</strong><button id="size" aria-expanded="false" aria-controls="panel"><span>More</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div>
-  <div id="near" hidden><div id="legend" role="status"></div><div id="nearl" class="ppl"></div><div class="acts"><button id="nearc">Copy link</button></div></div>
+  <div id="near" hidden><div id="legend" role="status"></div><div id="nearl" class="ppl"></div></div>
   <nav role="tablist" aria-label="Views">
     <button id="tab-now" role="tab" aria-selected="true">Now</button><button id="tab-folk" role="tab" aria-selected="false">People</button><button id="tab-who" role="tab" aria-selected="false">Communities</button><button id="tab-nums" role="tab" aria-selected="false">Numbers</button><button id="tab-gear" role="tab" aria-selected="false">Things</button><button id="tab-place" role="tab" aria-selected="false">Place</button>
   </nav>
@@ -150,10 +150,9 @@
 </main>
 
 <div id="search" role="search">
-  <label id="askbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L20.500 20.500"/></svg><input id="ask" type="search" placeholder="Find a community, person or place" aria-label="Find a community, person, stage, place or anything else" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="found" aria-autocomplete="list"><kbd aria-hidden="true">/</kbd></label>
+  <label id="askbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L20.500 20.500"/></svg><input id="ask" type="search" placeholder="Find a person or place" aria-label="Find a community, person, stage, place or anything else" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="found" aria-autocomplete="list"><kbd aria-hidden="true">/</kbd></label>
   <div id="needs" role="group" aria-label="Show on the map"></div>
   <div id="only" role="status" hidden><p><span><i>Only </i><i>Showing </i><b id="onlyn"></b><i> on the map</i>.</span> <small>Other labels are hidden.</small></p><button id="onlyx">Show all</button></div>
-  <div id="others" role="group" aria-label="Everything the map can show" hidden></div>
   <div id="found" role="listbox" aria-label="Search results" hidden></div>
 </div>
 
