@@ -35,6 +35,7 @@
 <link rel="preload" href="site.js?v=dev" as="script">
 <link rel="preload" href="world.js?v=dev" as="script">
 <link rel="preload" href="team.js?v=dev" as="script">
+<link rel="preload" href="incidents.js?v=dev" as="script">
 <link rel="preload" href="friction.js?v=dev" as="script">
 <link rel="preload" href="crowd.js?v=dev" as="script">
 <link rel="preload" href="haul.js?v=dev" as="script">
@@ -45,6 +46,7 @@
 <link rel="preload" href="budget.js?v=dev" as="script">
 <link rel="preload" href="eye.js?v=dev" as="script">
 <link rel="preload" href="banners.js?v=dev" as="script">
+<link rel="preload" href="trouble.js?v=dev" as="script">
 <link rel="preload" href="happen.js?v=dev" as="script">
 <link rel="preload" href="ui.js?v=dev" as="script">
 <link rel="stylesheet" href="style.css?v=dev">
@@ -216,7 +218,7 @@
 <p id="hint" hidden role="status"></p>
 <script>
 (function () {
-  var parts = ['lib/three.min.js', 'venue.js', 'places.js', 'people.js', 'communities.js', 'site.js', 'world.js', 'team.js', 'friction.js', 'crowd.js', 'haul.js', 'grid.js', 'layers.js', 'evac.js', 'reach.js', 'budget.js', 'eye.js', 'banners.js', 'happen.js', 'ui.js'], boot = document.getElementById('boot'), msg = document.getElementById('bootmsg'), sub = document.getElementById('bootsub'), num = document.getElementById('bootn'), arc = document.getElementById('arc'), ring = document.getElementById('ring'), failed = false;
+  var parts = ['lib/three.min.js', 'venue.js', 'places.js', 'people.js', 'communities.js', 'site.js', 'world.js', 'team.js', 'incidents.js', 'friction.js', 'crowd.js', 'haul.js', 'grid.js', 'layers.js', 'evac.js', 'reach.js', 'budget.js', 'eye.js', 'banners.js', 'trouble.js', 'happen.js', 'ui.js'], boot = document.getElementById('boot'), msg = document.getElementById('bootmsg'), sub = document.getElementById('bootsub'), num = document.getElementById('bootn'), arc = document.getElementById('arc'), ring = document.getElementById('ring'), failed = false;
   // How long each part takes on a usual computer, so that the circle fills evenly. Parts that pause (STEPS) say themselves how far they are.
   var takes = { 'ground.js': 20, 'site.js': 3600, 'world.js': 90, 'crowd.js': 700, 'ui.js': 1800 }, whole = 600, spent = 0, best = 0, job = null, got = {}, first = 700;
   var says = { 'site.js': 'Reading the map', 'world.js': 'Planting the trees', 'crowd.js': 'Waking people up', 'ui.js': 'Living through the week so far' };
