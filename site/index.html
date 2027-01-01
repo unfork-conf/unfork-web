@@ -39,6 +39,7 @@
 <link rel="preload" href="friction.js?v=dev" as="script">
 <link rel="preload" href="crowd.js?v=dev" as="script">
 <link rel="preload" href="haul.js?v=dev" as="script">
+<link rel="preload" href="cargo.js?v=dev" as="script">
 <link rel="preload" href="ambulance.js?v=dev" as="script">
 <link rel="preload" href="grid.js?v=dev" as="script">
 <link rel="preload" href="layers.js?v=dev" as="script">
@@ -204,7 +205,7 @@
 <p id="hint" hidden role="status"></p>
 <script>
 (function () {
-  var parts = ['lib/three.min.js', 'venue.js', 'places.js', 'people.js', 'communities.js', 'site.js', 'world.js', 'team.js', 'incidents.js', 'friction.js', 'crowd.js', 'haul.js', 'ambulance.js', 'grid.js', 'layers.js', 'evac.js', 'reach.js', 'eye.js', 'led.js', 'banners.js', 'trouble.js', 'happen.js', 'changes.js', 'ui.js'], boot = document.getElementById('boot'), msg = document.getElementById('bootmsg'), sub = document.getElementById('bootsub'), num = document.getElementById('bootn'), arc = document.getElementById('arc'), ring = document.getElementById('ring'), failed = false;
+  var parts = ['lib/three.min.js', 'venue.js', 'places.js', 'people.js', 'communities.js', 'site.js', 'world.js', 'team.js', 'incidents.js', 'friction.js', 'crowd.js', 'haul.js', 'cargo.js', 'ambulance.js', 'grid.js', 'layers.js', 'evac.js', 'reach.js', 'eye.js', 'led.js', 'banners.js', 'trouble.js', 'happen.js', 'changes.js', 'ui.js'], boot = document.getElementById('boot'), msg = document.getElementById('bootmsg'), sub = document.getElementById('bootsub'), num = document.getElementById('bootn'), arc = document.getElementById('arc'), ring = document.getElementById('ring'), failed = false;
   // How long each part takes on a usual computer, so that the circle fills evenly. Parts that pause (STEPS) say themselves how far they are.
   var takes = { 'ground.js': 20, 'site.js': 3600, 'world.js': 90, 'crowd.js': 700, 'ui.js': 1800 }, whole = 600, spent = 0, best = 0, job = null, got = {}, first = 700;
   var says = { 'site.js': 'Reading the map', 'world.js': 'Planting the trees', 'crowd.js': 'Waking people up', 'ui.js': 'Living through the week so far' };
@@ -225,7 +226,7 @@
   window.STEPS = function (steps, end) { job = { steps: steps, end: end }; };
   var pipe = new MessageChannel(), then = null; pipe.port1.onmessage = function () { var go = then; then = null; if (go) go(); };
   function breathe(go) { then = go; if (document.hidden) return pipe.port2.postMessage(0); var sent = false, once = function () { if (!sent) { sent = true; pipe.port2.postMessage(0); } }; requestAnimationFrame(once); setTimeout(once, 60); }
-  function work(k, go) { var j = job, t = takes[parts[k]] || 8; job = null; if (!j) return go(); (function slice() { if (failed) return; var end = performance.now() + 80, r; do r = j.steps.next(); while (!r.done && performance.now() < end); if (r.done) { if (j.end) j.end(r.value); return go(); } show((spent + t * r.value[0]) / whole, r.value[1], r.value[2]); breathe(slice); })(); }
+  function work(k, go) { var j = job, t = takes[parts[k]] || 8; job = null; if (!j) return go(); (function slice() { if (failed) return; var end = performance.now() + 140, r; do r = j.steps.next(); while (!r.done && performance.now() < end); if (r.done) { if (j.end) j.end(r.value); return go(); } show((spent + t * r.value[0]) / whole, r.value[1], r.value[2]); breathe(slice); })(); }
   (function next(k) {
     if (failed) return;
     if (k === parts.length) { show(spent / whole, 'Opening the gate', ''); return painted(function () { painted(function () { if (failed) return; removeEventListener('error', broke); delete window.STEPS; best = 100; num.textContent = '100%'; arc.style.strokeDashoffset = 0; boot.className = 'gone'; setTimeout(function () { boot.remove(); }, 700); }); }); }
