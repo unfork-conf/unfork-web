@@ -41,6 +41,8 @@
 <link rel="preload" href="grid.js?v=dev" as="script">
 <link rel="preload" href="layers.js?v=dev" as="script">
 <link rel="preload" href="evac.js?v=dev" as="script">
+<link rel="preload" href="reach.js?v=dev" as="script">
+<link rel="preload" href="budget.js?v=dev" as="script">
 <link rel="preload" href="eye.js?v=dev" as="script">
 <link rel="preload" href="ui.js?v=dev" as="script">
 <link rel="stylesheet" href="style.css?v=dev">
@@ -103,6 +105,7 @@
     <div id="tree"></div>
   </section>
   <section id="nums" hidden>
+    <div class="seg" role="tablist" aria-label="Numbers"><button role="tab" aria-selected="true">The gathering</button><button id="tab-cash" role="tab" aria-selected="false">Budget</button></div>
     <h1>What comes of it</h1>
     <div id="nfigs" class="figs"></div>
     <h2>What gets better</h2>
@@ -136,6 +139,25 @@
     <div id="l-pairs" class="ppl"></div>
     <details id="ntable"><summary>The charts as tables</summary><div></div></details>
     <p class="note">Counted from this simulation, with invented people. It shows how mixing could work and is not a forecast. Two people count once, the first time they end up side by side at a fire, a stage, a table or anywhere else. Counting starts on Monday morning, with the first ones who come to build.</p>
+  </section>
+  <section id="cash" hidden>
+    <div class="seg" role="tablist" aria-label="Numbers"><button id="cash-back" role="tab" aria-selected="false">The gathering</button><button role="tab" aria-selected="true">Budget</button></div>
+    <h1>What it costs</h1>
+    <p class="note">All prices are in euros, without tax. Change them to what you were offered. What you type stays in this browser.</p>
+    <div id="cashfigs" class="figs"></div>
+    <p id="casheven"></p>
+    <div class="keyed"><span><i class="c1"></i>Costs</span><span><i class="c2"></i>Income</span></div>
+    <div id="cashplot"></div>
+    <p id="cashread" class="note"></p>
+    <h2>Costs</h2>
+    <div id="costl"></div>
+    <h2>Income</h2>
+    <div id="gotl"></div>
+    <p id="cashown" class="note" role="status"></p>
+    <div class="acts"><button id="cashcopy">Copy as a table</button><button id="cashreset" hidden>Back to the guesses</button></div>
+    <h2>With more or fewer people</h2>
+    <div id="cashtable"></div>
+    <p class="note">How many of everything comes from this simulation: toilets, shifts, trucks, meals and kilowatt hours. They follow the number of people, which you can change at the bottom of the map. Communities pay for their own camps, and that is not in here.</p>
   </section>
   <section id="gear" hidden>
     <h1>Things on the ground</h1>
@@ -189,7 +211,7 @@
 <p id="hint" hidden role="status"></p>
 <script>
 (function () {
-  var parts = ['lib/three.min.js', 'venue.js', 'places.js', 'people.js', 'communities.js', 'site.js', 'world.js', 'team.js', 'friction.js', 'crowd.js', 'haul.js', 'grid.js', 'layers.js', 'evac.js', 'eye.js', 'ui.js'], boot = document.getElementById('boot'), msg = document.getElementById('bootmsg'), sub = document.getElementById('bootsub'), num = document.getElementById('bootn'), arc = document.getElementById('arc'), ring = document.getElementById('ring'), failed = false;
+  var parts = ['lib/three.min.js', 'venue.js', 'places.js', 'people.js', 'communities.js', 'site.js', 'world.js', 'team.js', 'friction.js', 'crowd.js', 'haul.js', 'grid.js', 'layers.js', 'evac.js', 'reach.js', 'budget.js', 'eye.js', 'ui.js'], boot = document.getElementById('boot'), msg = document.getElementById('bootmsg'), sub = document.getElementById('bootsub'), num = document.getElementById('bootn'), arc = document.getElementById('arc'), ring = document.getElementById('ring'), failed = false;
   // How long each part takes on a usual computer, so that the circle fills evenly. Parts that pause (STEPS) say themselves how far they are.
   var takes = { 'ground.js': 20, 'site.js': 3600, 'world.js': 90, 'crowd.js': 700, 'ui.js': 1800 }, whole = 600, spent = 0, best = 0, job = null, got = {}, first = 700;
   var says = { 'site.js': 'Reading the map', 'world.js': 'Planting the trees', 'crowd.js': 'Waking people up', 'ui.js': 'Living through the week so far' };
