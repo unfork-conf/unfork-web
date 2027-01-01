@@ -316,23 +316,6 @@ window.WORDS = {
     { n: 'Privacy, print and exchange', key: 'privacy', c: '#7a5cc9', paid: .1, must: .1, needs: [{ svc: 'clinic', hands: 3 }, { svc: 'bench', hands: 2 }, { svc: 'print', hands: 2, night: 1 }, { svc: 'mint', hands: 1 }], about: 'The privacy clinic, the hardware bench, the print shop and the offer board of the peer-to-peer exchange', who: 'Volunteers who know their way around, and a few paid people so that somebody is always there', now: 'Showing somebody how', also: 'crypto cash printer helper helpers teacher teachers' },
     { n: 'Stages and building', key: 'building', c: '#4a7fd0', paid: .5, must: .3, needs: [{ work: 110 }, { stages: 1, night: 1 }, { rides: 1 }, { svc: 'depot', hands: 3, night: 1 }], about: 'Putting everything up, keeping it standing, taking it down again, and the depot', who: 'Riggers and lifts are paid. Many hands are not, and they eat first', now: 'Building and looking after stages', also: 'rigger riggers builder builders crew sound technician' }
   ],
-  // The budget (budget.js). Every price is a guess in euros, without tax: nobody has asked for an offer yet. Quantities are counted from the plan, never typed here.
-  // seen: what the simulation came to for these numbers of people, over the whole week: days somebody stays, kWh, grey boxes, rounds of a truck. each: uses for one person and day, and kg of rubbish (assumed). own: services that have a line of their own or cost next to nothing
-  // a line: id, name, what is counted, its unit, price (null = nobody even guessed)
-  budget: { seen: { n: [1000, 3500, 6500, 15000], days: [4.48, 4.37, 4.28, 4.15], kwh: [37300, 78400, 128000, 213800], boxes: [18, 22, 32, 43], rounds: [54, 80, 132, 199] }, each: { food: 1.72, wc: 3.14, shower: .46, water: 2.12, laundry: .023, waste: .99, shuttle: .09, rubbish: .5 },
-    own: ['wc', 'shower', 'water', 'waste', 'aid', 'sign', 'food', 'cook', 'net', 'power', 'rent', 'village', 'cinema', 'shuttle'],
-    groups: [
-      { n: 'The ground', lines: [['ground', 'Rent for the ground', 'one', 'for the whole time, with building and packing up', null], ['insure', 'Insurance', 'n', 'people', 1.5], ['permits', 'Permits and reports', 'one', 'noise, fire safety, traffic', 8000]], note: 'The rent is left out until you type it, because it changes everything and a guess would mislead.' },
-      { n: 'People who work', lines: [['paid', 'Paid hours', 'paid', 'hours', 16], ['lead', 'Hours of team leads', 'lead', 'hours', 21]], note: 'Hours come from the plan in the Crew view. What coordinators get is not in here: they are real people, and that is theirs to decide.' },
-      { n: 'Food', lines: [['meals', 'Ingredients', 'meals', 'meals', 3.2], ['kitchens', 'Kitchens', 'food', 'kitchens, with equipment', 1500]], note: 'With a meal for every paid and every volunteer shift.' },
-      { n: 'Toilets, water and rubbish', lines: [['wc', 'Toilet cabins', 'wc', 'blocks of six', 900], ['empty', 'Emptying, cleaning and paper', 'visits', 'visits', .12], ['shower', 'Showers', 'shower', 'blocks of six', 1600], ['taps', 'Water points', 'water', 'points', 250], ['litres', 'Water and sewage', 'litres', 'm³', 6], ['bins', 'Washing-up and bins', 'waste', 'places', 350], ['rubbish', 'Taking rubbish away', 'rubbish', 'tonnes', 300]], note: 'Toilets that are already in the buildings are not counted.' },
-      { n: 'Stages and art', lines: [['agora', 'The agora', 'one', 'sound, light and seats', 12000], ['stages', 'Stages', 'stages', 'stages, with sound and light', 3500], ['art', 'Art and monuments', 'art', 'pieces, material only', 1500], ['cinema', 'The cinema', 'one', 'screen, projector and films', 4000]] },
-      { n: 'Tents and other services', lines: [['aid', 'First aid', 'aid', 'places, equipment', 1500], ['ambulance', 'Ambulance standing by', 'ambulance', 'days', 900], ['other', 'All other services', 'other', 'places, tent and equipment', 700], ['village', 'The tent camp', 'one', 'teepees, tents and mats', 12000], ['signs', 'Signs', 'signs', 'signs', 80]] },
-      { n: 'Power and internet', lines: [['kwh', 'Electricity', 'kwh', 'kWh', .28], ['boxes', 'Boxes and cables', 'boxes', 'boxes', 650], ['masts', 'Network masts', 'net', 'masts', 700], ['line', 'Line to the internet', 'one', 'for the week', 2500]] },
-      { n: 'Transport', lines: [['trucks', 'Delivery trucks', 'rounds', 'rounds', 280], ['trains', 'Shuttle', 'trains', 'days of one shuttle', 450], ['bus', 'Bus to town', 'trips', 'trips', 45], ['bikes', 'Bikes and scooters to rent out', 'fleet', 'pieces', 30]], note: 'Drivers are in the paid hours.' },
-      { n: 'For surprises', lines: [['spare', 'Reserve', 'share', 'of all costs above', 10]] }
-    ],
-    income: [['ticket', 'Full ticket', 'full', 'people', 120], ['cheap', 'Reduced ticket', 'reduced', 'people', 60], ['less', 'Who takes the reduced one', 'share', 'of everybody who pays', 25], ['helper', 'Volunteers', 'find', 'people', 0], ['plate', 'Meals sold', 'sold', 'meals', 7], ['gifts', 'Grants and gifts', 'one', 'all together', 0]] },
   // Mesh nodes: which share of the communities has one, which services do, and the networks. share = how many of a hundred nodes are on it, home = communities that run this network themselves
   // Frequencies for Europe: MeshCore's firmware default, Meshtastic's default for EU 868, and the example in Reticulum's manual, which has no default of its own
   // air = sending power in dBm, width of the channel in kHz, and how far under the noise this setting still understands a signal. relays: only the repeaters pass messages on. ties = how many of its best neighbours a node is drawn with
@@ -418,7 +401,7 @@ window.WORDS.electricity = {
   panel: .35, sun: [0, 0, 0, 0, 0, 0, .05, .16, .32, .5, .65, .75, .8, .78, .7, .58, .42, .26, .11, .03, 0, 0, 0, 0], own: .22, // small solar panels that some communities bring: kW for each at its best, how much of that comes at each hour, and the share who bring some among those whose roof can carry them. Vans often have one already. The halls and buildings have none
   heater: 2, station: 500, box: 80, reach: 70, drop: 4, // a fan heater, what one transformer station can give, what one box can give, how many metres a box reaches, how many per cent of the voltage may get lost
   up: 8, down: 206, // cables lie from Monday morning until the last tent is gone
-  kinds: { camp: 'Communities', food: 'Kitchens', svc: 'Other services', stage: 'Stages and parties', hall: 'Halls and the agora', shuttle: 'The shuttles', art: 'Art', lamp: 'Lamps' }
+  kinds: { camp: 'Communities', food: 'Kitchens', svc: 'Other services', stage: 'Stages and parties', hall: 'Halls and the agora', shuttle: 'The shuttles', art: 'Art', led: 'LED panels', lamp: 'Lamps' }
 };
 // When it gets difficult: requests for help, disagreements, tiredness, and things that go wrong. friction.js does the rest. The chances in there are guesses; the words are here. Everybody in it is invented, and no community is ever named in a disagreement
 window.WORDS.friction = {
@@ -540,6 +523,10 @@ window.WORDS.films = [
 ];
 
 // What is printed on the banners, flags and sails (banners.js), and where it comes from. long: 14, tall: 10, sail: 4, flag: 6 (`sign` is the drawing)
+// Big LED panels beside the ways (led.js). from: from how many people on each of them stands there. kW for both sides: late at night, in the evening and by day, when they have to beat the sun. A guess
+window.WORDS.leds = { from: [0, 0, 1500, 2500, 4000, 6000, 9000, 12000], up: 52, down: 169.5, kw: [1.2, 3, 9], life: 'The Game of Life, John Conway, 1970', rule: ['No', 'photos', 'Want one? Ask everybody in it'], bus: 'Free, day and night', nobus: 'A walk does you good',
+  rain: ['Heavy rain', 'The agora is dry. Keep off the lake'], storm: ['Thunderstorm', 'Go inside a hall, not under a tree'], heat: ['Great heat', 'Drink, and stay in the shade'], siren: ['Ambulance', 'Please keep the road free'], drill: ['Everybody out', 'Walk to the nearest open gate'],
+  about: 'Two towers and a picture on both sides, so that you can read it from either end of the road. It shows what is on now, what comes next and when the shuttle leaves, with a saying in between. No camera, and nobody can buy a second on it.' };
 window.WORDS.slogans = {
   long: [
     { t: 'Privacy is necessary for an open society', by: 'Eric Hughes, 1993', s: 'From the first sentence of A Cypherpunk’s Manifesto.' },

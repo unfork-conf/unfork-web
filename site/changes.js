@@ -1,5 +1,5 @@
 // What changed, in plain words, for the card “What’s new”. One entry for every commit, the newest at the end: day, commit, a short name, and everything that changed in it, one point each.
-// Only the name shows until somebody clicks it, so it has to say by itself what it is about. Keep both short.
+// A version can be folded, and then only its name shows, so the name has to say by itself what it is about. Keep both short.
 // The version number is the number of entries, so a commit that people can notice adds one here. The newest needs no commit number: the page knows it from its own files.
 window.CHANGES = [
   ['2026-01-25', '', 'First website, text only', ['A page of text about a new kind of hacker gathering', 'Built in 25 small steps in two days']],
@@ -57,5 +57,6 @@ window.CHANGES = [
   ['2027-01-01', '1c57424', 'Red warning triangles', ['Incidents have a red triangle', 'Labels say when something is closed or out of order']],
   ['2027-01-01', '3a0d818', 'Fixed: page freezing', ['Clicking on a person no longer stops the page', 'If a card ever fails, the map keeps running']],
   ['2027-01-01', 'ac2228b', 'Ambulance, incident colors', ['When it is serious, medics run there and an ambulance takes somebody to hospital', 'The darker the red on the Incidents map, the more serious it was', 'This list of changes', 'Links to GitHub and the version are always in view', '“Start something yourself” is hidden for now']],
-  ['2027-01-01', '', 'Shorter list of changes', ['Every version is one line', 'Click it to see everything that changed in it']]
+  ['2027-01-01', '8427499', 'Clearer list of changes', ['Every version has a short name that says what it is about', 'One point for each thing that changed']],
+  ['2027-01-01', '', 'LED panels, and a view for everything', ['Point at anything with a warning, and it says what is wrong', 'Big LED panels beside the main ways, with a picture on both sides', 'The big boards have a back worth looking at: the cinema shows its films there', 'Boats, trucks, gates, campers, banners, pallet sculptures, small finds and street lamps have views of their own', 'Lists show who is waiting, for how long, and what is out of order', 'A button for a plain map, without people and things', 'The budget is gone for now', 'A small globe turns and tilts the map: drag it', 'Every version in this list shows its changes right away. Click one to fold it']]
 ];

@@ -14,6 +14,7 @@ function wants() {
   A.plazas.forEach(c => c.on && add('stage', c, c.x, c.y, c.n, days((t, h) => t < c.up - 3 || t >= c.down ? 0 : t < W5.open || t >= W5.close || (h >= 5 && h < 9) ? .2 * E.stage : dark(h) ? .56 * E.party + .2 * E.stage : .75 * E.stage))); // something is on about three quarters of the time
   A.arts.forEach(a => a.on !== false && E.plugs[a.n] && add('art', a, a.x, a.y, a.n, days((t, h) => t < a.up || t >= a.down ? 0 : E.plugs[a.n][dark(h) ? 1 : 0])));
   hallIds.forEach(id => { const p = V.halls[id], c = A.centre(p), m = area(p), ag = id === S0.AGORA; add('hall', id, c.x != null ? c.x : c[0], c.y != null ? c.y : c[1], A.hallName(id), days((t, h) => t < 40 || t > 188 ? .5 : m * E.hall / 1000 * (h >= 1 && h < 7 ? .25 : dark(h) ? 1 : .6) + (ag && t >= W5.open && t < W5.close && h >= 9 ? E.agora : 0))); });
+  if (A.leds) A.leds.all.forEach(b => A.sim.n >= b.from && add('led', b, b.x, b.y, 'LED panel ' + b.no, days((t, h) => A.leds.kw(b, t))));
   S0.lamps.forEach(l => add('lamp', l, l.x, l.y, 'Lamps', days((t, h) => t > 46 && t < 186 && dark(h) ? E.lamp : 0)));
   { const s = A.rail.stops[0], f = [A.fleet(false), A.fleet(true)]; add('shuttle', s, s.x, s.y, 'Charging the shuttles', days((t, h) => t < W5.open - 9 || t >= W5.close + 4 ? 0 : E.shuttle * (h < 7 || h >= 22 ? f[0] + 1 : f[0] * .7))); }
   return { L, all }; }

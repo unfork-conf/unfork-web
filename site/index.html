@@ -44,8 +44,8 @@
 <link rel="preload" href="layers.js?v=dev" as="script">
 <link rel="preload" href="evac.js?v=dev" as="script">
 <link rel="preload" href="reach.js?v=dev" as="script">
-<link rel="preload" href="budget.js?v=dev" as="script">
 <link rel="preload" href="eye.js?v=dev" as="script">
+<link rel="preload" href="led.js?v=dev" as="script">
 <link rel="preload" href="banners.js?v=dev" as="script">
 <link rel="preload" href="trouble.js?v=dev" as="script">
 <link rel="preload" href="happen.js?v=dev" as="script">
@@ -57,6 +57,7 @@
 <div id="boot"><div id="ring" aria-hidden="true"><svg viewBox="0 0 168 168"><circle cx="84" cy="84" r="61"/><circle id="arc" cx="84" cy="84" r="61" pathLength="100"/></svg><span id="bootn">0%</span></div><div><b>A new kind of gathering</b><p id="bootmsg" role="status">Loading the page</p><small id="bootsub" aria-hidden="true"></small></div></div>
 <canvas id="gl" aria-label="Map of the ground with the people on it"></canvas>
 <div id="labels" aria-hidden="true"></div>
+<div id="why" aria-hidden="true" hidden></div>
 
 <main id="panel">
   <div id="name"><strong>A new kind of gathering</strong><button id="size" aria-expanded="false" aria-controls="panel"><span>More</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div>
@@ -112,7 +113,6 @@
     <div id="tree"></div>
   </section>
   <section id="nums" hidden>
-    <div class="seg" role="tablist" aria-label="Numbers"><button role="tab" aria-selected="true">The gathering</button><button id="tab-cash" role="tab" aria-selected="false">Budget</button></div>
     <h1>What comes of it</h1>
     <div id="nfigs" class="figs"></div>
     <h2>What gets better</h2>
@@ -146,25 +146,6 @@
     <div id="l-pairs" class="ppl"></div>
     <details id="ntable"><summary>The charts as tables</summary><div></div></details>
     <p class="note">Counted from this simulation, with invented people. It shows how mixing could work and is not a forecast. Two people count once, the first time they end up side by side at a fire, a stage, a table or anywhere else. Counting starts on Monday morning, with the first ones who come to build.</p>
-  </section>
-  <section id="cash" hidden>
-    <div class="seg" role="tablist" aria-label="Numbers"><button id="cash-back" role="tab" aria-selected="false">The gathering</button><button role="tab" aria-selected="true">Budget</button></div>
-    <h1>What it costs</h1>
-    <p class="note">All prices are in euros, without tax. Change them to what you were offered. What you type stays in this browser.</p>
-    <div id="cashfigs" class="figs"></div>
-    <p id="casheven"></p>
-    <div class="keyed"><span><i class="c1"></i>Costs</span><span><i class="c2"></i>Income</span></div>
-    <div id="cashplot"></div>
-    <p id="cashread" class="note"></p>
-    <h2>Costs</h2>
-    <div id="costl"></div>
-    <h2>Income</h2>
-    <div id="gotl"></div>
-    <p id="cashown" class="note" role="status"></p>
-    <div class="acts"><button id="cashcopy">Copy as a table</button><button id="cashreset" hidden>Back to the guesses</button></div>
-    <h2>With more or fewer people</h2>
-    <div id="cashtable"></div>
-    <p class="note">How many of everything comes from this simulation: toilets, shifts, trucks, meals and kilowatt hours. They follow the number of people, which you can change at the bottom of the map. Communities pay for their own camps, and that is not in here.</p>
   </section>
   <section id="gear" hidden>
     <h1>Things on the ground</h1>
@@ -209,9 +190,10 @@
 </div>
 <div id="ctrl" role="group" aria-label="Map view">
   <button id="zin" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id="zout" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
-  <button id="rl" aria-label="Turn left"><svg viewBox="0 0 24 24"><path d="M5 5v5h5M5.6 10a7.5 7.5 0 1 1-.6 5"/></svg></button><button id="rr" aria-label="Turn right"><svg viewBox="0 0 24 24"><path d="M19 5v5h-5M18.400 10a7.500 7.500 0 1 0 .6 5"/></svg></button>
-  <button id="tilt" aria-label="Look from above or from the side"><svg viewBox="0 0 24 24"><path d="M3 15l9-5 9 5-9 5zM12 10V3M9 6l3-3 3 3"/></svg></button><button id="rst" aria-label="See the whole ground"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button id="giz" aria-label="Turn and tilt the map with the arrow keys. Press to look from above or from the side" title="Drag to turn and tilt. Click to look from above or from the side"><svg viewBox="-38 -38 76 76" aria-hidden="true"></svg></button>
+  <button id="rst" aria-label="See the whole ground"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   <button id="walk" aria-label="Walk around by yourself" title="Walk around by yourself"><svg viewBox="0 0 24 24"><circle cx="13" cy="4.500" r="1.900"/><path d="M8 11.500l3.500-3 3 1.500 1.500 3 2.500.8M11.500 8.800L10.800 14l3.200 2.500.8 4.500M10.600 14.500L9 18l-3 2.500"/></svg></button>
+  <button id="flat" data-plain="1" aria-pressed="false" aria-label="Plain map"><svg viewBox="0 0 24 24"><path d="M3 6.500l6-2.500 6 2.500 6-2.500v13.500l-6 2.500-6-2.500-6 2.500zM9 4v13.500M15 6.500V20"/></svg></button>
   <button id="sky" aria-expanded="false" aria-controls="skybox" aria-label="Weather"></button>
   <span id="tags"><button id="eye" aria-pressed="false" aria-label="Hide all labels"><svg viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/><path class="no" d="M4 4l16 16"/></svg></button><button id="eyes" aria-expanded="false" aria-controls="tagbox" aria-label="Choose which labels show"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button></span>
   <div id="skybox" role="group" aria-label="Weather" hidden></div>
@@ -222,7 +204,7 @@
 <p id="hint" hidden role="status"></p>
 <script>
 (function () {
-  var parts = ['lib/three.min.js', 'venue.js', 'places.js', 'people.js', 'communities.js', 'site.js', 'world.js', 'team.js', 'incidents.js', 'friction.js', 'crowd.js', 'haul.js', 'ambulance.js', 'grid.js', 'layers.js', 'evac.js', 'reach.js', 'budget.js', 'eye.js', 'banners.js', 'trouble.js', 'happen.js', 'changes.js', 'ui.js'], boot = document.getElementById('boot'), msg = document.getElementById('bootmsg'), sub = document.getElementById('bootsub'), num = document.getElementById('bootn'), arc = document.getElementById('arc'), ring = document.getElementById('ring'), failed = false;
+  var parts = ['lib/three.min.js', 'venue.js', 'places.js', 'people.js', 'communities.js', 'site.js', 'world.js', 'team.js', 'incidents.js', 'friction.js', 'crowd.js', 'haul.js', 'ambulance.js', 'grid.js', 'layers.js', 'evac.js', 'reach.js', 'eye.js', 'led.js', 'banners.js', 'trouble.js', 'happen.js', 'changes.js', 'ui.js'], boot = document.getElementById('boot'), msg = document.getElementById('bootmsg'), sub = document.getElementById('bootsub'), num = document.getElementById('bootn'), arc = document.getElementById('arc'), ring = document.getElementById('ring'), failed = false;
   // How long each part takes on a usual computer, so that the circle fills evenly. Parts that pause (STEPS) say themselves how far they are.
   var takes = { 'ground.js': 20, 'site.js': 3600, 'world.js': 90, 'crowd.js': 700, 'ui.js': 1800 }, whole = 600, spent = 0, best = 0, job = null, got = {}, first = 700;
   var says = { 'site.js': 'Reading the map', 'world.js': 'Planting the trees', 'crowd.js': 'Waking people up', 'ui.js': 'Living through the week so far' };
