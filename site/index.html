@@ -52,6 +52,7 @@
 <link rel="preload" href="trouble.js?v=dev" as="script">
 <link rel="preload" href="happen.js?v=dev" as="script">
 <link rel="preload" href="changes.js?v=dev" as="script">
+<link rel="preload" href="idea.js?v=dev" as="script">
 <link rel="preload" href="ui.js?v=dev" as="script">
 <link rel="stylesheet" href="style.css?v=dev">
 </head>
@@ -71,6 +72,7 @@
     <p id="dayname">Thursday, day 2 of 5</p>
     <h1 id="mood">The middle of the day</h1>
     <div id="figs" class="figs"></div>
+    <button id="intro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.7 2.7c-.8.4-1.2.9-1.2 1.8M12 17.2v.1"/></svg><span>What is this?<small>Why we do it, and what makes it different</small></span></button>
     <button id="rule"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.4"/><path d="M3 3l18 18"/></svg><span>No photos<small>Unless a sign says so, or you ask</small></span></button>
     <button id="hard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5.500 13.500H12L11 21l7.500-10.500H12z"/></svg><span>Make something happen<small id="hards">Outages, a stomach bug, a concert</small></span></button>
     <div class="full">
@@ -206,7 +208,7 @@
 <p id="hint" hidden role="status"></p>
 <script>
 (function () {
-  var parts = ['lib/three.min.js', 'venue.js', 'places.js', 'people.js', 'communities.js', 'site.js', 'world.js', 'team.js', 'incidents.js', 'supply.js', 'friction.js', 'crowd.js', 'haul.js', 'cargo.js', 'ambulance.js', 'grid.js', 'layers.js', 'evac.js', 'reach.js', 'eye.js', 'led.js', 'banners.js', 'trouble.js', 'happen.js', 'changes.js', 'ui.js'], boot = document.getElementById('boot'), msg = document.getElementById('bootmsg'), sub = document.getElementById('bootsub'), num = document.getElementById('bootn'), arc = document.getElementById('arc'), ring = document.getElementById('ring'), failed = false;
+  var parts = ['lib/three.min.js', 'venue.js', 'places.js', 'people.js', 'communities.js', 'site.js', 'world.js', 'team.js', 'incidents.js', 'supply.js', 'friction.js', 'crowd.js', 'haul.js', 'cargo.js', 'ambulance.js', 'grid.js', 'layers.js', 'evac.js', 'reach.js', 'eye.js', 'led.js', 'banners.js', 'trouble.js', 'happen.js', 'changes.js', 'idea.js', 'ui.js'], boot = document.getElementById('boot'), msg = document.getElementById('bootmsg'), sub = document.getElementById('bootsub'), num = document.getElementById('bootn'), arc = document.getElementById('arc'), ring = document.getElementById('ring'), failed = false;
   // How long each part takes on a usual computer, so that the circle fills evenly. Parts that pause (STEPS) say themselves how far they are.
   var takes = { 'ground.js': 20, 'site.js': 3600, 'world.js': 90, 'crowd.js': 700, 'ui.js': 1800 }, whole = 600, spent = 0, best = 0, job = null, got = {}, first = 700;
   var says = { 'site.js': 'Reading the map', 'world.js': 'Planting the trees', 'crowd.js': 'Waking people up', 'ui.js': 'Living through the week so far' };
