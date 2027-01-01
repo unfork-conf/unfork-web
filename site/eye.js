@@ -55,7 +55,7 @@ function hud() { const p = E.who >= 0, a = p ? `Through the eyes of <button id="
 E.signs = (push, last) => {
   const under = S0.hallAt(eye.x, eye.y) || '', near = (x, y, r) => { const d = Math.hypot(x - eye.x, y - eye.y); return d < r && ((S0.hallAt(x, y) || '') === under || d < 30) && (x - eye.x) * Math.sin(eye.yaw) + (y - eye.y) * Math.cos(eye.yaw) > 0 ? d : 0; }, L = [], add = (d, f) => { if (d) L.push([d, f]); }, hi = (d, h) => Math.min(h, 4.6 + d * .11);
   for (const k of U.camps) if (k.on && !A.shut(k.hearth)) { const d = near(k.x, k.y, 120); add(d, () => push(k.x, k.y, hi(d, 13), k.n, 'camp', 80 - d / 4, U.colour(k), { k })); }
-  for (const s of A.svcs) if (A.built(s)) { const d = near(s.x, s.y, 110); add(d, () => { push(s.x, s.y, hi(d, 9), s.type === 'food' ? s.n : U.kind(s.type).one, 'svc ' + s.type, 78 - d / 4, U.kind(s.type).c, { s }); last().s = s; }); }
+  for (const s of A.svcs) if (A.built(s) && s.type !== 'welcome') { /* the billboard says it itself */ const d = near(s.x, s.y, 110); add(d, () => { push(s.x, s.y, hi(d, 9), s.type === 'food' ? s.n : U.kind(s.type).one, 'svc ' + s.type, 78 - d / 4, U.kind(s.type).c, { s }); last().s = s; }); }
   for (const c of A.sim.circles) { if (c.camp || A.shut(c)) continue; const big = c.stage || c.agora, d = near(c.x, c.y, big ? 260 : c.art ? 110 : c.tram ? 160 : 40); if (!d) continue;
     if (c.tram) { if (c.tram === 'stop' && c.main !== c) continue; add(d * .5, () => { push(c.x, c.y, hi(d, 9), c.title, c.tram === 'stop' ? 'svc train' : 'tram', 84 - d / 8, '#d6246e', { r: c }); last().r = c; }); }
     else if (big) add(d * .4, () => push(c.x, c.y, hi(d, 17), c.agora ? 'The agora' : c.plaza && !c.live ? c.n : c.title, c.party ? 'rave' : 'stage', 86 - d / 10, '', { c: c.id }));
