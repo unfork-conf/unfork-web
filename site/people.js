@@ -441,15 +441,26 @@ window.WORDS.friction = {
     again: { n: 'The third time with the same person', ways: ['A promise, and somebody who checks', 'Three days without a stage'] } },
   hows: { self: 'Between themselves', friend: 'With a friend of one of them', known: 'Somebody who is good at it', circle: 'The neighbours sat down together', team: 'Mediators, or the care or safety team' },
   hot: ['Should anybody ever be turned away at the gate?', 'Do we need rules at all?', 'Who gave you the right to decide?', 'Is a company welcome here?', 'Would you let a machine settle this?'],
-  // things that go wrong, or change: name, for how many hours (none: until the end), what it does, and what somebody can watch for
+  // Things somebody can set off. g: where it is listed (sky: the weather button, infra, people). h: the lengths on offer in hours (0: until it is stopped), d: the usual one. does: what it changes in the simulation. off: what the card of a closed service says.
+  // of and r: it happens at a place, to these services within r units. see: the view that shows it best. signs: what to keep an eye on, from `signs` in friction.js
   what: {
-    rain: ['Heavy rain', 3, 'Whoever sits in the open looks for a roof. Boats stay in, and tents need hands.'],
-    heat: ['A heatwave', 9, 'Everybody drinks twice as much, looks for shade and tires faster.'],
-    power: ['A transformer station fails', 2, 'Kitchens, stages and services behind the busiest transformer station go dark.'],
-    net: ['The network goes down', 5, 'Requests for help travel only by mouth and on paper.'],
-    hands: ['The volunteers walk away', 0, 'Most of those on a shift put it down, and hardly anybody takes their place. Paid people stay.'],
-    topic: ['A question that divides', 24, 'One in three new conversations is about something people fall out over.'],
-    ai: ['Everybody asks a machine first', 0, 'Most of those who need somebody who knows ask a machine, and fewer start a circle. Then switch off the network as well.'] }
+    sun: { n: 'Clear', g: 'sky', does: 'Dry, and hardly any wind.' },
+    cloud: { n: 'Cloudy', g: 'sky', does: 'Only the light changes.' },
+    rain: { n: 'Rain', g: 'sky', old: 3, does: 'Whoever sits in the open looks for a roof. Boats stay in, and tents need hands.' },
+    storm: { n: 'Thunderstorm', g: 'sky', does: 'Like rain, and every stage in the open stops until it is over.' },
+    heat: { n: 'Heatwave', g: 'sky', old: 9, does: 'Everybody drinks twice as much, looks for shade and tires faster.' },
+    power: { n: 'A transformer station fails', s: 'Power cut', g: 'infra', h: [.5, 2, 6], d: 2, see: 'power', does: 'Kitchens, stages and services behind the busiest transformer station go dark. Everybody there has to go somewhere else.', off: 'Dark. The transformer station behind it has failed.', signs: [['off', 'Services in the dark'], ['queue', 'Waiting in queues elsewhere'], ['stages', 'Stages with something on']] },
+    water: { n: 'A water pipe bursts', s: 'No water', g: 'infra', h: [.5, 2, 6], d: 2, of: ['water', 'shower', 'laundry', 'waste'], r: 300, see: 'water', does: 'Taps, showers and sinks within 150 metres run dry. People there have to walk farther.', off: 'Dry. A water pipe has burst nearby.', signs: [['off', 'Places without water'], ['way-water', 'Metres to the nearest tap']] },
+    wc: { n: 'Toilets are blocked', s: 'Toilets blocked', g: 'infra', h: [.5, 2, 6], d: 2, of: ['wc'], r: 300, see: 'wc', does: 'The toilets within 150 metres close until the pump truck has been. Everybody goes to the next ones.', off: 'Closed. Blocked, and waiting for the pump truck.', signs: [['off', 'Toilet blocks closed'], ['way-wc', 'Metres to the nearest one'], ['wc', 'Waiting for a toilet']] },
+    net: { n: 'The network goes down', s: 'No network', g: 'infra', h: [1, 5, 12], d: 5, see: 'net', does: 'All masts are off. Requests for help travel only by mouth and on paper.', off: 'The network is down.', signs: [['off', 'Masts that are down'], ['asks', 'Requests for help still open']] },
+    food: { n: 'A food delivery does not come', s: 'Kitchens closed', g: 'infra', h: [2, 6, 24], d: 6, see: 'food', does: 'Half of the kitchens have nothing left to cook and close. Most noticeable at noon and in the evening.', off: 'Nothing left to cook. The delivery did not come.', signs: [['off', 'Kitchens closed'], ['way-food', 'Metres to the nearest one'], ['food', 'Waiting for food']] },
+    shuttle: { n: 'The shuttles stop', s: 'No shuttle', g: 'infra', h: [.5, 2, 6], d: 2, see: 'train', does: 'Every shuttle drives to its next stop, lets everybody off and stays there. People walk.', signs: [['still', 'Shuttles standing still'], ['ride', 'People riding or waiting']] },
+    ill: { n: 'Somebody collapses', s: 'Somebody collapsed', g: 'people', d: 1.5, at: 1, see: 'aid', does: 'People nearby stop and call for help, and the nearest medics on duty run there. Watch how long it takes them.', signs: [] },
+    sick: { n: 'A stomach bug goes round', s: 'Stomach bug', g: 'people', h: [6, 24, 48], d: 24, see: 'aid', does: 'It starts with a few. They go to the toilet or to first aid, then lie down for half a day, and some pass it on. Only invented people catch it.', signs: [['sick', 'People who are ill'], ['aid', 'Waiting at first aid']] },
+    hands: { n: 'The volunteers walk away', s: 'No volunteers', g: 'people', h: [4, 12, 0], d: 12, see: 'crew', does: 'Most of those on a shift put it down, and hardly anybody takes their place. Paid people stay.', signs: [['gap', 'Shifts nobody has taken'], ['bare', 'Counters with nobody at them'], ['queue', 'Waiting in queues']] },
+    act: { n: 'A surprise concert', s: 'Surprise concert', g: 'people', h: [1, 2, 3], d: 2, at: 1, see: 'crowds', does: 'A name everybody knows plays at the nearest stage, unannounced. Word gets round, those nearby come first, and it goes on filling up.', signs: [['act', 'People at the stage'], ['queue', 'Waiting in queues']] },
+    topic: { n: 'A question that divides', s: 'Divided', g: 'people', h: [6, 24], d: 24, does: 'One in three new conversations is about something people fall out over.', signs: [['rows', 'Disagreements still open'], ['alone', 'Taking time alone']] },
+    ai: { n: 'Everybody asks a machine first', s: 'Asking machines', g: 'people', h: [6, 24, 0], d: 24, does: 'Most of those who need somebody who knows ask a machine, and fewer start a circle. Then switch off the network as well.', signs: [['machine', 'Asked a machine instead'], ['asks', 'Requests for help still open']] } }
 };
 // ---------- workshops that communities hold at their own fire or table ----------
 // By vision: what it is, how many hours it takes, and words that have to be in the name or description of whoever holds it (with ~ in front, those are asked first, but anybody may). About one community in six holds one (crowd.js picks which, and when). They are examples of what each vision could show; no community has offered any of them
@@ -527,3 +538,29 @@ window.WORDS.films = [
   [141.5, 143, 'Sita Sings the Blues', 'From 2008, by Nina Paley, who gave it to everybody.', 'warm'],
   [143.5, 145.5, 'Nosferatu, once more', 'For everybody who slept on Wednesday.', 'old']
 ];
+
+// What is printed on the banners, flags and sails (banners.js), and where it comes from. long: 14, tall: 10, sail: 4, flag: 6 (`sign` is the drawing)
+window.WORDS.slogans = {
+  long: [
+    { t: 'Privacy is necessary for an open society', by: 'Eric Hughes, 1993', s: 'From the first sentence of A Cypherpunk’s Manifesto.' },
+    { t: 'Cypherpunks write code', by: 'Eric Hughes, 1993', s: 'Also from the manifesto. If you want privacy, you build it yourself and publish it.' },
+    { t: 'Rough consensus and running code', by: 'David Clark, 1992', s: 'How the people who make the rules of the internet work: no kings, no voting.' },
+    { t: 'Code is speech', by: 'An old argument of cryptographers', s: 'In 1996 a judge in California agreed, in a case about publishing encryption.' },
+    { t: 'Not your keys, not your coins', by: 'A saying among Bitcoin users', s: 'If somebody else keeps the key, you only have a promise.' },
+    { t: 'Don’t trust, verify', by: 'A saying among Bitcoin users', s: 'The proverb says trust, but verify. They dropped the first half.' },
+    { t: 'There is no cloud, just other people’s computers', by: 'From a sticker', s: 'Ask who owns the computer that your pictures are on.' },
+    { t: 'Public money? Public code!', by: 'Free Software Foundation Europe', s: 'A campaign: software that everybody pays for should belong to everybody.' },
+    { t: 'Free as in freedom', by: 'The free software movement', s: 'It is about liberty, not about the price. Free speech, not free beer.' },
+    { t: 'Information wants to be free', by: 'Stewart Brand, 1984', s: 'Said at the first Hackers Conference. He also said that it wants to be expensive.' },
+    { t: 'Route around censorship', by: 'After John Gilmore', s: 'He said that the net sees censorship as damage, and routes around it.' },
+    { t: 'Solidarity, not charity', by: 'A motto of mutual aid', s: 'People help each other as equals, in both directions.' },
+    { t: '1984 was not an instruction manual', by: 'From protest signs', s: 'The novel by George Orwell was meant as a warning.' },
+    { t: 'Another network is possible', by: 'After “another world is possible”', s: 'One that belongs to those who use it.' } ],
+  tall: [
+    { t: 'Encrypt everything', by: 'Made for this gathering', s: 'If only secrets are locked, every lock gives a secret away.' }, { t: 'Ask first', by: 'Made for this gathering', s: 'Before a picture, a hug or a recording.' }, { t: 'Read the source', by: 'Made for this gathering', s: 'Of software, and of stories.' }, { t: 'Fork it', by: 'Made for this gathering', s: 'You do not have to win the argument. Take a copy and show another way.' }, { t: 'Run your own node', by: 'Made for this gathering', s: 'A network is as free as the number of people who run it.' },
+    { t: 'Privacy is normal', by: 'Made for this gathering', s: 'You close the door of the toilet too, and not because you are hiding something.' }, { t: 'Build in the open', by: 'Made for this gathering', s: 'So that others can help, and can check.' }, { t: 'Resist surveillance', by: 'Made for this gathering', s: 'Begin with the things you carry in your pocket.' }, { t: 'Talk to strangers', by: 'Made for this gathering', s: 'That is what we came for.' }, { t: 'No permission needed', by: 'Made for this gathering', s: 'If it is missing, and it hurts nobody, build it.' } ],
+  sail: [ { t: 'FREEDOM', by: 'Made for this gathering', s: 'Shade is free as well.' }, { t: 'PRIVACY', by: 'Made for this gathering', s: 'The power to choose what you show, and to whom.' }, { t: 'COMMONS', by: 'Made for this gathering', s: 'What belongs to everybody, and is looked after by those who use it.' }, { t: 'CONSENT', by: 'Made for this gathering', s: 'In software as between people: only a yes is a yes.' } ],
+  flag: [
+    { t: 'The Free Speech Flag', sign: 'stripes', by: 'John Marcotte, 2007', s: 'Five colours. Written as numbers, they spell most of a key that film studios wanted nobody to publish.' }, { t: 'The glider', sign: 'glider', by: 'Suggested by Eric S. Raymond, 2003', s: 'A small shape that walks across the Game of Life, and a sign for hackers.' }, { t: 'Copyleft', sign: 'copyleft', by: 'The free software movement', s: 'Copy it, change it and pass it on, under the same terms.' },
+    { t: 'The key', sign: 'key', by: 'Made for this gathering', s: 'Whoever holds it decides. So hold it yourself.' }, { t: 'The lock', sign: 'lock', by: 'Made for this gathering', s: 'Closed from one end to the other, and nobody in between has a copy of the key.' }, { t: 'The fork', sign: 'fork', by: 'Made for this gathering', s: 'Two ways from one beginning. You may go your own way and still be friends.' } ]
+};
