@@ -430,15 +430,15 @@ window.WORDS.friction = {
   via: { friend: 'Friends', near: 'People close by', board: 'A noticeboard at an info point', net: 'The local network' },
   // why people fall out, and how it can end when they sort it out
   rows: {
-    noise: { n: 'A party next to people who want to sleep', ways: ['The music stops at the end of the song', 'Bass off, voices on', 'The dancers walk them to a quieter place for the night'] },
+    noise: { n: 'A party next to people who want to sleep', lv: 2, ways: ['The music stops at the end of the song', 'Bass off, voices on', 'The dancers walk them to a quieter place for the night'] },
     space: { n: 'A stage got loud next to a circle', ways: ['The circle gets the place until six, the stage after that', 'They move twenty steps and take their shade along', 'The circle becomes the first thing on the stage'] },
-    heated: { n: 'A discussion that turned nasty', ways: ['Two small circles instead of a big one', 'Each says what the other one meant, until it is right', 'They still disagree, and eat together'] },
+    heated: { n: 'A discussion that turned nasty', lv: 2, ways: ['Two small circles instead of a big one', 'Each says what the other one meant, until it is right', 'They still disagree, and eat together'] },
     hog: { n: 'One person did all the talking', ways: ['Whoever has spoken waits for three others', 'They had not noticed, and say thank you', 'A stone goes round, and only its holder speaks'] },
     photo: { n: 'Somebody took a picture without asking', ways: ['The picture is deleted, and both have looked', 'They did not know the rule, and now tell others', 'The camera goes into a locker'] },
     work: { n: 'Always the same ones do the washing-up', ways: ['A list, and everybody’s name is on it', 'Those who never came take the evening', 'The day off starts now'] },
     tools: { n: 'Two projects, one good drill', ways: ['They build the two things together', 'Mornings for one, evenings for the other', 'Somebody knows somebody with a second one'] },
-    town: { n: 'Neighbours in town cannot sleep', ways: ['The speakers turn round', 'A phone number that is really answered', 'The neighbours are invited, and two of them come'] },
-    again: { n: 'The third time with the same person', ways: ['A promise, and somebody who checks', 'Three days without a stage'] } },
+    town: { n: 'Neighbours in town cannot sleep', lv: 2, ways: ['The speakers turn round', 'A phone number that is really answered', 'The neighbours are invited, and two of them come'] },
+    again: { n: 'The third time with the same person', lv: 2, ways: ['A promise, and somebody who checks', 'Three days without a stage'] } },
   hows: { self: 'Between themselves', friend: 'With a friend of one of them', known: 'Somebody who is good at it', circle: 'The neighbours sat down together', team: 'Mediators, or the care or safety team' },
   hot: ['Should anybody ever be turned away at the gate?', 'Do we need rules at all?', 'Who gave you the right to decide?', 'Is a company welcome here?', 'Would you let a machine settle this?'],
   // Things somebody can set off. g: where it is listed (sky: the weather button, infra, people). h: the lengths on offer in hours (0: until it is stopped), d: the usual one. does: what it changes in the simulation. off: what the card of a closed service says.
@@ -566,17 +566,17 @@ window.WORDS.slogans = {
 };
 
 // The small things that go wrong by themselves (incidents.js). n: what it is, g: broke, people or hurt, w: how often compared with the others, at: services, 'stage', 'tents' or 'people' (wherever somebody is),
-// team: who is called, near: how often somebody close by simply does it, min: minutes of work, shut: the service is closed until it is done, two: another person is part of it, out: only under the sky, when: see `now`. ways: how it ends
+// team: who is called, near: how often somebody close by simply does it, min: minutes of work, shut: the service is closed until it is done, two: another person is part of it, out: only under the sky, when: see `now`. lv: 2 when it matters more than a small thing (also in `friction.rows`); whatever brings an ambulance is 3. ways: how it ends
 window.WORDS.incidents = {
   groups: { broke: 'Something broke', people: 'Between people', hurt: 'Somebody is hurt' },
   kinds: {
-    tap: { n: 'A tap has come off', g: 'broke', at: ['water'], team: ['power-water-network'], near: .2, min: [12, 30], shut: 1, ways: ['A new washer, and a wet sleeve', 'Screwed back on. Somebody kept the old one for the museum'] },
-    fuse: { n: 'A kitchen has blown its fuse', g: 'broke', at: ['food', 'cook'], team: ['power-water-network'], near: .15, min: [8, 25], shut: 1, ways: ['Two kettles and a waffle iron no longer share one cable', 'The waffle iron has moved to another box'] },
-    shower: { n: 'The showers run cold', g: 'broke', at: ['shower'], team: ['power-water-network', 'toilets-and-showers'], near: .1, min: [15, 40], ways: ['The gas bottle was empty', 'The pilot flame is lit again'] },
+    tap: { n: 'A tap has come off', g: 'broke', lv: 2, at: ['water'], team: ['power-water-network'], near: .2, min: [12, 30], shut: 1, ways: ['A new washer, and a wet sleeve', 'Screwed back on. Somebody kept the old one for the museum'] },
+    fuse: { n: 'A kitchen has blown its fuse', g: 'broke', lv: 2, at: ['food', 'cook'], team: ['power-water-network'], near: .15, min: [8, 25], shut: 1, ways: ['Two kettles and a waffle iron no longer share one cable', 'The waffle iron has moved to another box'] },
+    shower: { n: 'The showers run cold', g: 'broke', lv: 2, at: ['shower'], team: ['power-water-network', 'toilets-and-showers'], near: .1, min: [15, 40], ways: ['The gas bottle was empty', 'The pilot flame is lit again'] },
     lock: { n: 'A toilet door does not lock', g: 'broke', at: ['wc'], team: ['toilets-and-showers'], near: .5, min: [5, 15], ways: ['Fixed with a bent tent peg', 'A lock picker opened it, took it apart and put it back better'] },
     paper: { n: 'No toilet paper left', g: 'broke', w: 1.5, at: ['wc'], team: ['toilets-and-showers'], near: .35, min: [3, 8], ways: ['Forty rolls, by cargo bike', 'Somebody brought the reserve of their camp'] },
     bin: { n: 'A bin is overflowing', g: 'broke', w: 1.3, at: ['food', 'waste', 'cook'], team: ['trash'], near: .3, min: [8, 20], ways: ['Emptied and sorted', 'Emptied. Half of it was compost anyway'] },
-    mast: { n: 'An antenna has fallen over', g: 'broke', w: .5, at: ['net'], team: ['power-water-network'], near: .3, min: [15, 40], shut: 1, ways: ['Up again, with three ropes in place of two', 'Up again. Five people explained how, one did it'] },
+    mast: { n: 'An antenna has fallen over', g: 'broke', lv: 2, w: .5, at: ['net'], team: ['power-water-network'], near: .3, min: [15, 40], shut: 1, ways: ['Up again, with three ropes in place of two', 'Up again. Five people explained how, one did it'] },
     coffee: { n: 'The coffee machine gave up', g: 'broke', at: ['food'], team: ['food-stalls'], near: .6, min: [10, 30], when: 'day', ways: ['Descaled. It had never been', 'They make it in a pot now, and like it better', 'Taken apart by six people, and it works'] },
     beamer: { n: 'The projector only shows blue', g: 'broke', at: 'stage', team: ['building'], near: .7, min: [4, 12], ways: ['It was the other cable', 'The talk went on without pictures, and was better for it'] },
     mic: { n: 'The microphone keeps cutting out', g: 'broke', at: 'stage', team: ['building'], near: .4, min: [3, 10], ways: ['New batteries', 'The speaker talks louder, the crowd sits closer'] },
@@ -585,19 +585,28 @@ window.WORDS.incidents = {
     chain: { n: 'A bicycle chain came off', g: 'broke', w: 1.3, at: 'people', team: ['drivers', 'commons'], near: .8, min: [4, 12], ways: ['Back on, with black fingers', 'Back on, and oiled'] },
     flat: { n: 'A flat tyre', g: 'broke', at: 'people', team: ['drivers', 'commons'], near: .6, min: [10, 25], ways: ['Patched. It was a tent peg', 'Patched, and the next one is free'] },
     bench: { n: 'A bench has collapsed', g: 'broke', at: 'people', team: ['building'], near: .6, min: [10, 30], ways: ['It is a lower bench now', 'Two screws and a euro pallet'] },
-    cable: { n: 'A cable lies across the path', g: 'broke', w: .8, at: 'people', team: ['power-water-network', 'safety'], near: .4, min: [5, 15], ways: ['Under a mat, with tape', 'Hung up between two trees'] },
+    cable: { n: 'A cable lies across the path', g: 'broke', lv: 2, w: .8, at: 'people', team: ['power-water-network', 'safety'], near: .4, min: [5, 15], ways: ['Under a mat, with tape', 'Hung up between two trees'] },
     spill: { n: 'A pot of soup is on the floor', g: 'broke', w: .7, at: ['food', 'cook'], team: ['food-stalls'], near: .5, min: [6, 15], ways: ['Mopped up. The dogs had helped already', 'Mopped up, and there is another pot'] },
     queue: { n: 'Somebody jumped the queue', g: 'people', at: ['food', 'wc', 'shower'], team: ['care-team', 'safety'], near: .7, min: [3, 8], two: 1, when: 'busy', ways: ['They had not seen the end of it, and went there', 'They washed up for an hour'] },
     wallet: { n: 'Somebody lost a hardware wallet', g: 'people', w: .8, at: 'people', team: ['privacy', 'welcome'], near: .5, min: [10, 30], ways: ['It was in the other trousers', 'Found under a sofa. The backup was safe anyway'] },
     phone: { n: 'A phone without an owner', g: 'people', at: 'people', team: ['welcome'], near: .4, min: [8, 25], ways: ['Nobody looked inside. It went to the info point', 'The owner called it, and it was answered politely'] },
-    bike: { n: 'A bicycle is gone', g: 'people', w: .8, at: 'people', team: ['safety', 'drivers'], near: .4, min: [15, 40], ways: ['Somebody had taken the wrong one. Same colour', 'It stood where it had been left last night'] },
+    bike: { n: 'A bicycle is gone', g: 'people', lv: 2, w: .8, at: 'people', team: ['safety', 'drivers'], near: .4, min: [15, 40], ways: ['Somebody had taken the wrong one. Same colour', 'It stood where it had been left last night'] },
     lost: { n: 'Somebody cannot find their tent', g: 'people', w: 2, at: 'tents', team: ['care-team', 'welcome', 'safety'], near: .6, min: [5, 20], when: 'night', ways: ['Third row, the green one', 'Found, with a light and a map on paper'] },
     corner: { n: 'Two groups want the same shade', g: 'people', at: 'people', out: 1, team: ['care-team'], near: .6, min: [8, 20], two: 1, when: 'sun', ways: ['They share it, and the coffee', 'One until four, the other after'] },
     drone: { n: 'A drone over the camp', g: 'people', w: .5, at: 'people', out: 1, team: ['safety'], near: .3, min: [8, 20], when: 'day', ways: ['It is down, and the pilot has read the rules', 'It is down. The pictures were deleted together'] },
     dog: { n: 'A dog stole a sausage', g: 'people', w: .6, at: ['food', 'cook'], team: ['food-stalls'], near: .9, min: [2, 6], when: 'day', ways: ['The dog regrets nothing', 'The sausage was replaced, the dog forgiven'] },
     cut: { n: 'A cut finger', g: 'hurt', w: 1.2, at: 'people', team: ['medics'], near: .25, min: [5, 12], ways: ['A plaster, and no more carving today', 'Cleaned and bandaged'] },
-    burn: { n: 'A burned hand at a stove', g: 'hurt', w: .6, at: ['food', 'cook'], team: ['medics'], near: .1, min: [10, 20], ways: ['Cooled for ten minutes, then a clean dressing', 'Cooled and bandaged. Somebody else cooks'] },
-    ankle: { n: 'A twisted ankle', g: 'hurt', at: 'people', team: ['medics'], near: .1, min: [10, 25], ways: ['Ice, a bandage, and a seat on the shuttle', 'Strapped, and two friends to lean on'] },
-    sun: { n: 'Too much sun', g: 'hurt', w: 1.2, at: 'people', out: 1, team: ['medics'], near: .3, min: [12, 30], when: 'sun', ways: ['Water, shade, and a hat from somebody', 'An hour under a sail with a wet cloth'] },
-    sting: { n: 'A wasp sting', g: 'hurt', at: 'people', out: 1, team: ['medics'], near: .5, min: [4, 10], when: 'day', ways: ['Cooled. No allergy', 'Cooled, and the lemonade has a lid now'] } }
+    burn: { n: 'A burned hand at a stove', g: 'hurt', lv: 2, w: .6, at: ['food', 'cook'], team: ['medics'], near: .1, min: [10, 20], ways: ['Cooled for ten minutes, then a clean dressing', 'Cooled and bandaged. Somebody else cooks'] },
+    ankle: { n: 'A twisted ankle', g: 'hurt', lv: 2, at: 'people', team: ['medics'], near: .1, min: [10, 25], ways: ['Ice, a bandage, and a seat on the shuttle', 'Strapped, and two friends to lean on'] },
+    sun: { n: 'Too much sun', g: 'hurt', lv: 2, w: 1.2, at: 'people', out: 1, team: ['medics'], near: .3, min: [12, 30], when: 'sun', ways: ['Water, shade, and a hat from somebody', 'An hour under a sail with a wet cloth'] },
+    sting: { n: 'A wasp sting', g: 'hurt', at: 'people', out: 1, team: ['medics'], near: .5, min: [4, 10], when: 'day', ways: ['Cooled. No allergy', 'Cooled, and the lemonade has a lid now'] },
+    // amb: serious, so an ambulance comes. min: how long it stands there before it leaves
+    fall: { n: 'A bad fall', g: 'hurt', amb: 1, team: ['medics'], min: [7, 12], ways: ['The wrist needs an X-ray', 'Nothing may move until somebody has looked at the leg'] },
+    faint: { n: 'Somebody has passed out', g: 'hurt', amb: 1, team: ['medics'], min: [6, 11], ways: ['Awake again, but it has to be checked', 'Talking again on the way out'] },
+    allergy: { n: 'A strong allergic reaction', g: 'hurt', amb: 1, team: ['medics'], min: [5, 9], ways: ['The medics had the injection. Now it has to be watched for some hours', 'Breathing well again, and going along to be safe'] },
+    chest: { n: 'Pain in the chest', g: 'hurt', amb: 1, team: ['medics'], min: [6, 12], ways: ['Better to check once too often', 'The heart needs a proper look'] },
+    heat: { n: 'A heatstroke', g: 'hurt', amb: 1, team: ['medics'], min: [6, 10], when: 'sun', ways: ['Cooled down, and off to be watched for a while'] }
+  }
 };
+// The ambulance (ambulance.js). day: how many times a day at 6,500 people, a guess. comes: minutes from the call to the gate, speed: km/h on the ground, back: hours until they are here again
+window.WORDS.ambulance = { day: 2, comes: [7, 13], speed: 18, back: [5, 16] };

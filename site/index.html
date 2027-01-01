@@ -39,6 +39,7 @@
 <link rel="preload" href="friction.js?v=dev" as="script">
 <link rel="preload" href="crowd.js?v=dev" as="script">
 <link rel="preload" href="haul.js?v=dev" as="script">
+<link rel="preload" href="ambulance.js?v=dev" as="script">
 <link rel="preload" href="grid.js?v=dev" as="script">
 <link rel="preload" href="layers.js?v=dev" as="script">
 <link rel="preload" href="evac.js?v=dev" as="script">
@@ -48,6 +49,7 @@
 <link rel="preload" href="banners.js?v=dev" as="script">
 <link rel="preload" href="trouble.js?v=dev" as="script">
 <link rel="preload" href="happen.js?v=dev" as="script">
+<link rel="preload" href="changes.js?v=dev" as="script">
 <link rel="preload" href="ui.js?v=dev" as="script">
 <link rel="stylesheet" href="style.css?v=dev">
 </head>
@@ -75,13 +77,15 @@
     <div id="deep" class="ppl"></div>
     <h2>Rituals and games</h2>
     <div id="rites" class="ppl"></div>
+    <div id="own" hidden><!-- starting something yourself is switched off for now: take `hidden` away to have it back -->
     <h2>Start something yourself</h2>
     <div id="kinds" class="chips" role="radiogroup" aria-label="What would you start?"></div>
     <label class="field" for="what">Call it<input id="what" type="text" maxlength="60" autocomplete="off"></label>
     <button id="spot" class="main wide">Pick a spot on the ground</button>
-    <p class="note">A simulation of five days, Wednesday to Sunday, with two days of building before and two of packing up after. The people are invented, and so is what they do. The communities are real, but none of them has been asked yet.</p>
-    <a id="code" href="https://github.com/unfork-conf/unfork-web" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.580 0 0 3.580 0 8c0 3.540 2.290 6.530 5.470 7.590.4.070.550-.170.550-.380 0-.190-.010-.820-.010-1.490-2.010.370-2.530-.490-2.690-.940-.090-.230-.480-.940-.820-1.130-.280-.150-.680-.520-.010-.530.630-.010 1.080.580 1.230.820.720 1.210 1.870.870 2.330.660.070-.520.280-.870.510-1.070-1.780-.200-3.640-.890-3.640-3.950 0-.870.310-1.590.820-2.150-.080-.200-.360-1.020.080-2.120 0 0 .670-.210 2.200.820.640-.180 1.320-.270 2-.270s1.360.090 2 .270c1.530-1.040 2.200-.820 2.200-.820.440 1.100.160 1.920.080 2.120.510.560.820 1.270.820 2.150 0 3.070-1.870 3.750-3.650 3.950.290.250.540.730.540 1.480 0 1.070-.010 1.930-.010 2.200 0 .210.150.460.550.380A8.010 8.010 0 0 0 16 8c0-4.420-3.580-8-8-8z"/></svg>Code on GitHub</a>
     </div>
+    <p class="note">A simulation of five days, Wednesday to Sunday, with two days of building before and two of packing up after. The people are invented, and so is what they do. The communities are real, but none of them has been asked yet.</p>
+    </div>
+    <p id="about"><a id="code" href="https://github.com/unfork-conf/unfork-web" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.580 0 0 3.580 0 8c0 3.540 2.290 6.530 5.470 7.590.4.070.550-.170.550-.380 0-.190-.010-.820-.010-1.490-2.010.370-2.530-.490-2.690-.940-.090-.230-.480-.940-.820-1.130-.280-.150-.680-.520-.010-.530.630-.010 1.080.580 1.230.820.720 1.210 1.870.870 2.330.660.070-.520.280-.870.510-1.070-1.780-.200-3.640-.890-3.640-3.950 0-.870.310-1.590.820-2.150-.080-.200-.360-1.020.080-2.120 0 0 .670-.210 2.200.820.640-.180 1.320-.270 2-.270s1.360.090 2 .270c1.530-1.040 2.200-.820 2.200-.820.440 1.100.160 1.920.080 2.120.510.560.820 1.270.820 2.150 0 3.070-1.870 3.750-3.650 3.950.290.250.540.730.540 1.480 0 1.070-.010 1.930-.010 2.200 0 .210.150.460.550.380A8.010 8.010 0 0 0 16 8c0-4.420-3.580-8-8-8z"/></svg>GitHub</a><button id="ver">What’s new</button></p>
   </section>
   <section id="folk" hidden>
     <h1>Who is here</h1>
@@ -218,7 +222,7 @@
 <p id="hint" hidden role="status"></p>
 <script>
 (function () {
-  var parts = ['lib/three.min.js', 'venue.js', 'places.js', 'people.js', 'communities.js', 'site.js', 'world.js', 'team.js', 'incidents.js', 'friction.js', 'crowd.js', 'haul.js', 'grid.js', 'layers.js', 'evac.js', 'reach.js', 'budget.js', 'eye.js', 'banners.js', 'trouble.js', 'happen.js', 'ui.js'], boot = document.getElementById('boot'), msg = document.getElementById('bootmsg'), sub = document.getElementById('bootsub'), num = document.getElementById('bootn'), arc = document.getElementById('arc'), ring = document.getElementById('ring'), failed = false;
+  var parts = ['lib/three.min.js', 'venue.js', 'places.js', 'people.js', 'communities.js', 'site.js', 'world.js', 'team.js', 'incidents.js', 'friction.js', 'crowd.js', 'haul.js', 'ambulance.js', 'grid.js', 'layers.js', 'evac.js', 'reach.js', 'budget.js', 'eye.js', 'banners.js', 'trouble.js', 'happen.js', 'changes.js', 'ui.js'], boot = document.getElementById('boot'), msg = document.getElementById('bootmsg'), sub = document.getElementById('bootsub'), num = document.getElementById('bootn'), arc = document.getElementById('arc'), ring = document.getElementById('ring'), failed = false;
   // How long each part takes on a usual computer, so that the circle fills evenly. Parts that pause (STEPS) say themselves how far they are.
   var takes = { 'ground.js': 20, 'site.js': 3600, 'world.js': 90, 'crowd.js': 700, 'ui.js': 1800 }, whole = 600, spent = 0, best = 0, job = null, got = {}, first = 700;
   var says = { 'site.js': 'Reading the map', 'world.js': 'Planting the trees', 'crowd.js': 'Waking people up', 'ui.js': 'Living through the week so far' };
