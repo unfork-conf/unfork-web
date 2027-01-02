@@ -1,5 +1,6 @@
 // Words. Every person here is invented. The first nine themes are Tree's own list; the tenth keeps room for everyone who fits none of them.
 window.WORDS = {
+  join: 'https://signal.group/#CjQKIJlYt4_FwgXZFNSoMgqkr6dr4Ww4GPdOyrVjHq7Ibnh_EhAPh4tlXizsPfJK2MAe_U6O', // the public Signal group. The same link stands in index.html, about/index.html and README.md
   week: { // hours count from Monday 00:00, so Wednesday 09:00 is 2 * 24 + 9
     days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday', 'Monday', 'Tuesday'],
     start: 7.5, open: 2 * 24 + 9, close: 6 * 24 + 20, end: 8 * 24 + 21, hours: 9 * 24, // the first coordinator, the opening, the end, the last one out after two days of packing up
