@@ -265,7 +265,7 @@ window.WORDS = {
   photos: { never: ['wc', 'shower', 'aid', 'care', 'kids', 'sauna', 'laundry', 'door', 'mint', 'clinic', 'dark'], ok: 'Photos are fine here. Only of the piece, with nobody in the picture.', no: 'No photos here. If you want one, ask everybody who would be in it.', not: 'Never any photos here.', who: 'No photos of anybody without a yes.' },
   // What is painted on the billboard behind both gates, and what its card says. Short lines, or nobody can read them while walking. back = for those who leave
   welcome: { title: ['Welcome to a new', 'kind of gathering'], sub: 'Nobody puts on a show for you here. You are part of it.', cols: [
-    ['How it works', ['Sit down anywhere, with anybody', 'Start something, no need to ask', 'Any stage is yours, take a turn', 'Take a shift, it all runs on that']],
+    ['How it works', ['Meet communities you don’t know', 'Start something, no need to ask', 'Any stage is yours, take a turn', 'Take a shift, it all runs on that']],
     ['Keep in mind', ['No photos, unless a sign allows it', 'Want one? Ask everybody in it', 'Everybody is who they say they are', 'Dogs are fine, ask before touching']],
     ['You need something?', ['A badge: the name table', 'Answers, lost things: info points', 'First aid: open day and night', 'The way: signs, no app needed']]
   ], back: ['Good to have had you here', 'Take home what you brought, and one thing you did not know before.'] },
