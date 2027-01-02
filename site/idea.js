@@ -27,7 +27,8 @@ window.IDEA = H => {
       ['Show that it works', 'Something small that runs is worth more than a big promise.']]],
     topics: ['Nine topics, one question', 'Every topic gets asked the same thing:'],
     now: ['Where it stands', 'What you see on this page is a simulation of how it could look. The people in it are invented. The communities are real, but none of them has been asked yet. There is no date and no place so far.', 'If this speaks to you, help to make it happen.'],
-    write: ['Write to @convivialtree on X', 'https://x.com/convivialtree']
+    write: ['Write to @convivialtree on X', 'https://x.com/convivialtree'],
+    more: ['Read the whole story', 'about/'] // the page site/about/index.html
   };
   const esc = H.esc, X = window.WORDS, N = 72, calm = matchMedia('(prefers-reduced-motion:reduce)'); let d = null, was = '', timer = 0, view = 0;
   // The picture on top: the same 72 people, first in rows in front of one, then in circles
@@ -40,7 +41,7 @@ window.IDEA = H => {
   const pairs = (l, c) => `<dl class="${c}">${l.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`;
   function build() { d = document.createElement('dialog'); d.id = 'idea'; d.setAttribute('aria-labelledby', 'ideat');
     d.innerHTML = `<button class="x" data-i="shut" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="iroll" tabindex="-1">
-<header><div><h1 id="ideat">${esc(T.title)}</h1><p>${esc(T.lead)}</p></div><div class="ipic">${pic()}<div role="group" aria-label="How people meet">${T.views.map((v, k) => `<button data-v="${k}">${esc(v[0])}</button>`).join('')}</div><p role="status"></p></div></header>
+<header><div><h1 id="ideat">${esc(T.title)}</h1><p>${esc(T.lead)}</p><p class="imore"><a href="${T.more[1]}">${esc(T.more[0])}</a></p></div><div class="ipic">${pic()}<div role="group" aria-label="How people meet">${T.views.map((v, k) => `<button data-v="${k}">${esc(v[0])}</button>`).join('')}</div><p role="status"></p></div></header>
 <div class="ibody"><section class="iwhy"><h2>${esc(T.why[0])}</h2><p>${esc(T.why[1])}</p><p>${esc(T.why[2])}</p></section>
 <section class="ihope"><h2>${esc(T.hope[0])}</h2>${pairs(T.hope[1], 'ilist')}</section>
 <section class="iall"><h2>${esc(T.unlike[0])}</h2><table><thead><tr><th scope="col">${T.unlike[1][0]}</th><th scope="col">${T.unlike[1][1]}</th></tr></thead><tbody>${T.unlike[2].map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('')}</tbody></table></section>

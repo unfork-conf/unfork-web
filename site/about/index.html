@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Why we gather</title>
+<meta name="description" content="Intelligence is gathering in a few hands. It is time for the rest of us to gather too: five days, thousands of people, and nobody in the audience.">
+<meta property="og:title" content="Intelligence is gathering in a few hands">
+<meta property="og:description" content="It is time for the rest of us to gather too. Five days, thousands of people, and nobody in the audience.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://unfork.now/about/">
+<link rel="canonical" href="https://unfork.now/about/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23f4bfa6' stroke='%2322302a' stroke-width='4'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23d33a1c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&display=swap">
+<!-- The page that explains why this gathering should exist. All words are right here in the HTML, so change them freely.
+     Each <article data-scene="…"> is one step of the story; the name says what the crowd does meanwhile (see `scenes` in the script at the end). -->
+<style>
+:root{--ink:#22302a;--paper:#f4f7ea;--red:#d33a1c;--sky:#f4bfa6;--deep:#0e2a2c;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--deep);color:var(--ink);font:18px/1.55 "Familjen Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2{font-weight:700;letter-spacing:-.035em;line-height:.98;text-wrap:balance}
+p{text-wrap:pretty}a{color:inherit;text-underline-offset:.18em}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.gut{padding-left:max(6vw,20px,env(safe-area-inset-left));padding-right:max(6vw,20px,env(safe-area-inset-right))}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:26px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#b92f14}.btn.two{background:none;box-shadow:inset 0 0 0 2px currentColor;color:inherit}.btn.two:hover{background:var(--ink);color:#fff}
+
+/* ---- the story: one crowd that fills the screen, and a few words in the sky above it ---- */
+#story{position:relative}
+.stage{position:relative;overflow:hidden;background:#0b2226;color:var(--paper)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage.day{color:var(--ink)}
+.top{position:absolute;z-index:3;left:0;right:0;top:0;display:flex;flex-wrap:wrap;align-items:center;gap:0 26px;padding-top:max(14px,env(safe-area-inset-top));font-size:16px;font-weight:600;transition:color .5s}
+.top a{display:flex;align-items:center;min-height:44px;text-decoration:none}.top a:hover{text-decoration:underline}.top a:first-child{margin-right:auto;font-weight:700}
+.say h1,.say h2{font-size:clamp(37px,min(6.2vw,10.5vh),96px)}
+.say p{max-width:31em;margin-top:clamp(12px,2vh,22px);font-size:clamp(18px,min(1.65vw,2.8vh),24px);line-height:1.42}
+.say .you{display:flex;align-items:center;gap:.5em;font-weight:700}.you i{flex:none;width:.72em;height:.72em;border-radius:50%;background:#ff5a36;box-shadow:0 0 0 2px #fff}
+.say .btn{margin-top:clamp(14px,2.4vh,24px)}.say small{display:block;min-height:1.5em;margin-top:10px;font-size:17px;font-weight:600}
+.js #story{height:calc(var(--n)*100vh + 20vh)}
+.js #story .stage{position:sticky;top:0;height:100vh;height:100lvh}
+.js .say{position:absolute;z-index:2;left:0;right:0;top:clamp(70px,13vh,136px);opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity .3s,transform .3s,visibility 0s .3s;pointer-events:none}
+.js .say.on{opacity:1;visibility:visible;transform:none;transition:opacity .55s .18s,transform .55s .18s,visibility 0s}
+.js .say>*{max-width:min(100%,13.5em)}.js .say>p,.js .say>small{max-width:31em}.js .say.on .btn{pointer-events:auto}
+.mark{position:absolute;left:0;width:1px;height:1px}
+html:not(.js) .stage{padding:90px 0 40px}html:not(.js) .say{padding-top:40px;padding-bottom:40px}html:not(.js) .stage canvas,html:not(.js) .needjs{display:none}
+
+/* ---- the calmer part below ---- */
+.band{padding-top:clamp(64px,9vw,136px);padding-bottom:clamp(64px,9vw,136px)}
+.band>*{max-width:1320px;margin-left:auto;margin-right:auto}
+.band h2{max-width:none;font-size:clamp(36px,5.2vw,80px)}.band h2>span{display:block;max-width:14em}
+.lead{margin-top:20px!important}.lead>span{display:block;max-width:34em;font-size:clamp(18px,1.6vw,22px);line-height:1.45}
+.begin{background:#2f6b45;color:#fff}
+.begin ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,56px) clamp(28px,7vw,110px);margin-top:clamp(36px,5vw,72px)}
+.begin h3,.rare h3{font-size:clamp(25px,2.5vw,36px);line-height:1.08;letter-spacing:-.02em}.begin li p,.rare li p{max-width:30em;margin-top:10px}
+.begin ol+.lead{margin-top:clamp(36px,5vw,64px)!important}
+.week{background:var(--sky)}
+.days{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));margin-top:clamp(30px,4vw,56px)}
+.days li{display:flex;flex-direction:column;justify-content:flex-end}
+.days div{display:flex;flex-wrap:wrap-reverse;align-content:flex-start;justify-content:center;gap:2px 3px;height:clamp(150px,21vw,270px);padding:0 8%;border-bottom:10px solid #7fa863}
+.days li:first-child div{border-radius:0 0 0 5px}.days li:last-child div{border-radius:0 0 5px 0}
+.days svg{flex:none;width:clamp(13px,2.5vw,34px);height:auto;display:block}
+.days b{display:block;margin-top:10px;text-align:center;font-size:clamp(14px,1.4vw,20px);line-height:1.2}
+.parts{display:grid;grid-template-columns:2fr 5fr 2fr;gap:0 clamp(8px,2vw,28px);margin-top:16px}
+.parts div{padding-top:12px;border-top:3px solid var(--ink)}.parts dt{font-weight:700;font-size:clamp(18px,1.9vw,26px);line-height:1.15}.parts dd{max-width:26em;margin-top:6px}
+.without{background:var(--red);color:#fff}
+.without ul{margin-top:clamp(30px,4vw,60px)}
+.without li{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:4px 40px;align-items:baseline;padding:clamp(8px,1vw,14px) 0}
+.without b{justify-self:start;font-size:clamp(31px,4.6vw,70px);line-height:1.04;letter-spacing:-.035em;position:relative}.without b:after{content:"";position:absolute;left:-.08em;right:-.08em;top:.56em;height:.1em;background:#22302a;transform-origin:0 0;transition:transform .7s .15s cubic-bezier(.6,0,.2,1)}
+.js .without li:not(.in) b:after{transform:scaleX(0)}
+.without li span{font-size:clamp(18px,1.7vw,24px);font-weight:600;line-height:1.3}
+.mani{background:var(--deep);color:var(--paper)}
+.mani .text{columns:2;column-gap:clamp(36px,7vw,110px);margin-top:clamp(30px,4vw,60px);font-size:clamp(20px,1.85vw,27px);line-height:1.4}.mani .text p{break-inside:avoid;padding-bottom:1em}.mani .text p:last-child{font-weight:700;color:#ffb596}
+.rare{background:#ffd24a}
+.rare ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(28px,5vw,80px);margin-top:clamp(36px,5vw,72px)}
+.whoami{background:#fff}
+.pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px clamp(28px,6vw,100px);align-items:start;margin-top:clamp(28px,4vw,56px)}
+.pick div{display:grid;justify-items:start}
+.pick [role=radio]{width:100%;min-height:50px;padding:7px 18px;border-radius:25px;text-align:left;font-size:clamp(19px,1.8vw,25px);font-weight:600;line-height:1.2}
+.pick [role=radio]:hover{background:#eef2e4}.pick [aria-checked=true],.pick [aria-checked=true]:hover{background:var(--ink);color:#fff}
+.pick>p{padding-top:6px;font-size:clamp(24px,3vw,44px);font-weight:600;line-height:1.16;letter-spacing:-.02em}
+.js .pick>p{min-height:6.2em}
+.last{min-height:min(100vh,1100px);background:#f2d2b6;color:var(--ink)}
+.js .last{height:100vh;height:100svh;min-height:600px}
+.last .in{position:relative;z-index:2;padding-top:clamp(40px,8vh,96px);pointer-events:none}.last .in h2{font-size:clamp(37px,min(6.2vw,10vh),96px)}.last .in p{max-width:31em;margin-top:14px;font-size:clamp(18px,min(1.6vw,2.7vh),23px);line-height:1.42}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.acts>*{pointer-events:auto}
+footer{background:var(--deep);color:#b9cec3;font-size:16px;padding-top:30px;padding-bottom:max(34px,env(safe-area-inset-bottom))}
+footer ul{display:flex;flex-wrap:wrap;gap:0 28px;margin-bottom:12px;color:#fff;font-weight:600}footer li a{display:flex;align-items:center;min-height:44px}footer p{max-width:48em}
+@media(max-width:800px){.begin ol,.rare ul,.without li,.pick{grid-template-columns:minmax(0,1fr)}.without li{padding:12px 0}.mani .text{columns:1}.top a.sec{display:none}.parts{grid-template-columns:minmax(0,1fr);gap:18px}.parts dd{margin-top:2px}.pick>p{order:-1;min-height:5.9em}.acts .btn{padding:0 18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .say,.js .say.on{transition:none;transform:none}.without b:after{transition:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<main>
+<section id="story" aria-label="Why we gather">
+  <i class="mark" id="how" data-at="friends"></i>
+  <div class="stage">
+    <canvas id="crowd" aria-hidden="true"></canvas>
+    <nav class="top gut" aria-label="This page"><a href="../#now">A new kind of gathering</a><a class="sec" href="#how">How</a><a class="sec" href="#different">What is different</a><a class="sec" href="#manifesto">Manifesto</a><a class="sec" href="#you">Why you</a><a href="../#now">3D map</a></nav>
+
+    <article class="say gut on" data-scene="towers"><h1>Intelligence is gathering in a few hands</h1><p>It is time for the rest of us to gather too. Five days, thousands of people, and nobody in the audience.</p><p class="you needjs"><i></i>The one in the red coat is you. Scroll.</p></article>
+    <article class="say gut" data-scene="machines"><h2>We all ask the same few machines</h2><p>What to write, what to believe, what to do. Each answer is handy. But step by step we forget how to think for ourselves, and how to think together.</p></article>
+    <article class="say gut" data-scene="pillars"><h2>A few decide for everybody</h2><p>A handful of companies choose what these machines know, what they refuse and who may use them. The rest of us were never asked.</p></article>
+    <article class="say gut" data-scene="afraid"><h2>Even those who build them are afraid</h2><p>Some of them warn in public that this could end in disaster for all of humanity. They go on building, because somebody else would.</p></article>
+    <article class="say gut" data-scene="square"><h2>The internet was free once</h2><p>So were many tools made by people who wanted freedom. Then came platforms and gatekeepers, and often we built them ourselves. Now it is happening to intelligence.</p></article>
+    <article class="say gut" data-scene="audience"><h2>And we sit in the audience</h2><p>When we finally meet, a few winners stand on the stage and everybody else listens. Nobody can answer something this big from a chair.</p></article>
+    <article class="say gut" data-scene="friends"><h2>Friends do it differently</h2><p>When they spend a weekend together, nobody asks who organises and who attends. One cooks, one brings a guitar, one starts a talk that lasts until sunrise.</p></article>
+    <article class="say gut" data-scene="apart"><h2>The people who could change this live apart</h2><p>Free software, cypherpunks, co-ops, anarchists of every kind, makers, artists. Each of them holds a piece of the answer. They hardly ever meet.</p></article>
+    <article class="say gut" data-scene="table"><h2>Let us put them at one table</h2><p>We know of no other place where all of them come together. They don’t have to agree with each other. They only have to begin.</p></article>
+    <article class="say gut" data-scene="lights"><h2>Many small lights instead of a few towers</h2><p>Machines that people run, read and repair themselves. Networks without an owner. And thousands of people who think together again.</p></article>
+    <article class="say gut" data-scene="start"><h2>You need nobody’s permission</h2><p class="needjs">Whoever does the work decides. Tap the ground, start something, and see who comes.</p><button class="btn needjs" id="begin">Start something</button><small id="came" role="status"></small></article>
+  </div>
+</section>
+
+<section class="band gut begin" id="begin-there">
+  <h2><span>What we could begin there</span></h2>
+  <p class="lead"><span>Five days will not fix this. But it is long enough to begin, with the people you need sitting next to you.</span></p>
+  <ol>
+    <li><h3>Intelligence of our own</h3><p>Open models on our own computers, shared between communities, so that nobody has to ask a company for permission to think.</p></li>
+    <li><h3>A line we draw ourselves</h3><p>What do we never hand over to a machine? Every community answers, and then we compare.</p></li>
+    <li><h3>A life that works without it</h3><p>Food, repairs, messages, money, care. The more we can do for each other, the less anybody can hold over us.</p></li>
+    <li><h3>Friends before you need them</h3><p>When things get hard, people turn to those they already know. Here you meet them in time.</p></li>
+  </ol>
+  <p class="lead"><span>These are first ideas. You will bring better ones.</span></p>
+</section>
+
+<section class="band gut week">
+  <h2><span>An empty field, and then a town</span></h2>
+  <p class="lead"><span>We don’t book a programme. We bring the ground, and everybody brings the rest.</span></p>
+  <ol class="days" id="days" aria-label="The nine days"></ol>
+  <dl class="parts">
+    <div><dt>We build</dt><dd>Each community puts up its own place: a tent, a kitchen, a workshop or a stage.</dd></div>
+    <div><dt>We live together</dt><dd>Day and night. Everybody cooks, fixes, teaches or takes a shift. If something is missing, whoever notices it starts it.</dd></div>
+    <div><dt>We leave</dt><dd>The field is empty again. What people started goes home with them.</dd></div>
+  </dl>
+</section>
+
+<section class="band gut without" id="different">
+  <h2><span>What is missing, on purpose</span></h2>
+  <ul id="without">
+    <li><b>Sponsors</b><span>Nobody can buy the stage, or the topic.</span></li>
+    <li><b>Star speakers</b><span>Any stage is yours. Take a turn.</span></li>
+    <li><b>VIP areas</b><span>One ground for everybody.</span></li>
+    <li><b>Cameras</b><span>No photos unless you ask.</span></li>
+    <li><b>Your real name</b><span>Any name is fine.</span></li>
+    <li><b>A next year</b><span>It ends completely, so nobody can take it over. Copy it and make your own.</span></li>
+  </ul>
+</section>
+
+<section class="band gut mani" id="manifesto">
+  <h2><span>The manifesto</span></h2>
+  <div class="text">
+    <p>We build machines that think, and we still run our lives together with ideas that are hundreds of years old.</p>
+    <p>The danger does not only come from outside. Again and again, free tools were captured by success: first many users, then an institution, then a gatekeeper. We know how to escape from power. We have not learned how to stop building it.</p>
+    <p>Now it is the turn of intelligence itself. Whoever owns it will not have to forbid anything. It is enough that nobody can do without it.</p>
+    <p>You can be free on paper and still unable to do anything by yourself. Real freedom is what you can do, repair and decide together with others.</p>
+    <p>No law and no app will do this for us. It takes people who know each other, trust each other and can still argue without leaving the table.</p>
+    <p>Maybe you came here through Bakunin or through Rothbard, through Tor or a co-op, through free software or a community kitchen. It is the same question now: how do we live with these machines, and with each other, without somebody ruling us?</p>
+    <p>Let us get strange again. Copy this. Improve it. Build the world it describes.</p>
+  </div>
+</section>
+
+<section class="band gut rare">
+  <h2><span>Why this chance will not wait</span></h2>
+  <ul>
+    <li><h3>The window is closing</h3><p>Today we can still choose how we live with these machines. Every month more of our work, our schools and our friendships depend on them.</p></li>
+    <li><h3>The pieces are here</h3><p>Many of those who built free networks, free money and free software are still at work. What is missing is one place and one date.</p></li>
+    <li><h3>Nothing is decided yet</h3><p>There is no date, no place and no finished plan. Whoever joins now decides what this becomes. Later you can only visit.</p></li>
+  </ul>
+</section>
+
+<section class="band gut whoami" id="you">
+  <h2><span>Why it needs you</span></h2>
+  <div class="pick">
+    <div id="pick" role="radiogroup" aria-label="Who are you?"></div>
+    <p id="answer" role="status">Take a piece of ground and make it yours. Meet the people you only know as names in a chat.</p>
+  </div>
+</section>
+
+<section class="stage last day" aria-labelledby="lasth">
+  <canvas id="fire" aria-hidden="true"></canvas>
+  <div class="in gut"><h2 id="lasth">One place is still free</h2><p id="lastp">There is no ticket to buy. This begins with people who write and say: I would help. If that is you, write to Tree, who is bringing everybody together.</p>
+  <div class="acts"><a class="btn" href="https://x.com/convivialtree" target="_blank" rel="noopener">Write to @convivialtree on X</a><button class="btn two needjs" id="sit">Sit down by the fire</button><button class="btn two needjs" id="copy">Copy the link</button></div></div>
+</section>
+</main>
+<footer class="gut"><ul><li><a href="../#now">Walk through it on the 3D map</a></li><li><a href="https://github.com/unfork-conf/unfork-web" target="_blank" rel="noopener">Code on GitHub</a></li></ul><p>This gathering is an idea, not an event you can book. The pictures and the 3D map are a simulation with invented people.</p></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const COATS = ['#2b6cff', '#ff8a1f', '#f0439a', '#ffd62e', '#3a3f4a', '#12bfc6', '#8d5bff', '#e9eee2', '#7af0b0'], SKINS = ['#f2cdb0', '#d9a27c', '#a86f4c', '#6f4630'], HAIRS = ['#2b211d', '#6a4329', '#c99a55', '#8b8f8e'];
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t), css = (c, a) => a === undefined ? `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})` : `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+const dice = seed => () => { seed = seed + 0x6d2b79f5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+
+// The light: sky above, sky at the horizon, ground far, ground near, and how dark it is
+const LIGHT = {
+  night: ['#0a2024', '#1f5a58', '#1b463f', '#0c2623', 1], deep: ['#061315', '#123436', '#12312f', '#071a1a', 1.15], first: ['#0d282e', '#39706a', '#275348', '#12302c', .8],
+  gold: ['#f6cf86', '#fdebc4', '#c9c987', '#98a860', 0], morning: ['#f2d2b6', '#ffe3c8', '#bccb95', '#86a86b', .05], day: ['#f4bfa6', '#fde0cc', '#b5cc90', '#7fa863', 0]
+};
+
+// One crowd on one piece of ground. `go(name)` tells everybody where to be next, and they walk there
+function World(cv, count) {
+  const c = cv.getContext('2d'), rnd = dice(7), P = [], D = 15; let w = 0, h = 0, hy = 0, S0 = 1, cam = 9, scene = '', run = false, last = 0, t = 0, seen = false;
+  const N = count, now = { sky: LIGHT.night.slice(0, 4).map(rgb), dark: 1, grey: 0, tower: 0, stream: 0, desk: 0, table: 0, stage: 0, tents: 0, links: 0, pillar: 0, zoom: 1, eye: 1 }; let want = { ...now };
+  let fires = [], mats = [], flags = [], signs = [], links = [], tents = [];
+  for (let k = 0; k < N; k++) P.push({ k, x: 0, z: 20, tx: 0, tz: 20, up: 0, tup: 0, sit: 0, tsit: 0, ph: 0, tph: 0, g: k % 9, skin: rgb(SKINS[rnd() * 4 | 0]), hair: rgb(HAIRS[rnd() * 4 | 0]), coat: rgb(k ? COATS[k % 9] : '#e8401c'), size: .92 + rnd() * .2, rate: 1.5 + rnd() * 1.5, beat: rnd() * 6.28, r: rnd() });
+  const stars = Array.from({ length: 90 }, () => [rnd(), rnd(), .5 + rnd()]), trees = Array.from({ length: 64 }, (_, i) => [(i + rnd() * 1.6) / 64, 3 + rnd() * rnd() * 8, rnd()]), patches = Array.from({ length: 16 }, () => [rnd() * 2 - 1, 2 + rnd() * 50, 2 + rnd() * 5]);
+  const s = z => S0 * now.zoom * D / (z + D), X = (x, z) => w / 2 + x * s(z), Y = z => hy + s(z) * cam * now.eye, /* `eye` below 1 looks at people from lower and closer */ half = z => w / 2 / (S0 * D / (z + D)); /* how far to the side the ground is visible, before any zoom */
+  const wide = () => w > 900;
+  const at = (k, x, z, o = {}) => { const p = P[k]; p.tx = x; p.tz = z; p.tup = o.up || 0; p.tsit = o.sit || 0; p.tph = o.ph || 0; p.tgt = 0; };
+  const fire = (x, z, r = 1) => fires.push({ x, z, r, a: 0, ta: 1 }), ring = (from, n, x, z, r, o = {}) => { for (let j = 0; j < n && from + j < N; j++) { const a = (j + .5) / n * 6.2832 + (o.turn || 1.2); at(from + j, x + Math.cos(a) * r, z + Math.sin(a) * r, { sit: 1, ...o }); } return from + n; };
+  // spread points over the ground, apart from each other
+  function spread(n, gap, z0, z1, rim = .96, seed = 3) { const r = dice(seed), out = []; for (let i = 0; i < n; i++) { let best = null, far = -1; for (let j = 0; j < 9; j++) { const q = r(), z = z0 + (z1 - z0) * q, x = (r() * 2 - 1) * half(z) * rim; let d = 1e9; for (const o of out) { const e = Math.hypot(o[0] - x, o[1] - z); if (e < d) d = e; if (d < far) break; } if (d > far) { far = d; best = [x, z]; } if (far > gap * 3) break; } out.push(best); } return out; }
+  // circles of different sizes for everybody from number `k` on
+  function circles(k, z0, z1, each, o = {}) { const n = Math.ceil((N - k) / each), c = spread(n, 7, z0, z1, .84, o.seed || 11).sort((a, b) => a[1] + Math.abs(a[0]) * .5 - b[1] - Math.abs(b[0]) * .5); c.forEach(([x, z], i) => { const m = i === n - 1 ? N - k : Math.min(N - k, each + (i % 3 - 1) * 2); if (m > 0) k = ring(k, m, x, z, .9 + m * .17, { turn: i, ...o }); o.each && o.each(x, z, i, m); }); return c; }
+
+  const scenes = {
+    towers() { light('night', { tower: 1, stream: 1 }); spread(N - 1, 1.5, 1.5, 48).forEach(([x, z], i) => at(i + 1, x, z, { ph: 1 })); at(0, wide() ? -half(6) * .1 : 0, 5, { ph: 1 }); clear(0, 2); },
+    machines() { light('night', { tower: .75, stream: .5, desk: 1, grey: 1 }); let k = 1; const gx = wide() ? 2.5 : 2.1; for (let r = 0; k < N; r++) { const z = 3.2 + r * 2.7, m = Math.floor(half(z) * .98 / gx); for (let i = -m; i <= m && k < N; i++) if (r === 1 && !i) at(0, 0, z, { ph: 1 }); else at(k++, i * gx, z, { ph: 1 }); } },
+    pillars() { light('night', { pillar: 1, stream: .35 }); const q = wide() ? [[.3, 30, 1.25], [.62, 24, 1.6], [.85, 34, 1.15], [.1, 38, .8], [.48, 42, .95], [-.3, 40, .55], [-.62, 34, .5]] : [[-.55, 30, .62], [.5, 26, .86], [0, 36, .95], [.82, 40, .6], [-.15, 24, .4]]; q.forEach(([x, z, u], i) => at(i + 1, x * half(z), z, { up: u * cam })); spread(N - 1 - q.length, 1.3, 1.5, 46, .96, 5).forEach(([x, z], i) => at(i + 1 + q.length, x, z, { ph: i % 3 ? 1 : 0 })); at(0, 0, 5); clear(q.length + 1, 2); },
+    afraid() { light('deep', { tower: 1.17, stream: .8, grey: .6 }); spread(N - 1, 1, 4, 44, .9, 8).forEach(([x, z], i) => at(i + 1, x * (1 - .12 * (z / 44)), z)); at(0, 0, 5); clear(1, 2.4); },
+    square() { light('gold', { zoom: 1.22 }); const R = wide() ? 15 : 8.6; let k = 1; for (let r = 0; k < N * .62; r++) { const q = R * (.5 + r * .1), m = Math.floor(6.2832 * q / .95); for (let i = 0; i < m && k < N * .62; i++) { const a = i / m * 6.2832 + r * .4; at(k++, Math.cos(a) * q + (P[k - 1].r - .5) * .5, 21 + Math.sin(a) * q * 1.05, { sit: r < 2 ? 1 : 0 }); } } at(0, 0, 22); circlesStanding(k, 30, 55); mats.push({ x: 0, z: 21, r: R * .42, c: rgb('#f3e3bd'), a: 0, ta: 1 }); },
+    audience() { light('night', { stage: 1 }); const m = wide() ? 13 : 5; for (let i = 0; i < 4; i++) at(i + 1, (i - 1.5) * (wide() ? 5 : 2.6), 41, { up: 1.5 }); let k = 5; for (let r = 0; k < N; r++) { const z = 3 + r * 1.75, e = Math.min(m + r * .55, half(z) * .97), n = Math.floor(e / .95); for (let i = -n; i <= n && k < N; i++) { const x = (i + (r % 2) * .5) * .95; if (r === 1 && i === 0) at(0, x, z, { sit: .8 }); else if (z < 37) at(k++, x, z, { sit: .8 }); else { at(k++, (P[k - 1].r * 2 - 1) * half(60), 62); } } } },
+    friends() { light('first', { zoom: wide() ? 2.3 : 1.9, eye: .55 }); const x = 0, z = 13; fire(x, z, 1.35); ring(0, 7, x, z, wide() ? 3.1 : 2.5, { turn: 3.1 }); P[4].tgt = 1; spread(N - 7, 1, 60, 110, .8, 9).forEach(([a, b], i) => at(i + 7, a, b)); },
+    apart() { light('morning', {}); const q = wide() ? [-.76, -.1, .62, -.4, .28, .9, -.74, -.06, .56] : [-.62, .1, .78, -.85, -.12, .56, -.5, .16, .8], rows = wide() ? [7, 21, 44] : [7, 20, 42], idx = Array(9).fill(0), each = Math.ceil(N / 9); for (let i = 0; i < 9; i++) { const z = rows[i / 3 | 0], x = q[i] * half(z) * .94, r = Math.min(half(z) * .22, Math.sqrt(each) * .52); mats.push({ x, z, r: r + .9, c: rgb(COATS[i]), line: 1, a: 0, ta: 1 }); flags.push({ x, z: z + r * .3, c: rgb(COATS[i]), a: 0, ta: 1 }); for (let k = i; k < N; k += 9) { const j = idx[i]++, a = j * 2.4, d = Math.sqrt((j + .6) / each) * r; at(k, x + Math.cos(a) * d, z + Math.sin(a) * d); } } },
+    table() { light('day', { table: 1, tents: .6, zoom: 1.1 }); const n = Math.min(N * .5 | 0, 130); for (let k = 0; k < n; k++) { const j = k >> 1, z = 2.6 + j * 1.15; at(k, (k & 1 ? 1 : -1) * 2.25, z, { sit: .55 }); } at(0, -2.25, 2.6 + 2 * 1.15); at(4, -2.25, 2.6, { sit: .55 }); circlesStanding(n, 8, 52, 6); },
+    lights() { light('night', { links: 1, tents: 1 }); const c = circles(0, 6, 46, wide() ? 11 : 9, { seed: 21, each: (x, z) => fire(x, z, .8) }); links = []; c.forEach((a, i) => { c.map((b, j) => [Math.hypot(a[0] - b[0], a[1] - b[1]), j]).sort((p, q) => p[0] - q[0]).slice(1, 4).forEach(([, j]) => { if (j > i || !links.some(l => l[0] === j && l[1] === i)) links.push([i, j, (i * 7 + j) % 10 / 10]); }); }); links.c = c; },
+    start() { light('day', { tents: 1 }); circlesStanding(1, 5, 50, 0); at(0, 0, 6); clear(1, 3); signs = []; },
+    gap() { light('morning', { tents: 1, zoom: 1.6, eye: .7 }); const z = 9.5, r = wide() ? 3.7 : 3.1; fire(0, z, 1.5); const turn = -2.05; for (let j = 1; j < 13; j++) { const a = turn + j / 13 * 6.2832; at(j, Math.cos(a) * r, z + Math.sin(a) * r, { sit: 1 }); } at(0, wide() ? -7 : -3.1, wide() ? 7 : 3.2); circles(13, 24, 48, 9, { seed: 4, each: (x, z) => fire(x, z, .7) }); free = { x: Math.cos(turn) * r, z: z + Math.sin(turn) * r }; },
+    sat() { scenes.gap(); want.sky = LIGHT.day.slice(0, 4).map(rgb); at(0, free.x, free.z, { sit: 1 }); free = null; }
+  }; let free = null;
+  function light(name, o) { want = { sky: LIGHT[name].slice(0, 4).map(rgb), dark: LIGHT[name][4], grey: 0, tower: 0, stream: 0, desk: 0, table: 0, stage: 0, tents: 0, links: 0, pillar: 0, zoom: 1, eye: 1, ...o }; }
+  function circlesStanding(k, z0, z1, keep = 0) { const n = Math.ceil((N - k) / 5), c = spread(n, 4, z0, z1, .92, 13); c.forEach(([x, z], i) => { if (keep && Math.abs(x) < keep) x = (x < 0 ? -1 : 1) * (keep + Math.abs(x)); const m = Math.min(5, N - k); for (let j = 0; j < m; j++) { const a = j / m * 6.28 + i; at(k + j, x + Math.cos(a) * .95, z + Math.sin(a) * .95); } k += m; }); }
+  // nobody stands right in front of you or on top of you
+  function clear(from, r) { const u = P[0]; for (let k = from || 1; k < N; k++) { const p = P[k], dx = p.tx - u.tx, dz = p.tz - u.tz; if (Math.abs(dx) < r * .7 && dz < r && dz > -u.tz) p.tx = u.tx + (dx < 0 ? -1 : 1) * (r * .7 + Math.abs(dx)); } }
+
+  function go(name, jump) { if (!w) { scene = name; return; } scene = name; free = null; for (const l of [fires, mats, flags]) l.forEach(f => f.ta = 0); signs.forEach(f => f.ta = 0); scenes[name](); if (jump || calm) { for (const p of P) { p.x = p.tx; p.z = p.tz; p.up = p.tup; p.sit = p.tsit; p.ph = p.tph; } for (const k in want) now[k] = k === 'sky' ? want.sky.map(a => a.slice()) : want[k]; for (const l of [fires, mats, flags, signs]) { l.forEach(f => f.a = f.ta); } fires = fires.filter(f => f.ta); mats = mats.filter(f => f.ta); flags = flags.filter(f => f.ta); if (calm) draw(); } }
+
+  function size() { const r = cv.getBoundingClientRect(); if (!r.width || (Math.abs(r.width - w) < 1 && Math.abs(r.height - h) < 1)) return; w = r.width; h = r.height; const d = Math.min(devicePixelRatio || 1, w > 900 ? 1.75 : 2); cv.width = w * d; cv.height = h * d; c.setTransform(d, 0, 0, d, 0, 0); hy = h * (w > 900 ? .5 : .52); cam = Math.max(9, Math.min(15, 9 + (900 - w) / 90)); S0 = (h - hy) / cam;
+    tents = spread(w > 900 ? 26 : 13, 8, 22, 62, 1, 31).map(([x, z], i) => ({ x: x + (x < 0 ? -1 : 1) * Math.max(0, 7 - Math.abs(x)), z, c: rgb(COATS[i * 4 % 9]), k: i % 3, r: 1.5 + (i * 7 % 5) * .25 })); if (scene) go(scene, true); }
+
+  const sprite = (() => { const m = {}; return col => m[col] || (m[col] = (() => { const s = document.createElement('canvas'); s.width = s.height = 128; const g = s.getContext('2d'), r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, `rgba(${col},1)`); r.addColorStop(.25, `rgba(${col},.45)`); r.addColorStop(1, `rgba(${col},0)`); g.fillStyle = r; g.fillRect(0, 0, 128, 128); return s; })()); })();
+  const glow = (x, y, r, col, a, flat = 1) => { if (a < .01) return; c.globalAlpha = Math.min(1, a); c.drawImage(sprite(col), x - r, y - r * flat, r * 2, r * 2 * flat); c.globalAlpha = 1; };
+  const NIGHT = rgb('#0d2b2f'), GREY = rgb('#7f9a98'), WARM = rgb('#ffb35c');
+  const tint = (col, lit) => mix(mix(col, NIGHT, Math.max(0, Math.min(.86, now.dark * .7 - lit * .75))), WARM, Math.min(.25, lit * now.dark * .25));
+  const poly = (pts, f) => { c.fillStyle = f; c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.closePath(); c.fill(); };
+
+  function man(p) { const q = s(p.z) * p.size, x = X(p.x, p.z), y0 = Y(p.z), y = y0 - p.up * s(p.z), me = !p.k; if (x < -40 || x > w + 40 || y > h + q * 2) return;
+    const move = Math.min(1, Math.hypot(p.tx - p.x, p.tz - p.z) * .6), step = Math.sin(t * 9 + p.beat) * move; let lit = me ? .35 + p.ph * .2 : p.ph * .22; for (const f of fires) { if (f.a < .05) continue; const d = Math.hypot(f.x - p.x, f.z - p.z); if (d < 6 * f.r) lit = Math.max(lit, f.a * (1 - d / (6.5 * f.r))); } if (now.stage > .1 && p.up > .5) lit = 1; if (now.pillar > .1 && p.up > 1) lit = 1;
+    const base = me ? p.coat : mix(p.coat, GREY, now.grey * .88), coat = tint(base, lit), ht = p.sit * .52 * q, by = y + ht, bob = Math.abs(step) * .05 * q, W = q * 1.12;
+    if (p.up > 1.6) { const pw = q * .62, g = tint(rgb('#8fb0ac'), .25); c.fillStyle = css(g); c.fillRect(x - pw, y, pw * 2, y0 - y); c.fillStyle = css(mix(g, NIGHT, .45)); c.fillRect(x + pw * .25, y, pw * .75, y0 - y); c.fillStyle = css(mix(g, [255, 255, 255], .35)); c.beginPath(); c.ellipse(x, y, pw, pw * .2, 0, 0, 6.3); c.fill(); glow(x, y - q, q * 3.4, '190,232,255', .5 * now.pillar); }
+    else { c.fillStyle = `rgba(5,22,20,${.16 + now.dark * .12})`; c.beginPath(); c.ellipse(x + q * .12, y, W * .42, W * .13, 0, 0, 6.3); c.fill(); }
+    if (me && p.sit < .4) { c.strokeStyle = now.dark > .5 ? '#fff' : css(rgb('#22302a')); c.lineWidth = Math.max(2, q * .05); c.beginPath(); c.ellipse(x, y, W * .62, W * .2, 0, 0, 6.3); c.stroke(); }
+    if (q < 9) { c.fillStyle = css(coat); c.fillRect(x - W * .25, by - q * 1.35 - bob, W * .5, q * (1.35 - p.sit * .5)); c.fillStyle = css(tint(p.skin, lit)); c.beginPath(); c.arc(x, by - q * 1.55 - bob, q * .2, 0, 6.3); c.fill(); return; }
+    const dark = css(mix(coat, NIGHT, .42)), skin = css(tint(p.skin, lit));
+    if (p.sit < .5) { c.strokeStyle = css(tint([52, 62, 66], lit * .6)); c.lineWidth = W * .17; c.lineCap = 'round'; c.beginPath(); c.moveTo(x - W * .12, by - q * .62); c.lineTo(x - W * .12 + step * q * .13, y - q * .06); c.moveTo(x + W * .12, by - q * .62); c.lineTo(x + W * .12 - step * q * .13, y - q * .06); c.stroke(); }
+    else { c.fillStyle = css(tint([52, 62, 66], lit * .6)); c.beginPath(); c.ellipse(x, y - q * .08, W * .4, q * .15, 0, 0, 6.3); c.fill(); }
+    const top = by - q * 1.38 - bob, bh = q * (p.sit > .5 ? .8 : .86); c.fillStyle = css(coat); c.beginPath(); c.roundRect(x - W * .27, top, W * .54, bh, W * .2); c.fill(); c.fillStyle = dark; c.beginPath(); c.roundRect(x + W * .07, top + q * .03, W * .2, bh - q * .03, W * .12); c.fill();
+    const hx = x, hh = by - q * 1.57 - bob, hr = q * .195; c.fillStyle = skin; c.beginPath(); c.arc(hx, hh, hr, 0, 6.3); c.fill(); c.fillStyle = css(tint(p.hair, lit)); c.beginPath(); c.arc(hx, hh - hr * .12, hr * 1.06, Math.PI * .96, Math.PI * 2.04); c.fill();
+    if (p.tgt && p.sit > .5) { const gx = x, gy = by - q * .78; c.save(); c.translate(gx, gy); c.rotate(-.5); c.fillStyle = css(tint(rgb('#b8742e'), lit)); c.beginPath(); c.ellipse(-q * .1, 0, q * .22, q * .19, 0, 0, 6.3); c.ellipse(q * .16, 0, q * .16, q * .14, 0, 0, 6.3); c.fill(); c.fillStyle = css(tint(rgb('#4a2d18'), lit)); c.fillRect(q * .2, -q * .035, q * .62, q * .07); c.beginPath(); c.arc(q * .08, 0, q * .07, 0, 6.3); c.fill(); c.restore(); }
+    if (p.ph > .05) { const px = x + W * .3, py = by - q * 1.12 - bob; c.strokeStyle = css(coat); c.lineWidth = W * .13; c.lineCap = 'round'; c.beginPath(); c.moveTo(x + W * .18, top + q * .22); c.lineTo(px, py + q * .1); c.stroke(); c.globalAlpha = p.ph; c.fillStyle = '#d6f3ff'; c.beginPath(); c.roundRect(px - q * .07, py - q * .13, q * .15, q * .25, q * .03); c.fill(); c.globalAlpha = 1; if (q > 13) glow(px, py, q * .75, '150,220,255', .5 * p.ph * Math.min(1, now.dark)); } }
+
+  function desk(p) { const a = now.desk, q = s(p.z + .8), x = X(p.tx, p.tz + .8), y = Y(p.tz + .8); if (x < -60 || x > w + 60) return; const H = q * 2.15 * a, W = q * .82; c.fillStyle = '#0a1f22'; c.fillRect(x - W * .58, y - H - q * .06, W * 1.16, H + q * .06); c.fillStyle = `rgba(190,234,250,${.82 * a})`; c.fillRect(x - W * .48, y - H, W * .96, H * .78); if (q > 16) glow(x, y - H * .6, q * 1.7, '140,214,240', .3 * a); }
+
+  function towers() { const a = now.tower; if (a < .02) return; const z = 74, q = s(z), list = wide() ? [[.34, .95, 9], [.62, 1.4, 12], [.86, .78, 8]] : [[-.48, .72, 8], [.12, 1, 11], [.62, .6, 8]], unit = h * (wide() ? .27 : .135);
+    list.forEach(([fx, fh, fw], i) => { const x = w / 2 + fx * w / 2, W = fw * q * (wide() ? 1.15 : .8), H = unit * fh * a + q * 2, y = Y(z) + 2; glow(x, y - H, H * .9, '120,205,230', .32 * Math.min(1, a)); const g = c.createLinearGradient(0, y - H, 0, y); g.addColorStop(0, '#0c2b31'); g.addColorStop(1, '#071a1d'); c.fillStyle = g; c.fillRect(x - W / 2, y - H, W, H); c.fillStyle = '#16454b'; c.fillRect(x - W / 2, y - H, W * .2, H); const n = Math.floor(H / 9); for (let r = 1; r < n; r++) for (let j = 0; j < 4; j++) { const on = Math.sin(r * 12.9 + j * 78.2 + i * 3 + Math.floor(t * .7 + r * .31 + j) * 1.7) > -.1; if (on) { c.fillStyle = `rgba(190,238,252,${.85 * Math.min(1, a)})`; c.fillRect(x - W * .22 + j * W * .175, y - H + r * 9, W * .1, 3); } } });
+    towers.tops = list.map(([fx, fh]) => [w / 2 + fx * w / 2, Y(z) + 2 - (unit * fh * a + q * 2) * .8]); }
+  // what people think and ask, on its way to the towers
+  function stream() { const a = now.stream * Math.min(1, now.tower * 1.6 + now.pillar); if (a < .03) return; const tops = towers.tops || []; c.globalCompositeOperation = 'lighter'; const n = Math.min(N, wide() ? 210 : 110); for (let i = 0; i < n; i++) { const p = P[(i * 7 + 1) % N], u = (t * (.1 + p.r * .09) + p.r * 7.3) % 1, e = u * u * (3 - 2 * u); let to; if (now.tower > .1 && tops.length) to = tops[i % 3]; else { const b = P[1 + i % 5]; to = [X(b.x, b.z), Y(b.z) - b.up * s(b.z) - s(b.z)]; } const x0 = X(p.x, p.z), y0 = Y(p.z) - s(p.z) * 1.3, x = x0 + (to[0] - x0) * e, y = y0 + (to[1] - y0) * e - Math.sin(u * 3.14) * h * .05, r = (2.2 + (1 - u) * 4) * (wide() ? 1.15 : .9); glow(x, y, r * 2.2, '170,232,255', a * Math.sin(u * 3.14) * .95); } c.globalCompositeOperation = 'source-over'; }
+
+  function tent(e) { const a = now.tents; if (a < .03) return; const q = s(e.z), x = X(e.x, e.z), y = Y(e.z), r = e.r * q * 1.5, H = (e.k === 1 ? 2.7 : e.k ? 3.7 : 2.4) * q * a * (e.r / 1.7), col = tint(e.c, now.dark * .28), sh = mix(col, NIGHT, .34); if (x < -r * 2 || x > w + r * 2) return; c.fillStyle = 'rgba(5,22,20,.16)'; c.beginPath(); c.ellipse(x + r * .2, y, r * 1.15, r * .2, 0, 0, 6.3); c.fill();
+    if (e.k === 1) { c.fillStyle = css(col); c.beginPath(); c.moveTo(x - r, y); c.bezierCurveTo(x - r, y - H * 1.3, x + r, y - H * 1.3, x + r, y); c.fill(); c.fillStyle = css(sh); c.beginPath(); c.moveTo(x + r * .15, y - H * .97); c.bezierCurveTo(x + r * .8, y - H * .95, x + r, y - H * .5, x + r, y); c.lineTo(x + r * .35, y); c.quadraticCurveTo(x + r * .5, y - H * .6, x + r * .15, y - H * .97); c.fill(); } else { const f = e.k ? .62 : 1; poly([[x - r * f, y], [x, y - H], [x + r * f, y]], css(col)); poly([[x, y - H], [x + r * f, y], [x + r * .2, y]], css(sh)); poly([[x - r * .17, y], [x - r * .01, y - H * .55], [x + r * .13, y]], css(now.dark > .5 ? mix(WARM, col, .25) : mix(sh, NIGHT, .5))); if (e.k) { c.strokeStyle = css(sh); c.lineWidth = Math.max(1, q * .08); c.beginPath(); c.moveTo(x, y - H); c.lineTo(x - q * .25, y - H - q * .45); c.moveTo(x, y - H); c.lineTo(x + q * .25, y - H - q * .45); c.stroke(); } } }
+
+  function blaze(f) { const q = s(f.z) * f.r * (.3 + .7 * f.a), x = X(f.x, f.z), y = Y(f.z), fl = calm ? 0 : Math.sin(t * 11 + f.x) * .06 + Math.sin(t * 17 + f.z) * .05; c.strokeStyle = '#3c2a20'; c.lineWidth = q * .16; c.lineCap = 'round'; c.beginPath(); c.moveTo(x - q * .5, y); c.lineTo(x + q * .4, y - q * .12); c.moveTo(x + q * .5, y); c.lineTo(x - q * .4, y - q * .12); c.stroke(); c.globalAlpha = f.a; [['#e8501e', .42, 1.15], ['#ff9a2e', .28, .8], ['#ffe08a', .15, .45]].forEach(([col, W, H]) => { H *= 1 + fl; c.fillStyle = col; c.beginPath(); c.moveTo(x - q * W, y - q * .08); c.bezierCurveTo(x - q * W * 1.2, y - q * H * .5, x - q * W * .2, y - q * H * .55, x + q * fl, y - q * H); c.bezierCurveTo(x + q * W * .3, y - q * H * .6, x + q * W * 1.2, y - q * H * .5, x + q * W, y - q * .08); c.fill(); }); c.globalAlpha = 1; }
+
+  function board(g) { const q = Math.max(s(g.z), 15), x = X(g.x, g.z), y = Y(g.z); c.globalAlpha = g.a; c.font = `700 ${Math.max(15, Math.min(24, q * .5))}px "Familjen Grotesk",system-ui,sans-serif`; const W = c.measureText(g.n).width + 24, H = Math.max(28, Math.min(40, q * .8)), T = y - q * 2.5 * g.a - H, lx = Math.max(8, Math.min(w - W - 8, x - W / 2)); c.fillStyle = '#5a3d29'; c.fillRect(x - q * .05, T + H - 2, Math.max(3, q * .1), y - T - H); c.fillStyle = css(g.c); c.beginPath(); c.roundRect(lx, T, W, H, 7); c.fill(); c.fillStyle = (g.c[0] * .3 + g.c[1] * .59 + g.c[2] * .11) > 140 ? '#22302a' : '#fff'; c.textBaseline = 'middle'; c.textAlign = 'center'; c.fillText(g.n, lx + W / 2, T + H / 2 + 1); c.globalAlpha = 1; }
+
+  function draw() { const [st, sb, gf, gn] = now.sky, n = Math.min(1, now.dark); let g = c.createLinearGradient(0, 0, 0, hy); g.addColorStop(0, css(st)); g.addColorStop(1, css(sb)); c.fillStyle = g; c.fillRect(0, 0, w, hy + 2);
+    if (n > .4) { c.fillStyle = '#e9f6ee'; for (const [x, y, r] of stars) { c.globalAlpha = (n - .4) * .8 * r * (1 - y) * .6; c.fillRect(x * w, y * hy * .9, r * 1.6, r * 1.6); } c.globalAlpha = 1; }
+    const hill = (amp, off, col) => { c.fillStyle = css(col); c.beginPath(); c.moveTo(0, hy + 4); for (let x = 0; x <= w + 20; x += 20) c.lineTo(x, hy - h * amp * (.55 + .3 * Math.sin(x / w * 5 + off) + .15 * Math.sin(x / w * 11 + off * 2))); c.lineTo(w, hy + 4); c.fill(); }; hill(.07, 1, mix(sb, gf, .35)); hill(.04, 4, mix(sb, gf, .65));
+    g = c.createLinearGradient(0, hy, 0, h); g.addColorStop(0, css(gf)); g.addColorStop(1, css(gn)); c.fillStyle = g; c.fillRect(0, hy - 1, w, h - hy + 2); c.fillStyle = css(gn, .22); for (const [x, z, r] of patches) { c.beginPath(); c.ellipse(X(x * half(z), z), Y(z), r * s(z) * 1.5, r * s(z) * .28, 0, 0, 6.3); c.fill(); }
+        towers(); const tc = mix(gf, rgb('#1c4b3c'), n > .5 ? .35 : .5), q0 = s(70); for (const [u, H, r] of trees) { const x = u * w * 1.02, y = hy + q0 * cam * .5, R = H * q0 * .36; c.fillStyle = css(mix(tc, gn, r * .5)); c.beginPath(); c.ellipse(x, y - H * q0 * .62, R, H * q0 * .5, 0, 0, 6.3); c.fill(); }
+    for (const m of mats) { const q = s(m.z), x = X(m.x, m.z), rx = m.r * q, ry = (Y(m.z - m.r) - Y(m.z + m.r)) / 2, y = (Y(m.z - m.r) + Y(m.z + m.r)) / 2; c.globalAlpha = m.a * (m.line ? .28 : .7); c.fillStyle = css(m.c); c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, 6.3); c.fill(); if (m.line) { c.globalAlpha = m.a; c.strokeStyle = css(m.c); c.lineWidth = Math.max(2, q * .1); c.stroke(); } c.globalAlpha = 1; }
+    c.globalCompositeOperation = 'lighter'; for (const f of fires) glow(X(f.x, f.z), Y(f.z), s(f.z) * 6.5 * f.r, '255,140,50', f.a * (.1 + .55 * n) * (1 + (calm ? 0 : Math.sin(t * 9 + f.z) * .06)), .42); c.globalCompositeOperation = 'source-over';
+    if (now.links > .02 && links.c) for (const [i, j, o] of links) { const a = links.c[i], b = links.c[j], x0 = X(...a), y0 = Y(a[1]) - s(a[1]) * 1.1, x1 = X(...b), y1 = Y(b[1]) - s(b[1]) * 1.1, mx = (x0 + x1) / 2, my = (y0 + y1) / 2 - Math.hypot(x1 - x0, y1 - y0) * .16; c.strokeStyle = `rgba(255,214,130,${.75 * now.links})`; c.lineWidth = 2.4; c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(mx, my, x1, y1); c.stroke(); for (const d of [0, .5]) { let u = (t * .22 + o + d) % 1; if ((i + j) % 2) u = 1 - u; const v = 1 - u; glow(v * v * x0 + 2 * v * u * mx + u * u * x1, v * v * y0 + 2 * v * u * my + u * u * y1, 15, '255,232,170', now.links); } }
+    if (now.stage > .02) { const z = 42, q = s(z), y = Y(z), W = (wide() ? 15 : 6.4) * q, H = 1.5 * q, a = now.stage, back = (wide() ? 14 : 11) * q * a; c.fillStyle = '#071719'; c.fillRect(w / 2 - W * 1.06, y - H - back, W * 2.12, back + H); glow(w / 2, y - H - back * .35, W * 1.25, '255,190,120', .9 * a, .62); c.fillStyle = '#5b2a1c'; c.fillRect(w / 2 - W * 1.06, y - H * a, W * 2.12, H * a + 2); c.fillStyle = '#ffcf8f'; c.globalAlpha = a; c.fillRect(w / 2 - W * 1.06, y - H * a, W * 2.12, Math.max(2, q * .18)); for (let i = 0; i < 7; i++) { c.beginPath(); c.arc(w / 2 - W + i * W / 3, y - H - back + q * .5, q * .26, 0, 6.3); c.fill(); } c.globalAlpha = 1; }
+    if (now.table > .02) { const z0 = 1.2, z1 = 1.2 + 72 * now.table, W = 1.45, T = .8, e = (x, z, u) => [X(x, z), Y(z) - u * s(z)]; poly([e(-W, z0, T), e(W, z0, T), e(W, z0, T - .35), e(-W, z0, T - .35)], '#d9cdb4'); poly([e(-W, z0, T), e(-W, z1, T), e(W, z1, T), e(W, z0, T)], '#fffaf0'); for (let i = 0; i < 64; i++) { const z = 2.6 + i * 1.15; if (z > z1) break; for (const d of [-1, 1]) { const [x, y] = e(d * .95, z, T), r = s(z) * .27; c.fillStyle = COATS[(i * 5 + (d > 0 ? 3 : 0)) % 9]; c.beginPath(); c.ellipse(x, y, r, r * .42, 0, 0, 6.3); c.fill(); c.fillStyle = 'rgba(255,255,255,.55)'; c.beginPath(); c.ellipse(x, y - r * .05, r * .62, r * .25, 0, 0, 6.3); c.fill(); } } }
+    const all = P.map(p => [p.z, 0, p]); for (const f of fires) all.push([f.z, 1, f]); if (now.tents > .03) for (const e of tents) all.push([e.z, 2, e]); if (now.desk > .03) for (const p of P) all.push([p.tz + .8, 3, p]); for (const f of flags) all.push([f.z, 4, f]); all.sort((a, b) => b[0] - a[0]);
+    for (const [, k, e] of all) { if (!k) man(e); else if (k === 1) blaze(e); else if (k === 2) tent(e); else if (k === 3) desk(e); else { const q = s(e.z), x = X(e.x, e.z), y = Y(e.z), H = 4.6 * q * e.a; c.strokeStyle = '#4a3a30'; c.lineWidth = Math.max(1.5, q * .09); c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - H); c.stroke(); const v = calm ? 0 : Math.sin(t * 2.2 + e.x) * q * .14; c.fillStyle = css(e.c); c.beginPath(); c.moveTo(x, y - H); c.quadraticCurveTo(x + q * .7, y - H + v - q * .15, x + q * 1.4, y - H + v); c.lineTo(x + q * 1.4, y - H + q * .9 + v); c.quadraticCurveTo(x + q * .7, y - H + q * .75 + v, x, y - H + q * .9); c.fill(); } }
+    if (free) { const x = X(free.x, free.z), y = Y(free.z), q = s(free.z), k = calm ? 0 : Math.sin(t * 3) * .06; c.strokeStyle = '#d33a1c'; c.lineWidth = 3; c.setLineDash([9, 7]); c.beginPath(); c.ellipse(x, y, q * (.85 + k), q * (.3 + k * .3), 0, 0, 6.3); c.stroke(); c.setLineDash([]); }
+    signs.forEach(board); stream(); const u = P[0], q = s(u.z) * u.size, ux = X(u.x, u.z), uy = Y(u.z) - u.up * s(u.z) - q * (1.95 - u.sit * .52); c.font = '700 15px "Familjen Grotesk",system-ui,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#d33a1c'; c.beginPath(); c.roundRect(ux - 21, uy - 23, 42, 24, 12); c.fill(); poly([[ux - 5, uy], [ux + 5, uy], [ux, uy + 6]], '#d33a1c'); c.fillStyle = '#fff'; c.fillText('You', ux, uy - 10.5);
+  }
+
+  function tick(ms) { if (!run) return; const dt = Math.min(.05, (ms - last) / 1000 || 0); last = ms; t += dt; const e = r => 1 - Math.exp(-dt * r); for (const p of P) { const r = e(p.rate); p.x += (p.tx - p.x) * r; p.z += (p.tz - p.z) * r; p.up += (p.tup - p.up) * r; const near = Math.abs(p.tx - p.x) + Math.abs(p.tz - p.z) < 1.2; p.sit += ((near ? p.tsit : 0) - p.sit) * e(5); p.ph += (p.tph - p.ph) * e(3); }
+    const r = e(2.2); for (const k in want) if (k === 'sky') now.sky = now.sky.map((a, i) => mix(a, want.sky[i], r)); else now[k] += (want[k] - now[k]) * r; for (const l of [fires, mats, flags, signs]) for (const f of l) f.a += (f.ta - f.a) * e(3); fires = fires.filter(f => f.ta || f.a > .02); mats = mats.filter(f => f.ta || f.a > .02); flags = flags.filter(f => f.ta || f.a > .02); signs = signs.filter(f => f.ta || f.a > .02); draw(); requestAnimationFrame(tick); }
+  const wake = () => { const on = seen && !document.hidden && !calm; if (on && !run) { run = true; last = performance.now(); requestAnimationFrame(tick); } else if (!on) run = false; };
+  new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; wake(); }).observe(cv); document.addEventListener('visibilitychange', wake); new ResizeObserver(size).observe(cv); if (document.fonts) document.fonts.ready.then(() => { if (calm && w) draw(); });
+
+  // somebody starts something on a spot of the ground, and the nearest people walk over
+  let turn = 0; const WHAT = ['A soup kitchen', 'A talk about AI', 'A repair table', 'A choir', 'A mesh network', 'A night school', 'A bread oven', 'A quiet corner', 'A radio station', 'A model of our own'];
+  function begin(px, py) { let z = 9, x = 0; if (px === undefined) { const spots = spread(12, 6, 5, 13, .6, 50 + turn); let far = -1; for (const o of spots) { const d = Math.min(99, ...signs.map(g => Math.hypot(g.x - o[0], g.z - o[1]))); if (d > far) { far = d; [x, z] = o; } } } else { if (py < Y(44)) return null; const q = (py - hy) / cam; z = Math.max(3.4, S0 * D / q - D); x = Math.max(-half(z) * .86, Math.min(half(z) * .86, (px - w / 2) / q)); }
+    const name = WHAT[turn++ % WHAT.length], m = 6 + (turn * 5 % 5), free = P.slice(1).sort((a, b) => Math.hypot(a.tx - x, a.tz - z) - Math.hypot(b.tx - x, b.tz - z)).slice(0, m), all = [P[0], ...free], r = .95 + all.length * .16; all.forEach((p, j) => { const a = -1.57 + j / all.length * 6.2832; at(p.k, x + Math.cos(a) * r, z + Math.sin(a) * r, { sit: 1 }); });
+    for (const p of P) { if (all.includes(p)) continue; const d = Math.hypot(p.tx - x, p.tz - z), k = r + .9; if (d < k) { const a = Math.atan2(p.tz - z, p.tx - x); p.tx = x + Math.cos(a) * k; p.tz = Math.max(1.5, z + Math.sin(a) * k); } }
+    signs.filter(g => g.ta && Math.hypot(g.x - x, g.z - z) < 4).forEach(g => g.ta = 0); const live = signs.filter(g => g.ta); if (live.length > 5) live[0].ta = 0; signs.push({ x, z, n: name, c: rgb(COATS[turn * 2 % 9]), a: 0, ta: 1 }); mats.push({ x, z, r: r + .3, c: rgb('#f7e9cf'), a: 0, ta: 1 }); const mm = mats.filter(g => g.ta); if (mm.length > 6) mm[0].ta = 0; if (calm) (P.forEach(p => { p.x = p.tx; p.z = p.tz; p.sit = p.tsit; }), signs.forEach(g => g.a = g.ta), mats.forEach(g => g.a = g.ta), draw()); return [name, m]; }
+  return { go, begin, get scene() { return scene; }, size };
+}
+
+// ---- the story follows the scroll ----
+const story = $('story'), stage = story.querySelector('.stage'), says = [...story.querySelectorAll('.say')], A = World($('crowd'), innerWidth > 900 ? 380 : 210), DAY = ['square', 'apart', 'table', 'start']; let step = -1;
+story.style.setProperty('--n', says.length); story.querySelectorAll('.mark').forEach(m => m.style.top = `${says.findIndex(a => a.dataset.scene === m.dataset.at) * 100 + 2}vh`);
+function follow() { const k = Math.max(0, Math.min(says.length - 1, Math.round(-story.getBoundingClientRect().top / (story.offsetHeight / (says.length + .2))))); if (k === step) return; const first = step < 0; step = k; says.forEach((a, i) => a.classList.toggle('on', i === k)); const n = says[k].dataset.scene; stage.classList.toggle('day', DAY.includes(n)); $('crowd').style.cursor = n === 'start' ? 'pointer' : ''; A.go(n, first); }
+addEventListener('scroll', follow, { passive: true }); addEventListener('resize', follow); follow(); A.size();
+const NUM = ['', '', '', '', '', '', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'], began = r => { if (r) $('came').textContent = `${r[0]}. ${NUM[r[1]]} people came, and nobody asked who you are.`; };
+$('crowd').addEventListener('click', e => { if (A.scene === 'start') { const b = e.currentTarget.getBoundingClientRect(); began(A.begin(e.clientX - b.left, e.clientY - b.top)); } }); $('begin').onclick = () => began(A.begin());
+
+// ---- the nine days ----
+{ const full = [2, 7, 13, 15, 16, 16, 15, 6, 0], name = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday', 'Monday', 'Tuesday']; $('days').innerHTML = full.map((n, d) => `<li><div aria-hidden="true">${Array.from({ length: n }, (_, i) => { const k = COATS[(i * 4 + 1) % 9]; return `<svg viewBox="0 0 34 26"><path d="M1 26L17 2l16 24z" fill="${k}"/><path d="M17 2l16 24H20z" opacity=".28"/><path d="M12 26l4.500-12L20 26z" fill="#22302a"/></svg>`; }).join('')}</div><b><span class="l">${name[d].slice(0, 3)}</span></b></li>`).join(''); }
+
+// ---- what is missing gets crossed out as you read ----
+{ const o = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); o.unobserve(e.target); } }), { rootMargin: '0px 0px -22% 0px' }); $('without').querySelectorAll('li').forEach(l => o.observe(l)); }
+
+// ---- who are you ----
+{ const WHO = [
+  ['I run a community', 'Take a piece of ground and make it yours. Meet the people you only know as names in a chat.'],
+  ['I build things', 'Bring what you are working on. Somebody here may hold the part you are missing, and somebody may need exactly what you made.'],
+  ['I work on AI', 'Then you know better than most what is coming. Come and say it to people who will listen, and who want to do something about it.'],
+  ['I cook, fix or heal', 'Without you there is no gathering. Here your work is not hidden behind the scenes. It is the scene.'],
+  ['I make art or music', 'There is no jury and no line-up. Find a spot, begin, and see who stops.'],
+  ['I am only curious', 'Good. You don’t need to know anything to sit down in a circle. Experts badly need somebody who asks.'],
+  ['I don’t agree with you', 'Then we need you most. A table where everybody agrees is just another stage.'],
+  ['I have lost hope', 'Many of us have, a little. Come and see for five days that people can live differently. That is hard to forget.']];
+  const box = $('pick'), say = k => { [...box.children].forEach((b, i) => { b.setAttribute('aria-checked', i === k); b.tabIndex = i === k ? 0 : -1; }); $('answer').textContent = WHO[k][1]; };
+  box.innerHTML = WHO.map(a => `<button role="radio">${a[0]}</button>`).join(''); box.onclick = e => { const k = [...box.children].indexOf(e.target); if (k >= 0) say(k); }; box.onkeydown = e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const k = ([...box.children].indexOf(document.activeElement) + d + WHO.length) % WHO.length; say(k); box.children[k].focus(); }; say(0); }
+
+// ---- the free place ----
+const B = World($('fire'), innerWidth > 900 ? 120 : 70); B.go('gap', true); B.size();
+$('sit').onclick = e => { const sat = B.scene === 'sat'; B.go(sat ? 'gap' : 'sat'); e.target.textContent = sat ? 'Sit down by the fire' : 'Stand up again'; $('lasth').textContent = sat ? 'One place is still free' : 'Good. Now for real'; };
+$('copy').onclick = async e => { const b = e.target, u = location.href.split('#')[0]; try { await navigator.clipboard.writeText(u); b.textContent = 'Link copied'; } catch { b.textContent = u; } setTimeout(() => b.textContent = 'Copy the link', 2500); };
+}
+</script>
+</body>
+</html>
