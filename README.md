@@ -82,7 +82,15 @@ A push to `main` publishes `site/` to https://unfork.now through GitHub Pages (`
 | `world.js` | The 3D ground, light through the day, camera |
 | `places.js`, `venue.js` | The ground itself, with neutral names. People on foot use the main gate and the North gate, vehicles use Gates 3 and 4, and Gates 2 and 5 are out of order (`use` of `gates` in `site.js`). `VENUE.shut` is the part in the west and south that has no fence towards the town. It is drawn like the rest but is not part of the event: no camp, service, stage, lamp or person goes there (`closed` in `site.js`). Only the bus to town may stop on `VENUE.apron`, right outside the main gate |
 
-None of the communities has been asked. three.js is MIT (`lib/three-LICENSE.txt`).
+None of the communities has been asked.
+
+## Licence
+
+The code and the texts are under the MIT licence (`LICENSE`): use them, change them, and keep the notice. Three things are not covered:
+
+- the plan of the ground in `site/venue.js` and `site/places.js`. Draw your own for your own gathering
+- the names, handles and descriptions of real people and communities, which belong to them
+- three.js, which has its own MIT licence (`site/lib/three-LICENSE.txt`)
 
 ## Links and seeds
 
